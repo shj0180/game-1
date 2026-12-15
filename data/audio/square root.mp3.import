@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cxpccaklbjbkt"
+path="res://.godot/imported/square root.mp3-163d709aa083f33f26116f797dd88d0f.mp3str"
+
+[deps]
+
+source_file="res://data/audio/square root.mp3"
+dest_files=["res://.godot/imported/square root.mp3-163d709aa083f33f26116f797dd88d0f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

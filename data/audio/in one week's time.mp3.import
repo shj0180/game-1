@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bk2c8blldj36d"
+path="res://.godot/imported/in one week's time.mp3-d6a4258818ad7787b6b59d6582b88fe5.mp3str"
+
+[deps]
+
+source_file="res://data/audio/in one week's time.mp3"
+dest_files=["res://.godot/imported/in one week's time.mp3-d6a4258818ad7787b6b59d6582b88fe5.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

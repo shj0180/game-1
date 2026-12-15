@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dtm7f3ov50rtj"
+path="res://.godot/imported/save up.mp3-54ce1f8ef7fd5458dc311189308e6a35.mp3str"
+
+[deps]
+
+source_file="res://data/audio/save up.mp3"
+dest_files=["res://.godot/imported/save up.mp3-54ce1f8ef7fd5458dc311189308e6a35.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

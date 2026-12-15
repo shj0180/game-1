@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://mlshrlt7ht0k"
+path="res://.godot/imported/hear from.mp3-3c2add1dcf62413df4b6be4c8962ebc9.mp3str"
+
+[deps]
+
+source_file="res://data/audio/hear from.mp3"
+dest_files=["res://.godot/imported/hear from.mp3-3c2add1dcf62413df4b6be4c8962ebc9.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

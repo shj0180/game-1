@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://hve1okmdbfyk"
+path="res://.godot/imported/watch out.mp3-526046d8f2e6d6b7841f3af5e3e3d60b.mp3str"
+
+[deps]
+
+source_file="res://data/audio/watch out.mp3"
+dest_files=["res://.godot/imported/watch out.mp3-526046d8f2e6d6b7841f3af5e3e3d60b.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

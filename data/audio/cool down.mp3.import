@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://8gu5etpxvxky"
+path="res://.godot/imported/cool down.mp3-6aaff3be80a0054fbce3fe41b90b083a.mp3str"
+
+[deps]
+
+source_file="res://data/audio/cool down.mp3"
+dest_files=["res://.godot/imported/cool down.mp3-6aaff3be80a0054fbce3fe41b90b083a.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cbtm13g2qk3c0"
+path="res://.godot/imported/olympic games.mp3-4c774212dce1335898a1a67b728839cc.mp3str"
+
+[deps]
+
+source_file="res://data/audio/olympic games.mp3"
+dest_files=["res://.godot/imported/olympic games.mp3-4c774212dce1335898a1a67b728839cc.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

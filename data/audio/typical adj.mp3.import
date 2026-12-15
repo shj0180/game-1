@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://uxtr8yxi87w4"
+path="res://.godot/imported/typical adj.mp3-0898c1bbdb28ad24e74cbad477c289fd.mp3str"
+
+[deps]
+
+source_file="res://data/audio/typical adj.mp3"
+dest_files=["res://.godot/imported/typical adj.mp3-0898c1bbdb28ad24e74cbad477c289fd.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

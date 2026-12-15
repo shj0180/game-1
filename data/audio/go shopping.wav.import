@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://ro7yhrrm6jxe"
+path="res://.godot/imported/go shopping.wav-2c479b06a79696d97d57b1e7dfc0628b.sample"
+
+[deps]
+
+source_file="res://data/audio/go shopping.wav"
+dest_files=["res://.godot/imported/go shopping.wav-2c479b06a79696d97d57b1e7dfc0628b.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

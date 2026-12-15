@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://qg0gpfqen1nh"
+path="res://.godot/imported/the trojans.mp3-1d4a78f2a2e3a02d9e7aa1b7943a31d5.mp3str"
+
+[deps]
+
+source_file="res://data/audio/the trojans.mp3"
+dest_files=["res://.godot/imported/the trojans.mp3-1d4a78f2a2e3a02d9e7aa1b7943a31d5.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bpvchxa6oqmfm"
+path="res://.godot/imported/cage n.mp3-989e9ad70c54840d1d063900495c1a46.mp3str"
+
+[deps]
+
+source_file="res://data/audio/cage n.mp3"
+dest_files=["res://.godot/imported/cage n.mp3-989e9ad70c54840d1d063900495c1a46.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

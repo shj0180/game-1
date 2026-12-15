@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cd2p0rnc4r85p"
+path="res://.godot/imported/in peace.mp3-59cc371e6b84854435e85a0bd22b4faf.mp3str"
+
+[deps]
+
+source_file="res://data/audio/in peace.mp3"
+dest_files=["res://.godot/imported/in peace.mp3-59cc371e6b84854435e85a0bd22b4faf.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

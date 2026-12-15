@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b6wgp25pq4max"
+path="res://.godot/imported/go to the movies.mp3-455021efcdc0cb05f4679aa07b07d0e1.mp3str"
+
+[deps]
+
+source_file="res://data/audio/go to the movies.mp3"
+dest_files=["res://.godot/imported/go to the movies.mp3-455021efcdc0cb05f4679aa07b07d0e1.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

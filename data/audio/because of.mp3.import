@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b0ctgudwyjsrb"
+path="res://.godot/imported/because of.mp3-79edf9d6e40565d830fb5a98d2f49e11.mp3str"
+
+[deps]
+
+source_file="res://data/audio/because of.mp3"
+dest_files=["res://.godot/imported/because of.mp3-79edf9d6e40565d830fb5a98d2f49e11.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

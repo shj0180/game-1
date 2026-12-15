@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b8rsytjv1y4t4"
+path="res://.godot/imported/traffic jam.mp3-73ff9d257e13d5c2202243a81a849eba.mp3str"
+
+[deps]
+
+source_file="res://data/audio/traffic jam.mp3"
+dest_files=["res://.godot/imported/traffic jam.mp3-73ff9d257e13d5c2202243a81a849eba.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

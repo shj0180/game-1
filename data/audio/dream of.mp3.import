@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b7av75kijk0ny"
+path="res://.godot/imported/dream of.mp3-8217056780ba067d4f23a7c0a4414396.mp3str"
+
+[deps]
+
+source_file="res://data/audio/dream of.mp3"
+dest_files=["res://.godot/imported/dream of.mp3-8217056780ba067d4f23a7c0a4414396.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://yvsmseuomcb1"
+path="res://.godot/imported/pocket money.mp3-30270eca67905dac19a39e5970d84109.mp3str"
+
+[deps]
+
+source_file="res://data/audio/pocket money.mp3"
+dest_files=["res://.godot/imported/pocket money.mp3-30270eca67905dac19a39e5970d84109.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

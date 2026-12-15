@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://d1rvq7fh38tlu"
+path="res://.godot/imported/in danger.mp3-22b98f4c4bb545fa4add14d9a2510ff9.mp3str"
+
+[deps]
+
+source_file="res://data/audio/in danger.mp3"
+dest_files=["res://.godot/imported/in danger.mp3-22b98f4c4bb545fa4add14d9a2510ff9.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

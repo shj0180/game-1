@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bxcukttc6l8rh"
+path="res://.godot/imported/the pacific ocean.mp3-812ce96f62de89de0e0ad661acd73d45.mp3str"
+
+[deps]
+
+source_file="res://data/audio/the pacific ocean.mp3"
+dest_files=["res://.godot/imported/the pacific ocean.mp3-812ce96f62de89de0e0ad661acd73d45.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

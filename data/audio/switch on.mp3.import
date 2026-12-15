@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://r1piykjii5p"
+path="res://.godot/imported/switch on.mp3-fd4ef03717ea478515b9aebccaa97f0f.mp3str"
+
+[deps]
+
+source_file="res://data/audio/switch on.mp3"
+dest_files=["res://.godot/imported/switch on.mp3-fd4ef03717ea478515b9aebccaa97f0f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

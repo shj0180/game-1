@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bfxvja1jid5mm"
+path="res://.godot/imported/be made of.mp3-32ba24f2e971497e93adee4ab5a2ad51.mp3str"
+
+[deps]
+
+source_file="res://data/audio/be made of.mp3"
+dest_files=["res://.godot/imported/be made of.mp3-32ba24f2e971497e93adee4ab5a2ad51.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

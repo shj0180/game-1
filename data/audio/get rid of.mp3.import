@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://brcn1k7j1gvyr"
+path="res://.godot/imported/get rid of.mp3-07104b8d5bf8b249d423ed97b886856e.mp3str"
+
+[deps]
+
+source_file="res://data/audio/get rid of.mp3"
+dest_files=["res://.godot/imported/get rid of.mp3-07104b8d5bf8b249d423ed97b886856e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

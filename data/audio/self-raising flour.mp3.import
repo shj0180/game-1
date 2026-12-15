@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://drrs5besihh8c"
+path="res://.godot/imported/self-raising flour.mp3-2fa0db44e90fe96e1e7bc5b38ab94031.mp3str"
+
+[deps]
+
+source_file="res://data/audio/self-raising flour.mp3"
+dest_files=["res://.godot/imported/self-raising flour.mp3-2fa0db44e90fe96e1e7bc5b38ab94031.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

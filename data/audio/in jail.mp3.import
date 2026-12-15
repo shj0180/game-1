@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c37uyqer42abo"
+path="res://.godot/imported/in jail.mp3-cf8736b4baeaaa3c18fe837db6443305.mp3str"
+
+[deps]
+
+source_file="res://data/audio/in jail.mp3"
+dest_files=["res://.godot/imported/in jail.mp3-cf8736b4baeaaa3c18fe837db6443305.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

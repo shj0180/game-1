@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ddd24cuqt67da"
+path="res://.godot/imported/greenhouse effect.mp3-eb3f238b21bfe0a0a40e168b2328288e.mp3str"
+
+[deps]
+
+source_file="res://data/audio/greenhouse effect.mp3"
+dest_files=["res://.godot/imported/greenhouse effect.mp3-eb3f238b21bfe0a0a40e168b2328288e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

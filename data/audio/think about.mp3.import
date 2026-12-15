@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://3cf4xjri5svk"
+path="res://.godot/imported/think about.mp3-4f7a11be79117b578dc8cc5a5b6d75e7.mp3str"
+
+[deps]
+
+source_file="res://data/audio/think about.mp3"
+dest_files=["res://.godot/imported/think about.mp3-4f7a11be79117b578dc8cc5a5b6d75e7.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

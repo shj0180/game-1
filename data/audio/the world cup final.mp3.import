@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://drgdi7cvwkdk4"
+path="res://.godot/imported/the world cup final.mp3-2667fd7bf12958e49966d349e8cf781e.mp3str"
+
+[deps]
+
+source_file="res://data/audio/the world cup final.mp3"
+dest_files=["res://.godot/imported/the world cup final.mp3-2667fd7bf12958e49966d349e8cf781e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

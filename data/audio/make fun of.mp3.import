@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://s0e4q2rxlfui"
+path="res://.godot/imported/make fun of.mp3-b33b445f224830896772feeadf663232.mp3str"
+
+[deps]
+
+source_file="res://data/audio/make fun of.mp3"
+dest_files=["res://.godot/imported/make fun of.mp3-b33b445f224830896772feeadf663232.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

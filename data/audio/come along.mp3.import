@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c1dgq2ley1vdn"
+path="res://.godot/imported/come along.mp3-dd8338802f026b29c8535208402b9043.mp3str"
+
+[deps]
+
+source_file="res://data/audio/come along.mp3"
+dest_files=["res://.godot/imported/come along.mp3-dd8338802f026b29c8535208402b9043.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

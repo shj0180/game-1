@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ytu2q124ui7i"
+path="res://.godot/imported/take a look.mp3-0654729d488d1917504b5415a7a7508c.mp3str"
+
+[deps]
+
+source_file="res://data/audio/take a look.mp3"
+dest_files=["res://.godot/imported/take a look.mp3-0654729d488d1917504b5415a7a7508c.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

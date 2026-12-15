@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bxa50xr43gy17"
+path="res://.godot/imported/go after.mp3-a529031c104c113613b5e4d207898b67.mp3str"
+
+[deps]
+
+source_file="res://data/audio/go after.mp3"
+dest_files=["res://.godot/imported/go after.mp3-a529031c104c113613b5e4d207898b67.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

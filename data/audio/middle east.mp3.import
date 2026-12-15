@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b7g6ulbys37ii"
+path="res://.godot/imported/middle east.mp3-9fb857fd62c17ba151336f053188106f.mp3str"
+
+[deps]
+
+source_file="res://data/audio/middle east.mp3"
+dest_files=["res://.godot/imported/middle east.mp3-9fb857fd62c17ba151336f053188106f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

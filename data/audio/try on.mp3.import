@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cjfoufq01wsob"
+path="res://.godot/imported/try on.mp3-f60059cb69f32c8e873a524753d3d123.mp3str"
+
+[deps]
+
+source_file="res://data/audio/try on.mp3"
+dest_files=["res://.godot/imported/try on.mp3-f60059cb69f32c8e873a524753d3d123.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

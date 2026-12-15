@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cvfkppnhbybgr"
+path="res://.godot/imported/with regard to.mp3-240390eaea6fc2a6939cf6fb71127535.mp3str"
+
+[deps]
+
+source_file="res://data/audio/with regard to.mp3"
+dest_files=["res://.godot/imported/with regard to.mp3-240390eaea6fc2a6939cf6fb71127535.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

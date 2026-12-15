@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://d2r5a7q1fnksn"
+path="res://.godot/imported/action film.mp3-f13bc472a4cce664c0d035588a268f21.mp3str"
+
+[deps]
+
+source_file="res://data/audio/action film.mp3"
+dest_files=["res://.godot/imported/action film.mp3-f13bc472a4cce664c0d035588a268f21.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

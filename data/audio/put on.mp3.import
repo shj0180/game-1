@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c2nh056icdk4j"
+path="res://.godot/imported/put on.mp3-dcb8851aaff2f29d2cb936da7448d080.mp3str"
+
+[deps]
+
+source_file="res://data/audio/put on.mp3"
+dest_files=["res://.godot/imported/put on.mp3-dcb8851aaff2f29d2cb936da7448d080.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

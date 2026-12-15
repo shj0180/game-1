@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ypw0byskhkbt"
+path="res://.godot/imported/bring up.mp3-a3a93b9160e237d38786cfd11c563a54.mp3str"
+
+[deps]
+
+source_file="res://data/audio/bring up.mp3"
+dest_files=["res://.godot/imported/bring up.mp3-a3a93b9160e237d38786cfd11c563a54.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

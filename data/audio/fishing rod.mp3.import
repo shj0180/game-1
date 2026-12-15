@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cilqfyn2ncp73"
+path="res://.godot/imported/fishing rod.mp3-12aa7df2bbe8747321238b4888c9485e.mp3str"
+
+[deps]
+
+source_file="res://data/audio/fishing rod.mp3"
+dest_files=["res://.godot/imported/fishing rod.mp3-12aa7df2bbe8747321238b4888c9485e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

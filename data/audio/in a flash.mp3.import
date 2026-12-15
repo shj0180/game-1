@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dwhm8tv26bs45"
+path="res://.godot/imported/in a flash.mp3-6d9dbe827390968fc517098c8d6836bd.mp3str"
+
+[deps]
+
+source_file="res://data/audio/in a flash.mp3"
+dest_files=["res://.godot/imported/in a flash.mp3-6d9dbe827390968fc517098c8d6836bd.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

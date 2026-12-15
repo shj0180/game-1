@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ddiprsib6odck"
+path="res://.godot/imported/catch fire.mp3-a3c49306081d3f1dc8c82533071d8525.mp3str"
+
+[deps]
+
+source_file="res://data/audio/catch fire.mp3"
+dest_files=["res://.godot/imported/catch fire.mp3-a3c49306081d3f1dc8c82533071d8525.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

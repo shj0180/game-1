@@ -1,0 +1,1675 @@
+{
+  "id": "shanghai_grade8_1b",
+  "order": 7,
+  "title": "上海初中八年级（下）",
+  "subtitle": "牛津英语 八年级第二学期 · Unit 1–7",
+  "desc": "3 个模块 · 7 个单元 · 共 322 词",
+  "units": [
+    {
+      "id": "u1",
+      "module": "Module 1 · Nature and environment（自然与环境）",
+      "title": "Unit 1 Trees",
+      "cn": "树木",
+      "words": [
+        {
+          "word": "abroad",
+          "meaning": "(在)国外；到处",
+          "phonetic": "əˈbrɔd"
+        },
+        {
+          "word": "agricultural",
+          "meaning": "农业的",
+          "phonetic": "ˌægrɪˈkəlʧərəl"
+        },
+        {
+          "word": "Arab",
+          "meaning": "阿拉伯的",
+          "phonetic": "ˈeɪrəb"
+        },
+        {
+          "word": "ask for",
+          "meaning": "要；要求；请求",
+          "phonetic": "æsk frər"
+        },
+        {
+          "word": "Atlantic Ocean",
+          "meaning": "大西洋",
+          "phonetic": "əˈtlæntɪk ˈoʊʃən"
+        },
+        {
+          "word": "be familiar to",
+          "meaning": "为…所熟悉；被某人熟悉",
+          "phonetic": "bi fəˈmɪljər tu"
+        },
+        {
+          "word": "Brandy",
+          "meaning": "白兰地酒",
+          "phonetic": "ˈbrændi"
+        },
+        {
+          "word": "call",
+          "meaning": "喊，叫；电话，通话",
+          "phonetic": "kɔl"
+        },
+        {
+          "word": "champagne",
+          "meaning": "香槟酒；香槟酒色",
+          "phonetic": "ʃæmˈpeɪn"
+        },
+        {
+          "word": "Channel Tunnel",
+          "meaning": "英伦海峡海底隧道",
+          "phonetic": "ˈʧænəl ˈtənəl"
+        },
+        {
+          "word": "Chunnel",
+          "meaning": "水底铁路隧道",
+          "phonetic": "ˈʧənəl"
+        },
+        {
+          "word": "coast",
+          "meaning": "海岸；滑坡",
+          "phonetic": "koʊst"
+        },
+        {
+          "word": "conversation",
+          "meaning": "交谈；会话；社交",
+          "phonetic": "ˌkɑnvərˈseɪʃən"
+        },
+        {
+          "word": "crop",
+          "meaning": "庄稼",
+          "phonetic": "krɑp"
+        },
+        {
+          "word": "culture",
+          "meaning": "文化",
+          "phonetic": "ˈkəlʧər"
+        },
+        {
+          "word": "defeat",
+          "meaning": "击败，战胜",
+          "phonetic": "dɪˈfit"
+        },
+        {
+          "word": "designer",
+          "meaning": "设计者",
+          "phonetic": "dɪˈzaɪnər"
+        },
+        {
+          "word": "destination",
+          "meaning": "目的地，终点",
+          "phonetic": "ˌdɛstəˈneɪʃən"
+        },
+        {
+          "word": "effect",
+          "meaning": "效果；作用",
+          "phonetic": "əˈfɛkt"
+        },
+        {
+          "word": "Eiffel Tower",
+          "meaning": "(法国)埃菲尔铁塔",
+          "phonetic": "ˈaɪfəl taʊər"
+        },
+        {
+          "word": "enable",
+          "meaning": "使能够；使可能；使可行",
+          "phonetic": "ɛˈneɪbəl"
+        },
+        {
+          "word": "English Channel",
+          "meaning": "英法之间）英吉利海峡",
+          "phonetic": "ˈɪŋglɪʃ ˈʧænəl"
+        },
+        {
+          "word": "EuroDisney",
+          "meaning": "欧洲迪斯尼",
+          "phonetic": "ˈjuroʊˌdɪzni"
+        },
+        {
+          "word": "excellent",
+          "meaning": "极好的，优秀的",
+          "phonetic": "ˈɛksələnt"
+        },
+        {
+          "word": "flag",
+          "meaning": "旗；标志；旗舰",
+          "phonetic": "flæg"
+        },
+        {
+          "word": "flute",
+          "meaning": "长笛",
+          "phonetic": "flut"
+        },
+        {
+          "word": "force",
+          "meaning": "力量",
+          "phonetic": "fɔrs"
+        },
+        {
+          "word": "funny",
+          "meaning": "有趣的，滑稽可笑的",
+          "phonetic": "ˈfəni"
+        },
+        {
+          "word": "further",
+          "meaning": "远的；远地；进一",
+          "phonetic": "ˈfərðər"
+        },
+        {
+          "word": "go on",
+          "meaning": "继续；过去；继续下去；发生",
+          "phonetic": "goʊ ɑn"
+        },
+        {
+          "word": "goggles",
+          "meaning": "护目镜；防护眼镜",
+          "phonetic": "ˈgɑgəlz"
+        },
+        {
+          "word": "grapevine",
+          "meaning": "葡萄藤；葡萄树",
+          "phonetic": "ˈgreɪpˌvaɪn"
+        },
+        {
+          "word": "grow",
+          "meaning": "生长；发育；种植",
+          "phonetic": "groʊ"
+        },
+        {
+          "word": "heading",
+          "meaning": "标题；题目；航向",
+          "phonetic": "ˈhɛdɪŋ"
+        },
+        {
+          "word": "headline",
+          "meaning": "(报刊的)大字标题",
+          "phonetic": "ˈhɛˌdlaɪn"
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "module": "Module 1 · Nature and environment（自然与环境）",
+      "title": "Unit 2 Water",
+      "cn": "水",
+      "words": [
+        {
+          "word": "announce",
+          "meaning": "宣布，宣告",
+          "phonetic": "əˈnaʊns"
+        },
+        {
+          "word": "arrange",
+          "meaning": "安排，布置",
+          "phonetic": "əreɪnʤ"
+        },
+        {
+          "word": "as well as",
+          "meaning": "也，又",
+          "phonetic": "æz wɛl æz"
+        },
+        {
+          "word": "average",
+          "meaning": "平均；平均数；[商]海损",
+          "phonetic": "ˈævrɪʤ"
+        },
+        {
+          "word": "back",
+          "meaning": "回(原处)；向后",
+          "phonetic": "bæk"
+        },
+        {
+          "word": "belong",
+          "meaning": "属于",
+          "phonetic": "bɪˈlɔŋ"
+        },
+        {
+          "word": "belong to",
+          "meaning": "属于",
+          "phonetic": "bɪˈlɔŋ tu"
+        },
+        {
+          "word": "best-known",
+          "meaning": "流传久远的，最有名的",
+          "phonetic": "bɛst noʊn"
+        },
+        {
+          "word": "bush",
+          "meaning": "灌木；灌木丛；矮树丛",
+          "phonetic": "bʊʃ"
+        },
+        {
+          "word": "certainly",
+          "meaning": "当然，是的；一定，无疑",
+          "phonetic": "ˈsərtənli"
+        },
+        {
+          "word": "chemical",
+          "meaning": "化学制品，化学药品",
+          "phonetic": "ˈkɛmɪkəl"
+        },
+        {
+          "word": "chemistry",
+          "meaning": "化学",
+          "phonetic": "ˈkɛmɪstri"
+        },
+        {
+          "word": "communicate",
+          "meaning": "交流；通讯",
+          "phonetic": "kəmˈjunəˌkeɪt"
+        },
+        {
+          "word": "container",
+          "meaning": "集装箱；容器",
+          "phonetic": "kənˈteɪnər"
+        },
+        {
+          "word": "fact",
+          "meaning": "事实；实际；真相",
+          "phonetic": "fækt"
+        },
+        {
+          "word": "fighter",
+          "meaning": "战士 战斗机 斗士 拳击",
+          "phonetic": "ˈfaɪtər"
+        },
+        {
+          "word": "gas",
+          "meaning": "气体；煤气",
+          "phonetic": "gæs"
+        },
+        {
+          "word": "hardly",
+          "meaning": "几乎不；简直不；不十分",
+          "phonetic": "ˈhɑrdli"
+        },
+        {
+          "word": "hose",
+          "meaning": "水管；橡皮软管；(复数)",
+          "phonetic": "hoʊz"
+        },
+        {
+          "word": "item",
+          "meaning": "项目；条款",
+          "phonetic": "ˈaɪtəm"
+        },
+        {
+          "word": "leader",
+          "meaning": "领袖，领导人",
+          "phonetic": "ˈlidər"
+        },
+        {
+          "word": "let out",
+          "meaning": "放掉，泄露",
+          "phonetic": "lɛt aʊt"
+        },
+        {
+          "word": "life-giving",
+          "meaning": "提神的；给与生命的",
+          "phonetic": "ˈlaɪfˌgɪvɪŋ"
+        },
+        {
+          "word": "magnolia",
+          "meaning": "木兰；木兰花",
+          "phonetic": "mægˈnoʊljə"
+        },
+        {
+          "word": "mention",
+          "meaning": "提到；说起",
+          "phonetic": "ˈmɛnʃən"
+        },
+        {
+          "word": "nasty",
+          "meaning": "令人讨厌的；困难的；",
+          "phonetic": "ˈnæsti"
+        },
+        {
+          "word": "natural",
+          "meaning": "自然的；自然界的；天然的",
+          "phonetic": "ˈnæʧrəl"
+        },
+        {
+          "word": "neatly",
+          "meaning": "整洁地；熟练地；灵巧",
+          "phonetic": "ˈnitli"
+        },
+        {
+          "word": "notebook",
+          "meaning": "笔记簿",
+          "phonetic": "ˈnoʊtˌbʊk"
+        },
+        {
+          "word": "one another",
+          "meaning": "互相；彼此",
+          "phonetic": "hwən əˈnəðər"
+        },
+        {
+          "word": "oxygen",
+          "meaning": "氧气",
+          "phonetic": "ˈɑksəʤən"
+        },
+        {
+          "word": "produce",
+          "meaning": "生产；制造",
+          "phonetic": "prəˈdus"
+        },
+        {
+          "word": "pure",
+          "meaning": "纯的，不掺杂的",
+          "phonetic": "pjʊr"
+        },
+        {
+          "word": "quite a lot",
+          "meaning": "很多，非常多",
+          "phonetic": "kwaɪt eɪ lɑt"
+        },
+        {
+          "word": "release",
+          "meaning": "释放",
+          "phonetic": "riˈlis"
+        },
+        {
+          "word": "replace",
+          "meaning": "取代，代替",
+          "phonetic": "ərˈpleɪs"
+        },
+        {
+          "word": "seed",
+          "meaning": "种子",
+          "phonetic": "sid"
+        },
+        {
+          "word": "signal",
+          "meaning": "信号，暗号",
+          "phonetic": "ˈsɪgnəl"
+        },
+        {
+          "word": "sip",
+          "meaning": "抿；小口喝；[计]单列直",
+          "phonetic": "sɪp"
+        },
+        {
+          "word": "sunbathe",
+          "meaning": "日光浴；太阳灯浴",
+          "phonetic": "ˈsənˌbeɪð"
+        },
+        {
+          "word": "suppose",
+          "meaning": "猜想，假定，料想",
+          "phonetic": "səˈpoʊz"
+        },
+        {
+          "word": "sweet-smelling",
+          "meaning": "甜丝丝气味",
+          "phonetic": "swit sˈmɛlɪŋ"
+        },
+        {
+          "word": "tortoise",
+          "meaning": "龟，乌龟",
+          "phonetic": "ˈtɔrtəs"
+        },
+        {
+          "word": "underground",
+          "meaning": "在地下；秘密地",
+          "phonetic": "ˈəndərˌgraʊnd"
+        },
+        {
+          "word": "unpleasant",
+          "meaning": "使人不愉快的",
+          "phonetic": "ənˈplɛzənt"
+        },
+        {
+          "word": "warn",
+          "meaning": "警告；提醒；预先通知",
+          "phonetic": "wɔrn"
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "module": "Module 1 · Nature and environment（自然与环境）",
+      "title": "Unit 3 Electricity",
+      "cn": "电",
+      "words": [
+        {
+          "word": "above",
+          "meaning": "在…上面；高于",
+          "phonetic": "əˈbəv"
+        },
+        {
+          "word": "against",
+          "meaning": "反对；挨着，靠着",
+          "phonetic": "əˈgeɪnst"
+        },
+        {
+          "word": "antique",
+          "meaning": "古董，古物",
+          "phonetic": "ænˈtik"
+        },
+        {
+          "word": "as soon as",
+          "meaning": "一…就…",
+          "phonetic": "æz sun æz"
+        },
+        {
+          "word": "audience",
+          "meaning": "观众；听众",
+          "phonetic": "ˈɑdiəns"
+        },
+        {
+          "word": "balance",
+          "meaning": "平衡",
+          "phonetic": "ˈbæləns"
+        },
+        {
+          "word": "bark",
+          "meaning": "狗叫",
+          "phonetic": "bɑrk"
+        },
+        {
+          "word": "below",
+          "meaning": "在. . . 下面",
+          "phonetic": "biˈloʊ"
+        },
+        {
+          "word": "book",
+          "meaning": "书；本子",
+          "phonetic": "bʊk"
+        },
+        {
+          "word": "bucket",
+          "meaning": "桶，吊桶，水桶",
+          "phonetic": "ˈbəkɪt"
+        },
+        {
+          "word": "carefully",
+          "meaning": "小心地，仔细地",
+          "phonetic": "ˈkɛrfəli"
+        },
+        {
+          "word": "composition",
+          "meaning": "作文，作曲；构成；合成物",
+          "phonetic": "ˌkɑmpəˈzɪʃən"
+        },
+        {
+          "word": "cough",
+          "meaning": "咳嗽",
+          "phonetic": "kɑf"
+        },
+        {
+          "word": "dead",
+          "meaning": "不运行的；不运转的",
+          "phonetic": "dɛd"
+        },
+        {
+          "word": "deaf",
+          "meaning": "聋的",
+          "phonetic": "dɛf"
+        },
+        {
+          "word": "disability",
+          "meaning": "残疾；无能；无资格；不利",
+          "phonetic": "dɪsəˈbɪlɪtiz"
+        },
+        {
+          "word": "drama",
+          "meaning": "戏剧，戏剧艺术",
+          "phonetic": "ˈdrɑmə"
+        },
+        {
+          "word": "drum",
+          "meaning": "鼓",
+          "phonetic": "drəm"
+        },
+        {
+          "word": "during",
+          "meaning": "在…期间；在…过程",
+          "phonetic": "dərɪŋ"
+        },
+        {
+          "word": "event",
+          "meaning": "事件，大事；竞赛；(体育",
+          "phonetic": "iˈvɛnt"
+        },
+        {
+          "word": "exclaim",
+          "meaning": "大声说；叫喊",
+          "phonetic": "ɪkˈskleɪm"
+        },
+        {
+          "word": "explain",
+          "meaning": "解释，说明",
+          "phonetic": "ɪkˈspleɪn"
+        },
+        {
+          "word": "go off",
+          "meaning": "离开；突然发出响声",
+          "phonetic": "goʊ ɔf"
+        },
+        {
+          "word": "gosh",
+          "meaning": "天啊！哎呀!",
+          "phonetic": "gɑʃ"
+        },
+        {
+          "word": "hear",
+          "meaning": "听见；听说；听取；得知",
+          "phonetic": "hir"
+        },
+        {
+          "word": "horn",
+          "meaning": "喇叭，号角；角",
+          "phonetic": "hɔrn"
+        },
+        {
+          "word": "horrible",
+          "meaning": "可怕的；极讨厌的",
+          "phonetic": "ˈhɔrəbəl"
+        },
+        {
+          "word": "initial",
+          "meaning": "最初的；字首的",
+          "phonetic": "ˌɪˈnɪʃəl"
+        },
+        {
+          "word": "joke",
+          "meaning": "笑话",
+          "phonetic": "ʤoʊk"
+        },
+        {
+          "word": "label",
+          "meaning": "标签",
+          "phonetic": "ˈleɪbəl"
+        },
+        {
+          "word": "lead",
+          "meaning": "领导；带领",
+          "phonetic": "lid"
+        },
+        {
+          "word": "lend",
+          "meaning": "借(出)；把…借给",
+          "phonetic": "lɛnd"
+        },
+        {
+          "word": "letter",
+          "meaning": "信；字母",
+          "phonetic": "ˈlɛtər"
+        },
+        {
+          "word": "location",
+          "meaning": "位置",
+          "phonetic": "loʊˈkeɪʃən"
+        },
+        {
+          "word": "look",
+          "meaning": "看，瞧",
+          "phonetic": "lʊk"
+        },
+        {
+          "word": "look out",
+          "meaning": "留神，当心",
+          "phonetic": "lʊk aʊt"
+        },
+        {
+          "word": "lose",
+          "meaning": "失去；丢失",
+          "phonetic": "luz"
+        },
+        {
+          "word": "mind",
+          "meaning": "思想；想法",
+          "phonetic": "maɪnd"
+        },
+        {
+          "word": "mobile phone",
+          "meaning": "手提电话，手机",
+          "phonetic": "ˈmoʊbəl foʊn"
+        },
+        {
+          "word": "near",
+          "meaning": "近的",
+          "phonetic": "nɪr"
+        },
+        {
+          "word": "oops",
+          "meaning": "哎呀",
+          "phonetic": "ups"
+        },
+        {
+          "word": "painter",
+          "meaning": "画家",
+          "phonetic": "ˈpeɪntər"
+        },
+        {
+          "word": "personally",
+          "meaning": "亲自地；就自己而言",
+          "phonetic": "ˈpərsənəli"
+        },
+        {
+          "word": "receive",
+          "meaning": "收到；得到；接待",
+          "phonetic": "riˈsiv"
+        },
+        {
+          "word": "reception",
+          "meaning": "接待",
+          "phonetic": "riˈsɛpʃən"
+        },
+        {
+          "word": "rent",
+          "meaning": "租；出租",
+          "phonetic": "rɛnt"
+        },
+        {
+          "word": "repeat",
+          "meaning": "重说，重做",
+          "phonetic": "riˈpit"
+        },
+        {
+          "word": "sense",
+          "meaning": "感觉，意识；理解力；判断",
+          "phonetic": "sɛns"
+        },
+        {
+          "word": "sensible",
+          "meaning": "合理的；明智的",
+          "phonetic": "ˈsɛnsəbəl"
+        },
+        {
+          "word": "set",
+          "meaning": "一套，一副，一组，装备，",
+          "phonetic": "sɛt"
+        },
+        {
+          "word": "sight",
+          "meaning": "情景，风景；视力",
+          "phonetic": "saɪt"
+        },
+        {
+          "word": "siren",
+          "meaning": "汽笛；迷人的女人",
+          "phonetic": "ˈsaɪrən"
+        },
+        {
+          "word": "slip",
+          "meaning": "片，条，纸片，纸条，小错",
+          "phonetic": "slɪp"
+        },
+        {
+          "word": "sound",
+          "meaning": "听起来；发出声音",
+          "phonetic": "saʊnd"
+        },
+        {
+          "word": "sudden",
+          "meaning": "突然的",
+          "phonetic": "ˈsədən"
+        },
+        {
+          "word": "surface",
+          "meaning": "表面",
+          "phonetic": "ˈsərfəs"
+        },
+        {
+          "word": "tongue",
+          "meaning": "舌，舌头；语言；口语",
+          "phonetic": "təŋ"
+        },
+        {
+          "word": "touch",
+          "meaning": "触摸，接触",
+          "phonetic": "təʧ"
+        },
+        {
+          "word": "wait",
+          "meaning": "等，等候",
+          "phonetic": "weɪt"
+        },
+        {
+          "word": "watch out",
+          "meaning": "小心；留神",
+          "phonetic": "wɑʧ aʊt"
+        },
+        {
+          "word": "welcome",
+          "meaning": "n.&v. 欢迎 a",
+          "phonetic": "ˈwɛlkəm"
+        },
+        {
+          "word": "wet",
+          "meaning": "潮湿的；有雨的",
+          "phonetic": "wɛt"
+        },
+        {
+          "word": "wheelchair",
+          "meaning": "轮椅",
+          "phonetic": "hˈwiˌlʧɛr"
+        },
+        {
+          "word": "wise",
+          "meaning": "聪明的；英明的；有见识的",
+          "phonetic": "waɪz"
+        },
+        {
+          "word": "word",
+          "meaning": "单词；话语",
+          "phonetic": "wərd"
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "module": "Module 2 · Mass media（大众传媒）",
+      "title": "Unit 4 Newspapers",
+      "cn": "报纸",
+      "words": [
+        {
+          "word": "around",
+          "meaning": "在…周围；大约；到",
+          "phonetic": "əraʊn"
+        },
+        {
+          "word": "at last",
+          "meaning": "最后；最终",
+          "phonetic": "æt læst"
+        },
+        {
+          "word": "battery",
+          "meaning": "电池",
+          "phonetic": "ˈbætəri"
+        },
+        {
+          "word": "be careful with",
+          "meaning": "小心；照顾",
+          "phonetic": "bi ˈkɛrfəl wɪð"
+        },
+        {
+          "word": "behave",
+          "meaning": "表现，行为",
+          "phonetic": "bɪˈheɪv"
+        },
+        {
+          "word": "bill",
+          "meaning": "账单；法案，议案；(美)",
+          "phonetic": "bɪl"
+        },
+        {
+          "word": "bulb",
+          "meaning": "电灯泡；电灯",
+          "phonetic": "bəlb"
+        },
+        {
+          "word": "carry",
+          "meaning": "拿，搬，带，提，抬，抱",
+          "phonetic": "ˈkæri"
+        },
+        {
+          "word": "change",
+          "meaning": "改变；交换",
+          "phonetic": "ʧeɪnʤ"
+        },
+        {
+          "word": "clear",
+          "meaning": "清楚的",
+          "phonetic": "klɪr"
+        },
+        {
+          "word": "comic",
+          "meaning": "喜剧的；滑稽的",
+          "phonetic": "ˈkɑmɪk"
+        },
+        {
+          "word": "connect",
+          "meaning": "连接；关连",
+          "phonetic": "kəˈnɛkt"
+        },
+        {
+          "word": "cooker",
+          "meaning": "炉子，炊具",
+          "phonetic": "ˈkʊkər"
+        },
+        {
+          "word": "customer",
+          "meaning": "顾客",
+          "phonetic": "ˈkəstəmər"
+        },
+        {
+          "word": "encourage",
+          "meaning": "鼓励",
+          "phonetic": "ɛnˈkərɪʤ"
+        },
+        {
+          "word": "explanation",
+          "meaning": "解释，说明",
+          "phonetic": "ˌɛkspləˈneɪʃən"
+        },
+        {
+          "word": "flow",
+          "meaning": "流动",
+          "phonetic": "floʊ"
+        },
+        {
+          "word": "foolish",
+          "meaning": "愚蠢的，傻的",
+          "phonetic": "ˈfulɪʃ"
+        },
+        {
+          "word": "get",
+          "meaning": "成为；得到；具有；到达",
+          "phonetic": "gɛt"
+        },
+        {
+          "word": "grin",
+          "meaning": "露齿而笑，咧着嘴笑",
+          "phonetic": "grɪn"
+        },
+        {
+          "word": "ha",
+          "meaning": "哈(笑声)",
+          "phonetic": "hɑ"
+        },
+        {
+          "word": "hang-glide",
+          "meaning": "滑翔；滑翔机",
+          "phonetic": "hæŋ glaɪd"
+        },
+        {
+          "word": "in a way",
+          "meaning": "在某种程度上",
+          "phonetic": "ɪn eɪ weɪ"
+        },
+        {
+          "word": "invisible",
+          "meaning": "看不见的；无形的",
+          "phonetic": "ˌɪnˈvɪzəbəl"
+        },
+        {
+          "word": "iron",
+          "meaning": "熨斗；烙铁；坚强",
+          "phonetic": "aɪərn"
+        },
+        {
+          "word": "light",
+          "meaning": "光，光亮；灯，灯光",
+          "phonetic": "laɪt"
+        },
+        {
+          "word": "lonely",
+          "meaning": "孤独的，寂寞的",
+          "phonetic": "ˈloʊnli"
+        },
+        {
+          "word": "low",
+          "meaning": "低的；浅的；矮的",
+          "phonetic": "loʊ"
+        },
+        {
+          "word": "make a noise",
+          "meaning": "吵闹，喧哗",
+          "phonetic": "meɪk eɪ nɔɪz"
+        },
+        {
+          "word": "make friends with",
+          "meaning": "与…交朋友",
+          "phonetic": "meɪk frɛndz wɪð"
+        },
+        {
+          "word": "mark",
+          "meaning": "标志；记号；痕迹",
+          "phonetic": "mɑrk"
+        },
+        {
+          "word": "meter",
+          "meaning": "米，公尺",
+          "phonetic": "ˈmitər"
+        },
+        {
+          "word": "monthly",
+          "meaning": "每月的；每月一次的",
+          "phonetic": "ˈmənθli"
+        },
+        {
+          "word": "movement",
+          "meaning": "运动；活动",
+          "phonetic": "ˈmuvmənt"
+        },
+        {
+          "word": "off",
+          "meaning": "离开，脱离，(走)",
+          "phonetic": "ɔf"
+        },
+        {
+          "word": "peephole",
+          "meaning": "窥视孔",
+          "phonetic": "ˈpiːpˌhoʊl"
+        },
+        {
+          "word": "polite",
+          "meaning": "有礼貌的，有教养的",
+          "phonetic": "pəˈlaɪt"
+        },
+        {
+          "word": "politely",
+          "meaning": "有礼貌地；客气地",
+          "phonetic": "pəˈlaɪtli"
+        },
+        {
+          "word": "puzzle",
+          "meaning": "智力玩具；拼图玩具",
+          "phonetic": "ˈpəzəl"
+        },
+        {
+          "word": "scratch",
+          "meaning": "搔；抓",
+          "phonetic": "skræʧ"
+        },
+        {
+          "word": "servant",
+          "meaning": "仆人",
+          "phonetic": "ˈsərvənt"
+        },
+        {
+          "word": "short of",
+          "meaning": "少于，不及外",
+          "phonetic": "ʃɔrt əv"
+        },
+        {
+          "word": "stay up",
+          "meaning": "熬夜",
+          "phonetic": "steɪ əp"
+        },
+        {
+          "word": "story",
+          "meaning": "故事",
+          "phonetic": "ˈstɔri"
+        },
+        {
+          "word": "switch on",
+          "meaning": "用开关)开启",
+          "phonetic": "swɪʧ ɑn"
+        },
+        {
+          "word": "turn on",
+          "meaning": "打开(水、电视、收音机、灯、煤",
+          "phonetic": "tərn ɑn"
+        },
+        {
+          "word": "water heater",
+          "meaning": "热水器",
+          "phonetic": "ˈwɔtər ˈhitər"
+        },
+        {
+          "word": "where",
+          "meaning": "/pron. 哪里；在哪",
+          "phonetic": "hwɛr"
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "module": "Module 2 · Mass media（大众传媒）",
+      "title": "Unit 5 Magazine articles",
+      "cn": "杂志文章",
+      "words": [
+        {
+          "word": "a couple of",
+          "meaning": "两个，两三个，几个",
+          "phonetic": "eɪ ˈkəpəl əv"
+        },
+        {
+          "word": "accept",
+          "meaning": "接受；同意",
+          "phonetic": "ækˈsɛpt"
+        },
+        {
+          "word": "active",
+          "meaning": "积极的，主动的；有活动力",
+          "phonetic": "ˈæktɪv"
+        },
+        {
+          "word": "at work",
+          "meaning": "在工作；上班",
+          "phonetic": "æt wərk"
+        },
+        {
+          "word": "bite",
+          "meaning": "咬；叮",
+          "phonetic": "baɪt"
+        },
+        {
+          "word": "break down",
+          "meaning": "损坏；(把化合物等) 分解",
+          "phonetic": "breɪk daʊn"
+        },
+        {
+          "word": "by",
+          "meaning": "靠近，在…旁；在…",
+          "phonetic": "baɪ"
+        },
+        {
+          "word": "by the way",
+          "meaning": "顺便说；顺便问一下",
+          "phonetic": "baɪ ði weɪ"
+        },
+        {
+          "word": "cheerful",
+          "meaning": "快乐的；愉快的；高兴",
+          "phonetic": "ˈʧɪrfəl"
+        },
+        {
+          "word": "clever",
+          "meaning": "聪明的，伶俐的",
+          "phonetic": "ˈklɛvər"
+        },
+        {
+          "word": "completely",
+          "meaning": "完全地，彻底地；完整",
+          "phonetic": "kəmˈplitli"
+        },
+        {
+          "word": "concern",
+          "meaning": "关系；关心",
+          "phonetic": "kənˈsərn"
+        },
+        {
+          "word": "couple",
+          "meaning": "夫妇；一对",
+          "phonetic": "ˈkəpəl"
+        },
+        {
+          "word": "cup",
+          "meaning": "茶杯，杯子",
+          "phonetic": "kəp"
+        },
+        {
+          "word": "din",
+          "meaning": "喧闹，絮絮不休地说",
+          "phonetic": "dɪn"
+        },
+        {
+          "word": "fair",
+          "meaning": "公平的，合理的",
+          "phonetic": "fɛr"
+        },
+        {
+          "word": "feel like",
+          "meaning": "口】想要",
+          "phonetic": "fil laɪk"
+        },
+        {
+          "word": "generous",
+          "meaning": "慷慨的",
+          "phonetic": "ˈʤɛnərəs"
+        },
+        {
+          "word": "hairdresser",
+          "meaning": "理发师，美容师",
+          "phonetic": "ˈhɛrˌdrɛsər"
+        },
+        {
+          "word": "husband",
+          "meaning": "丈夫",
+          "phonetic": "ˈhəzbənd"
+        },
+        {
+          "word": "imagine",
+          "meaning": "想像；猜想；臆断",
+          "phonetic": "ˌɪˈmæʤən"
+        },
+        {
+          "word": "lazy",
+          "meaning": "懒惰的",
+          "phonetic": "ˈleɪzi"
+        },
+        {
+          "word": "licence",
+          "meaning": "执照；许可证",
+          "phonetic": "ˈlaɪsəns"
+        },
+        {
+          "word": "lively",
+          "meaning": "活泼的；充满生气的",
+          "phonetic": "ˈlaɪvli"
+        },
+        {
+          "word": "loaf",
+          "meaning": "条；块；(一个)面包",
+          "phonetic": "loʊf"
+        },
+        {
+          "word": "medicine",
+          "meaning": "药；内服药；医学",
+          "phonetic": "ˈmɛdəsən"
+        },
+        {
+          "word": "melon",
+          "meaning": "甜瓜",
+          "phonetic": "ˈmɛlən"
+        },
+        {
+          "word": "mess",
+          "meaning": "混乱",
+          "phonetic": "mɛs"
+        },
+        {
+          "word": "mile",
+          "meaning": "英里",
+          "phonetic": "maɪl"
+        },
+        {
+          "word": "paintbrush",
+          "meaning": "画笔；漆刷",
+          "phonetic": "ˈpeɪntˌbrəʃ"
+        },
+        {
+          "word": "persuade",
+          "meaning": "说服",
+          "phonetic": "pərsˈweɪd"
+        },
+        {
+          "word": "racket",
+          "meaning": "球拍；喧闹",
+          "phonetic": "ˈrækɪt"
+        },
+        {
+          "word": "recite",
+          "meaning": "背诵；叙述；列举",
+          "phonetic": "rəˈsaɪt"
+        },
+        {
+          "word": "recorder",
+          "meaning": "录音机；八孔直笛",
+          "phonetic": "riˈkɔrdər"
+        },
+        {
+          "word": "reject",
+          "meaning": "拒绝",
+          "phonetic": "rɪˈʤɛkt"
+        },
+        {
+          "word": "ring",
+          "meaning": "环；戒指，铃声",
+          "phonetic": "rɪŋ"
+        },
+        {
+          "word": "run rings",
+          "meaning": "绕圈跑",
+          "phonetic": "rən rɪŋz"
+        },
+        {
+          "word": "screamer",
+          "meaning": "尖声叫喊的人",
+          "phonetic": "ˈskrimər"
+        },
+        {
+          "word": "serious",
+          "meaning": "严肃的；严重的；认真的",
+          "phonetic": "ˈsɪriəs"
+        },
+        {
+          "word": "slam",
+          "meaning": "砰的关上；发出砰声",
+          "phonetic": "slæm"
+        },
+        {
+          "word": "speaker",
+          "meaning": "演讲人；说话者；演说家；",
+          "phonetic": "ˈspikər"
+        },
+        {
+          "word": "starve",
+          "meaning": "饿死",
+          "phonetic": "stɑrv"
+        },
+        {
+          "word": "stomach",
+          "meaning": "胃，胃部",
+          "phonetic": "ˈstəmək"
+        },
+        {
+          "word": "stone deaf",
+          "meaning": "完全聋的",
+          "phonetic": "stoʊn dɛf"
+        },
+        {
+          "word": "terribly",
+          "meaning": "非常",
+          "phonetic": "ˈtɛrəbli"
+        },
+        {
+          "word": "thank goodness",
+          "meaning": "谢天谢地；幸亏",
+          "phonetic": "θæŋk ˈgʊdnəs"
+        },
+        {
+          "word": "typewriter",
+          "meaning": "打字机",
+          "phonetic": "ˈtaɪˌpraɪtər"
+        },
+        {
+          "word": "uninteresting",
+          "meaning": "无趣味的，乏味的；令",
+          "phonetic": "əˈnɪntrəstɪŋ"
+        },
+        {
+          "word": "whole",
+          "meaning": "整个的，完整的",
+          "phonetic": "hoʊl"
+        },
+        {
+          "word": "work",
+          "meaning": "工作，劳动，事情",
+          "phonetic": "wərk"
+        }
+      ]
+    },
+    {
+      "id": "u6",
+      "module": "Module 3 · Leisure time（休闲时光）",
+      "title": "Unit 6 Travel",
+      "cn": "旅行",
+      "words": [
+        {
+          "word": "clean up",
+          "meaning": "把…)打扫干净；(把…)收拾",
+          "phonetic": "klin əp"
+        },
+        {
+          "word": "comfortably",
+          "meaning": "舒适地",
+          "phonetic": "ˈkəmfərtəbli"
+        },
+        {
+          "word": "complete",
+          "meaning": "完整的；彻底的",
+          "phonetic": "kəmˈplit"
+        },
+        {
+          "word": "daily",
+          "meaning": "日常的；每日的",
+          "phonetic": "ˈdeɪli"
+        },
+        {
+          "word": "decrease",
+          "meaning": "减少，减小",
+          "phonetic": "dɪˈkris"
+        },
+        {
+          "word": "drain",
+          "meaning": "排水；流干",
+          "phonetic": "dreɪn"
+        },
+        {
+          "word": "exercise",
+          "meaning": "练习；习题",
+          "phonetic": "ˈɛksərˌsaɪz"
+        },
+        {
+          "word": "faint",
+          "meaning": "不清楚的，微弱的",
+          "phonetic": "feɪnt"
+        },
+        {
+          "word": "float",
+          "meaning": "漂浮，浮动",
+          "phonetic": "floʊt"
+        },
+        {
+          "word": "freeze",
+          "meaning": "结冰；凝固；惊呆；吓呆",
+          "phonetic": "friz"
+        },
+        {
+          "word": "incomplete",
+          "meaning": "不完全的；不完备的",
+          "phonetic": "ˌɪnkəmˈplit"
+        },
+        {
+          "word": "increase",
+          "meaning": "增加；增长；提高",
+          "phonetic": "ˈɪnˌkris"
+        },
+        {
+          "word": "liquid",
+          "meaning": "液体",
+          "phonetic": "ˈlɪkwəd"
+        },
+        {
+          "word": "manufacture",
+          "meaning": "制造",
+          "phonetic": "ˌmænjəˈfækʧər"
+        },
+        {
+          "word": "matter",
+          "meaning": "要紧事，要紧，事情；问题",
+          "phonetic": "ˈmætər"
+        },
+        {
+          "word": "obey",
+          "meaning": "服从，听从",
+          "phonetic": "oʊˈbeɪ"
+        },
+        {
+          "word": "ordinary",
+          "meaning": "普通的，平常的",
+          "phonetic": "ˈɔrdəˌnɛri"
+        },
+        {
+          "word": "owner",
+          "meaning": "物主；所有者",
+          "phonetic": "ˈoʊnər"
+        },
+        {
+          "word": "plant",
+          "meaning": "种植，播种",
+          "phonetic": "plænt"
+        },
+        {
+          "word": "precious",
+          "meaning": "宝贵的；珍贵的",
+          "phonetic": "ˈprɛʃəs"
+        },
+        {
+          "word": "pump",
+          "meaning": "用泵抽出或压入",
+          "phonetic": "pəmp"
+        },
+        {
+          "word": "rather",
+          "meaning": "相当，宁可；很，非常",
+          "phonetic": "ˈræðər"
+        },
+        {
+          "word": "recipe",
+          "meaning": "食谱；处方；秘诀",
+          "phonetic": "ˈrɛsəpi"
+        },
+        {
+          "word": "remain",
+          "meaning": "保持；留下；余留",
+          "phonetic": "riˈmeɪn"
+        },
+        {
+          "word": "reply",
+          "meaning": "回答",
+          "phonetic": "riˈplaɪ"
+        },
+        {
+          "word": "scientific",
+          "meaning": "科学的",
+          "phonetic": "ˌsaɪənˈtɪfɪk"
+        },
+        {
+          "word": "sewage",
+          "meaning": "污水；下水道；污物",
+          "phonetic": "suəʤ"
+        },
+        {
+          "word": "sink",
+          "meaning": "洗涤槽；污水槽；水槽",
+          "phonetic": "sɪŋk"
+        },
+        {
+          "word": "solid",
+          "meaning": "固体的",
+          "phonetic": "ˈsɑləd"
+        },
+        {
+          "word": "soya sauce",
+          "meaning": "酱油",
+          "phonetic": "sɔɪə sɔs"
+        },
+        {
+          "word": "step",
+          "meaning": "脚步；步骤；梯级",
+          "phonetic": "stɛp"
+        },
+        {
+          "word": "symbol",
+          "meaning": "象征；标志；符号",
+          "phonetic": "ˈsɪmbəl"
+        },
+        {
+          "word": "there",
+          "meaning": "那！你瞧(表示引起注",
+          "phonetic": "ðɛr"
+        },
+        {
+          "word": "thorough",
+          "meaning": "彻底的",
+          "phonetic": "ˈθɔroʊ"
+        },
+        {
+          "word": "treatment",
+          "meaning": "治疗，疗法",
+          "phonetic": "ˈtritmənt"
+        },
+        {
+          "word": "until",
+          "meaning": "直到…时候",
+          "phonetic": "ənˈtɪl"
+        },
+        {
+          "word": "valuable",
+          "meaning": "有价值的",
+          "phonetic": "ˈvæljubəl"
+        },
+        {
+          "word": "vanish",
+          "meaning": "突然不见，消失",
+          "phonetic": "ˈvænɪʃ"
+        },
+        {
+          "word": "weird",
+          "meaning": "怪异的；不可思议的；",
+          "phonetic": "wɪrd"
+        }
+      ]
+    },
+    {
+      "id": "u7",
+      "module": "Module 3 · Leisure time（休闲时光）",
+      "title": "Unit 7 Poems",
+      "cn": "诗歌",
+      "words": [
+        {
+          "word": "absent",
+          "meaning": "不在场的；缺乏的",
+          "phonetic": "ˈæbsənt"
+        },
+        {
+          "word": "according to",
+          "meaning": "根据；按照",
+          "phonetic": "əˈkɔrdɪŋ tu"
+        },
+        {
+          "word": "afraid",
+          "meaning": "害怕的",
+          "phonetic": "əˈfreɪd"
+        },
+        {
+          "word": "agree on",
+          "meaning": "对…取得一致意见",
+          "phonetic": "əˈgri ɑn"
+        },
+        {
+          "word": "annual",
+          "meaning": "年刊，年报",
+          "phonetic": "ˈænjuəl"
+        },
+        {
+          "word": "be pleased at",
+          "meaning": "听到",
+          "phonetic": "bi plizd æt"
+        },
+        {
+          "word": "be pleased with",
+          "meaning": "对…感到满足",
+          "phonetic": "bi plizd wɪð"
+        },
+        {
+          "word": "because of",
+          "meaning": "因为；由于",
+          "phonetic": "bɪkəz əv"
+        },
+        {
+          "word": "briefly",
+          "meaning": "简要地",
+          "phonetic": "ˈbrifli"
+        },
+        {
+          "word": "captain",
+          "meaning": "船长；队长",
+          "phonetic": "ˈkæptən"
+        },
+        {
+          "word": "charge",
+          "meaning": "收费；充电",
+          "phonetic": "ʧɑrʤ"
+        },
+        {
+          "word": "chief",
+          "meaning": "主要的",
+          "phonetic": "ʧif"
+        },
+        {
+          "word": "choice",
+          "meaning": "选择；选择权",
+          "phonetic": "ʧɔɪs"
+        },
+        {
+          "word": "come to the end",
+          "meaning": "结束",
+          "phonetic": "kəm tu ði ɛnd"
+        },
+        {
+          "word": "committee",
+          "meaning": "委员会",
+          "phonetic": "kəˈmɪti"
+        },
+        {
+          "word": "complain",
+          "meaning": "抱怨；埋怨；发牢骚",
+          "phonetic": "kəmˈpleɪn"
+        },
+        {
+          "word": "compliment",
+          "meaning": "称赞；恭维",
+          "phonetic": "ˈkɑmpləmɛnt"
+        },
+        {
+          "word": "conclude",
+          "meaning": "完成，结束；下结论",
+          "phonetic": "kənˈklud"
+        },
+        {
+          "word": "congratulation",
+          "meaning": "祝贺；贺辞",
+          "phonetic": "kənˌgræʧəˈleɪʃən"
+        },
+        {
+          "word": "consider",
+          "meaning": "考虑；认为",
+          "phonetic": "kənˈsɪdər"
+        },
+        {
+          "word": "copy",
+          "meaning": "复制；复印；抄袭",
+          "phonetic": "ˈkɑpi"
+        },
+        {
+          "word": "costume",
+          "meaning": "服装；戏装",
+          "phonetic": "kɑˈstum"
+        },
+        {
+          "word": "delighted",
+          "meaning": "高兴的，快乐的",
+          "phonetic": "dɪˈlaɪtəd"
+        },
+        {
+          "word": "deserve",
+          "meaning": "应受，应得",
+          "phonetic": "dɪˈzərv"
+        },
+        {
+          "word": "edition",
+          "meaning": "版本",
+          "phonetic": "əˈdɪʃən"
+        },
+        {
+          "word": "editor",
+          "meaning": "编者，编辑",
+          "phonetic": "ˈɛdətər"
+        },
+        {
+          "word": "either",
+          "meaning": "两方任一方的；二者之一",
+          "phonetic": "ˈaɪðər"
+        },
+        {
+          "word": "elect",
+          "meaning": "(投票)选举",
+          "phonetic": "ɪˈlɛkt"
+        },
+        {
+          "word": "experience",
+          "meaning": "经验；经历；体验",
+          "phonetic": "ɪkˈspɪriəns"
+        },
+        {
+          "word": "fashion",
+          "meaning": "时尚；时装",
+          "phonetic": "ˈfæʃən"
+        },
+        {
+          "word": "feature",
+          "meaning": "特色；容貌",
+          "phonetic": "ˈfiʧər"
+        },
+        {
+          "word": "fit",
+          "meaning": "健康的，适合的",
+          "phonetic": "fɪt"
+        },
+        {
+          "word": "form into",
+          "meaning": "使成(某种形状)；编成",
+          "phonetic": "fɔrm ɪntə"
+        },
+        {
+          "word": "give out",
+          "meaning": "分发；发表；颁发",
+          "phonetic": "gɪv aʊt"
+        },
+        {
+          "word": "health",
+          "meaning": "健康；卫生",
+          "phonetic": "hɛlθ"
+        },
+        {
+          "word": "hold",
+          "meaning": "持有；拥有；控制",
+          "phonetic": "hoʊld"
+        },
+        {
+          "word": "hour",
+          "meaning": "小时；时间；时刻",
+          "phonetic": "aʊr"
+        },
+        {
+          "word": "in one week's time",
+          "meaning": "在一周往后",
+          "phonetic": "ɪn hwən wiks taɪm"
+        },
+        {
+          "word": "italicize",
+          "meaning": "在字下划横线；强调",
+          "phonetic": "ɪˈtælɪˌsaɪz"
+        }
+      ]
+    }
+  ]
+}

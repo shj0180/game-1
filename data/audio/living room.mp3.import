@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cn86eitxbxl5w"
+path="res://.godot/imported/living room.mp3-02b7f0239d8f3ee2bd6c36904e30ee0d.mp3str"
+
+[deps]
+
+source_file="res://data/audio/living room.mp3"
+dest_files=["res://.godot/imported/living room.mp3-02b7f0239d8f3ee2bd6c36904e30ee0d.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

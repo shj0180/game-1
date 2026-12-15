@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cd2xcojgdlpet"
+path="res://.godot/imported/one another.mp3-b5eaeb5d091715b64d8e28b27430db30.mp3str"
+
+[deps]
+
+source_file="res://data/audio/one another.mp3"
+dest_files=["res://.godot/imported/one another.mp3-b5eaeb5d091715b64d8e28b27430db30.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bfu5f5am0xs2e"
+path="res://.godot/imported/channel tunnel.mp3-fd9d78b10e8a11ab1922f27213f0e979.mp3str"
+
+[deps]
+
+source_file="res://data/audio/channel tunnel.mp3"
+dest_files=["res://.godot/imported/channel tunnel.mp3-fd9d78b10e8a11ab1922f27213f0e979.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

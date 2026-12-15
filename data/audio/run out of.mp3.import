@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cdm8h0pn6nry0"
+path="res://.godot/imported/run out of.mp3-f0e6327118be35315bc7b342c1344648.mp3str"
+
+[deps]
+
+source_file="res://data/audio/run out of.mp3"
+dest_files=["res://.godot/imported/run out of.mp3-f0e6327118be35315bc7b342c1344648.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

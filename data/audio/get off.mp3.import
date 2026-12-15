@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c3t3j1fj0t7uf"
+path="res://.godot/imported/get off.mp3-679616d3f156fe814bc5a27290c42e5d.mp3str"
+
+[deps]
+
+source_file="res://data/audio/get off.mp3"
+dest_files=["res://.godot/imported/get off.mp3-679616d3f156fe814bc5a27290c42e5d.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

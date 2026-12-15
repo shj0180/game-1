@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ddkwjt71mx6fv"
+path="res://.godot/imported/fine arts.mp3-63b8c651948b85fce4c5d689790a8c04.mp3str"
+
+[deps]
+
+source_file="res://data/audio/fine arts.mp3"
+dest_files=["res://.godot/imported/fine arts.mp3-63b8c651948b85fce4c5d689790a8c04.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

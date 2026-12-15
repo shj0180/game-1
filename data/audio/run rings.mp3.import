@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://fomsckha0l02"
+path="res://.godot/imported/run rings.mp3-320b649f2c36636692337b2d7092bc5b.mp3str"
+
+[deps]
+
+source_file="res://data/audio/run rings.mp3"
+dest_files=["res://.godot/imported/run rings.mp3-320b649f2c36636692337b2d7092bc5b.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cc1m8af0wp8x5"
+path="res://.godot/imported/in the end.mp3-0ae2684ee534155721f1e9d2775bc094.mp3str"
+
+[deps]
+
+source_file="res://data/audio/in the end.mp3"
+dest_files=["res://.godot/imported/in the end.mp3-0ae2684ee534155721f1e9d2775bc094.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

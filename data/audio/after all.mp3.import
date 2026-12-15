@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dta1psj40b8uq"
+path="res://.godot/imported/after all.mp3-2bbcf2959c5e2890cc7f9634aae745a8.mp3str"
+
+[deps]
+
+source_file="res://data/audio/after all.mp3"
+dest_files=["res://.godot/imported/after all.mp3-2bbcf2959c5e2890cc7f9634aae745a8.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bhlswlxcfelfv"
+path="res://.godot/imported/in one's view.mp3-2aab19a3f547b4a9f7dc45cd68757a84.mp3str"
+
+[deps]
+
+source_file="res://data/audio/in one's view.mp3"
+dest_files=["res://.godot/imported/in one's view.mp3-2aab19a3f547b4a9f7dc45cd68757a84.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

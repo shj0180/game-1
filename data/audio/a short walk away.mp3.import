@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://r08heex5tq35"
+path="res://.godot/imported/a short walk away.mp3-3b66f9c9ba9100f134a1e3bbf14de69e.mp3str"
+
+[deps]
+
+source_file="res://data/audio/a short walk away.mp3"
+dest_files=["res://.godot/imported/a short walk away.mp3-3b66f9c9ba9100f134a1e3bbf14de69e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

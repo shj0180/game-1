@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dkfmi75m06jg2"
+path="res://.godot/imported/come to life.mp3-213939d0bc926ce4825e8c851dc2e291.mp3str"
+
+[deps]
+
+source_file="res://data/audio/come to life.mp3"
+dest_files=["res://.godot/imported/come to life.mp3-213939d0bc926ce4825e8c851dc2e291.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

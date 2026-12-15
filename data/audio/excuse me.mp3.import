@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bmns8mio787wd"
+path="res://.godot/imported/excuse me.mp3-20272be61151accc1b61b67e4d9c2da8.mp3str"
+
+[deps]
+
+source_file="res://data/audio/excuse me.mp3"
+dest_files=["res://.godot/imported/excuse me.mp3-20272be61151accc1b61b67e4d9c2da8.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

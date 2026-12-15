@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://snn36ksuoaex"
+path="res://.godot/imported/table tennis.mp3-957b3ac2b0e1724a0b68369cb0fd4255.mp3str"
+
+[deps]
+
+source_file="res://data/audio/table tennis.mp3"
+dest_files=["res://.godot/imported/table tennis.mp3-957b3ac2b0e1724a0b68369cb0fd4255.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

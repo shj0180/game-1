@@ -1,0 +1,1122 @@
+{
+  "id": "shanghai_grade7_1a",
+  "order": 4,
+  "title": "上海初中七年级（上）",
+  "subtitle": "牛津英语 七年级第一学期 · Unit 1–10",
+  "desc": "3 个模块 · 10 个单元 · 共 206 词",
+  "units": [
+    {
+      "id": "u1",
+      "module": "Module 1 · Relationships（关系）",
+      "title": "Unit 1 Relatives in Beijing",
+      "cn": "在北京的亲戚",
+      "words": [
+        {
+          "word": "agent",
+          "meaning": "代理人，代理商",
+          "phonetic": "ˈeɪʤənt"
+        },
+        {
+          "word": "ancient",
+          "meaning": "古代的；古老的",
+          "phonetic": "ˈeɪnʃənt"
+        },
+        {
+          "word": "another",
+          "meaning": "再一；另一；别的；不同的",
+          "phonetic": "əˈnəðər"
+        },
+        {
+          "word": "at the end of",
+          "meaning": "在八月底（August）",
+          "phonetic": "æt ði ɛnd əv"
+        },
+        {
+          "word": "brick",
+          "meaning": "砖块，积木",
+          "phonetic": "brɪk"
+        },
+        {
+          "word": "brochure",
+          "meaning": "手册，小册子",
+          "phonetic": "broʊˈʃʊr"
+        },
+        {
+          "word": "expensive",
+          "meaning": "昂贵的",
+          "phonetic": "ɪkˈspɛnsɪv"
+        },
+        {
+          "word": "history",
+          "meaning": "历史；历史学",
+          "phonetic": "ˈhɪstri"
+        },
+        {
+          "word": "holiday",
+          "meaning": "假日；假期；节日",
+          "phonetic": "ˈhɑləˌdeɪ"
+        },
+        {
+          "word": "interest",
+          "meaning": "兴趣，爱好；利息",
+          "phonetic": "ˈɪntəˌrɛst"
+        },
+        {
+          "word": "invite",
+          "meaning": "邀请，招待",
+          "phonetic": "ˌɪnˈvaɪt"
+        },
+        {
+          "word": "mountain",
+          "meaning": "山，山脉",
+          "phonetic": "ˈmaʊntən"
+        },
+        {
+          "word": "national",
+          "meaning": "国家的；全国性的；民族的",
+          "phonetic": "ˈnæʃnəl"
+        },
+        {
+          "word": "raise",
+          "meaning": "举起，使升高；饲养",
+          "phonetic": "reɪz"
+        },
+        {
+          "word": "soon",
+          "meaning": "不久，很快，一会儿",
+          "phonetic": "sun"
+        },
+        {
+          "word": "stone",
+          "meaning": "石头，石料",
+          "phonetic": "stoʊn"
+        },
+        {
+          "word": "swan",
+          "meaning": "天鹅",
+          "phonetic": "swɑn"
+        },
+        {
+          "word": "talk to",
+          "meaning": "责备；与…谈话",
+          "phonetic": "tɔk tu"
+        },
+        {
+          "word": "wonderful",
+          "meaning": "奇妙的；极好的；精彩的",
+          "phonetic": "ˈwəndərfəl"
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "module": "Module 1 · Relationships（关系）",
+      "title": "Unit 2 Our animal friends",
+      "cn": "我们的动物朋友",
+      "words": [
+        {
+          "word": "as",
+          "meaning": "因为；随着",
+          "phonetic": "æz"
+        },
+        {
+          "word": "basket",
+          "meaning": "篮子",
+          "phonetic": "ˈbæskət"
+        },
+        {
+          "word": "blanket",
+          "meaning": "毛毯，毯子",
+          "phonetic": "ˈblæŋkət"
+        },
+        {
+          "word": "blind",
+          "meaning": "瞎的",
+          "phonetic": "blaɪnd"
+        },
+        {
+          "word": "booklet",
+          "meaning": "小册子",
+          "phonetic": "ˈbʊklɪt"
+        },
+        {
+          "word": "care",
+          "meaning": "照料，保护；小心",
+          "phonetic": "kɛr"
+        },
+        {
+          "word": "cave",
+          "meaning": "洞穴",
+          "phonetic": "keɪv"
+        },
+        {
+          "word": "chew",
+          "meaning": "咀嚼",
+          "phonetic": "ʧu"
+        },
+        {
+          "word": "clinic",
+          "meaning": "临床；诊所",
+          "phonetic": "ˈklɪnɪk"
+        },
+        {
+          "word": "cruelty",
+          "meaning": "残忍",
+          "phonetic": "ˈkrulti"
+        },
+        {
+          "word": "guard",
+          "meaning": "守卫；警戒；护卫队；防护",
+          "phonetic": "gɑrd"
+        },
+        {
+          "word": "hunt",
+          "meaning": "狩猎，猎取；寻找",
+          "phonetic": "hənt"
+        },
+        {
+          "word": "lovely",
+          "meaning": "美好的，可爱的",
+          "phonetic": "ˈləvli"
+        },
+        {
+          "word": "missing",
+          "meaning": "遗失的",
+          "phonetic": "ˈmɪsɪŋ"
+        },
+        {
+          "word": "officer",
+          "meaning": "官员",
+          "phonetic": "ˈɔfəsər"
+        },
+        {
+          "word": "police",
+          "meaning": "警察，警务人员；警察局；",
+          "phonetic": "pəˈlis"
+        },
+        {
+          "word": "prefer",
+          "meaning": "更喜欢；宁愿(选择)",
+          "phonetic": "priˈfər"
+        },
+        {
+          "word": "prevention",
+          "meaning": "预防，防止",
+          "phonetic": "priˈvɛnʃən"
+        },
+        {
+          "word": "puppy",
+          "meaning": "小狗，小动物，自负的年轻",
+          "phonetic": "ˈpəpi"
+        },
+        {
+          "word": "safely",
+          "meaning": "安全地",
+          "phonetic": "ˈseɪfli"
+        },
+        {
+          "word": "society",
+          "meaning": "社会",
+          "phonetic": "soʊˈsaɪɪti"
+        },
+        {
+          "word": "someone",
+          "meaning": "有人，某人",
+          "phonetic": "ˈsəmˌwən"
+        },
+        {
+          "word": "special",
+          "meaning": "特别的；专门的",
+          "phonetic": "ˈspɛʃəl"
+        },
+        {
+          "word": "take care of",
+          "meaning": "照顾",
+          "phonetic": "teɪk kɛr əv"
+        },
+        {
+          "word": "thief",
+          "meaning": "窃贼，小偷",
+          "phonetic": "θif"
+        },
+        {
+          "word": "thirsty",
+          "meaning": "渴的",
+          "phonetic": "ˈθərsti"
+        },
+        {
+          "word": "unkind",
+          "meaning": "不友好的",
+          "phonetic": "ənˈkaɪnd"
+        },
+        {
+          "word": "vet",
+          "meaning": "兽医",
+          "phonetic": "vɛt"
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "module": "Module 1 · Relationships（关系）",
+      "title": "Unit 3 Friends from other countries",
+      "cn": "来自其他国家的朋友",
+      "words": [
+        {
+          "word": "Australia",
+          "meaning": "澳洲；澳大利亚",
+          "phonetic": "ɔˈstreɪljə"
+        },
+        {
+          "word": "Australian",
+          "meaning": "澳大利亚人",
+          "phonetic": "ɔˈstreɪljən"
+        },
+        {
+          "word": "Britain",
+          "meaning": "英国；不列颠",
+          "phonetic": "ˈbrɪtən"
+        },
+        {
+          "word": "British",
+          "meaning": "英国的；大不列颠的；英国",
+          "phonetic": "ˈbrɪtɪʃ"
+        },
+        {
+          "word": "Canada",
+          "meaning": "加拿大",
+          "phonetic": "ˈkænədə"
+        },
+        {
+          "word": "Canadian",
+          "meaning": "加拿大的；加拿大人的",
+          "phonetic": "kəˈneɪdiən"
+        },
+        {
+          "word": "crowded",
+          "meaning": "拥挤的",
+          "phonetic": "ˈkraʊdəd"
+        },
+        {
+          "word": "example",
+          "meaning": "例子；榜样",
+          "phonetic": "ɪgˈzæmpəl"
+        },
+        {
+          "word": "for example",
+          "meaning": "例如",
+          "phonetic": "frər ɪgˈzæmpəl"
+        },
+        {
+          "word": "foreigner",
+          "meaning": "外国人",
+          "phonetic": "ˈfɑrnər"
+        },
+        {
+          "word": "India",
+          "meaning": "印度",
+          "phonetic": "ˈɪndiə"
+        },
+        {
+          "word": "Indian",
+          "meaning": "印度的；印地安人的",
+          "phonetic": "ˈɪndiən"
+        },
+        {
+          "word": "international",
+          "meaning": "国际的",
+          "phonetic": "ˌɪntərˈnæʃənɑl"
+        },
+        {
+          "word": "Japanese",
+          "meaning": "日本人；日语",
+          "phonetic": "ˌʤæpəˈniz"
+        },
+        {
+          "word": "junior",
+          "meaning": "初级的；年少的",
+          "phonetic": "ˈʤunjər"
+        },
+        {
+          "word": "magazine",
+          "meaning": "杂志",
+          "phonetic": "ˈmægəˌzin"
+        },
+        {
+          "word": "male",
+          "meaning": "男(性)的；雄的",
+          "phonetic": "meɪl"
+        },
+        {
+          "word": "nationality",
+          "meaning": "国籍；民族",
+          "phonetic": "ˌnæʃəˈnæləti"
+        },
+        {
+          "word": "penfriend",
+          "meaning": "(不见面的)通信朋友",
+          "phonetic": "ˈpɛnˌfrɛnd"
+        },
+        {
+          "word": "sex",
+          "meaning": "性，性别",
+          "phonetic": "sɛks"
+        },
+        {
+          "word": "Toronto",
+          "meaning": "多伦多",
+          "phonetic": "tɔˈrɑntoʊ"
+        },
+        {
+          "word": "yourself",
+          "meaning": "你自己",
+          "phonetic": "jərˈsɛlf"
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "module": "Module 2 · My neighbourhood（我的街区）",
+      "title": "Unit 4 Jobs people do",
+      "cn": "人们的工作",
+      "words": [
+        {
+          "word": "accident",
+          "meaning": "事故，意外的事",
+          "phonetic": "ˈæksədənt"
+        },
+        {
+          "word": "ambulance",
+          "meaning": "救护车",
+          "phonetic": "ˈæmbjələns"
+        },
+        {
+          "word": "architect",
+          "meaning": "建筑师，设计者，造物主",
+          "phonetic": "ˈɑrkəˌtɛkt"
+        },
+        {
+          "word": "arm",
+          "meaning": "臂，支架",
+          "phonetic": "ɑrm"
+        },
+        {
+          "word": "block",
+          "meaning": "阻塞；阻挡",
+          "phonetic": "blɑk"
+        },
+        {
+          "word": "both...and...",
+          "meaning": "两个都，既...又...",
+          "phonetic": "boʊθ ænd",
+          "audio": "res://data/audio/both_and.mp3"
+        },
+        {
+          "word": "broken",
+          "meaning": "弄坏了的 break的过",
+          "phonetic": "ˈbroʊkən"
+        },
+        {
+          "word": "carry",
+          "meaning": "拿，搬，带，提，抬，抱",
+          "phonetic": "ˈkæri"
+        },
+        {
+          "word": "catch fire",
+          "meaning": "着火",
+          "phonetic": "kæʧ faɪr"
+        },
+        {
+          "word": "company",
+          "meaning": "公司；伙伴",
+          "phonetic": "ˈkəmpəˌni"
+        },
+        {
+          "word": "construction",
+          "meaning": "建造，建设",
+          "phonetic": "kənˈstrəkʃən"
+        },
+        {
+          "word": "deliver",
+          "meaning": "递送；接生",
+          "phonetic": "dɪˈlɪvər"
+        },
+        {
+          "word": "engine",
+          "meaning": "发动机，引擎",
+          "phonetic": "ˈɛnʤən"
+        },
+        {
+          "word": "fire engine",
+          "meaning": "消防车",
+          "phonetic": "faɪr ˈɛnʤən"
+        },
+        {
+          "word": "hurt",
+          "meaning": "伤害，受伤；伤",
+          "phonetic": "hərt"
+        },
+        {
+          "word": "knock down",
+          "meaning": "撞倒",
+          "phonetic": "nɑk daʊn"
+        },
+        {
+          "word": "manager",
+          "meaning": "经理；负责人",
+          "phonetic": "ˈmænəʤər"
+        },
+        {
+          "word": "meeting",
+          "meaning": "会议；会见",
+          "phonetic": "ˈmitɪŋ"
+        },
+        {
+          "word": "motorcyclist",
+          "meaning": "骑摩托车的人；乘机车者",
+          "phonetic": "ˈmoʊtərˌsaɪklɪst"
+        },
+        {
+          "word": "neighbour",
+          "meaning": "(=neighbor)邻",
+          "phonetic": "ˈneɪbər"
+        },
+        {
+          "word": "parcel",
+          "meaning": "包裹",
+          "phonetic": "ˈpɑrsəl"
+        },
+        {
+          "word": "removal",
+          "meaning": "搬迁；迁移",
+          "phonetic": "rɪˈmuvəl"
+        },
+        {
+          "word": "rescue",
+          "meaning": "营救，援救",
+          "phonetic": "ˈrɛskju"
+        },
+        {
+          "word": "run away",
+          "meaning": "逃跑，失控",
+          "phonetic": "rən əˈweɪ"
+        },
+        {
+          "word": "scene",
+          "meaning": "(戏剧、电影等的)一场，",
+          "phonetic": "sin"
+        },
+        {
+          "word": "take notes",
+          "meaning": "做笔记；做记录",
+          "phonetic": "teɪk noʊts"
+        },
+        {
+          "word": "towards",
+          "meaning": "向，朝；对于",
+          "phonetic": "tɔrdz"
+        },
+        {
+          "word": "type",
+          "meaning": "打字",
+          "phonetic": "taɪp"
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "module": "Module 2 · My neighbourhood（我的街区）",
+      "title": "Unit 5 Choosing a new flat",
+      "cn": "选择新公寓",
+      "words": [
+        {
+          "word": "agency",
+          "meaning": "媒介，代理，机构，旅行社",
+          "phonetic": "ˈeɪʤənsi"
+        },
+        {
+          "word": "armchair",
+          "meaning": "扶手椅",
+          "phonetic": "ˈɑrmˌʧɛr"
+        },
+        {
+          "word": "balcony",
+          "meaning": "阳台；楼座",
+          "phonetic": "ˈbælkəni"
+        },
+        {
+          "word": "bathroom",
+          "meaning": "浴室，盥洗室",
+          "phonetic": "ˈbæθˌrum"
+        },
+        {
+          "word": "bedroom",
+          "meaning": "寝室，卧室",
+          "phonetic": "ˈbɛˌdrum"
+        },
+        {
+          "word": "choose",
+          "meaning": "选择；挑选",
+          "phonetic": "ʧuz"
+        },
+        {
+          "word": "cupboard",
+          "meaning": "碗柜；橱柜",
+          "phonetic": "ˈkəbərd"
+        },
+        {
+          "word": "estate",
+          "meaning": "物业小区",
+          "phonetic": "ɛˈsteɪt"
+        },
+        {
+          "word": "helper",
+          "meaning": "帮手",
+          "phonetic": "ˈhɛlpər"
+        },
+        {
+          "word": "living room",
+          "meaning": "客厅",
+          "phonetic": "ˈlɪvɪŋ rum"
+        },
+        {
+          "word": "matter",
+          "meaning": "要紧事，要紧，事情；问题",
+          "phonetic": "ˈmætər"
+        },
+        {
+          "word": "next to",
+          "meaning": "紧接着，相邻，次于",
+          "phonetic": "nɛks tu"
+        },
+        {
+          "word": "opposite",
+          "meaning": "相反的；对立的",
+          "phonetic": "ˈɑpəzɪt"
+        },
+        {
+          "word": "rug",
+          "meaning": "小地毯；垫子",
+          "phonetic": "rəg"
+        },
+        {
+          "word": "set",
+          "meaning": "一套，一副，一组，装备，",
+          "phonetic": "sɛt"
+        },
+        {
+          "word": "sofa",
+          "meaning": "(长)沙发",
+          "phonetic": "ˈsoʊfə"
+        },
+        {
+          "word": "suburb",
+          "meaning": "郊区；城外",
+          "phonetic": "ˈsəbərb"
+        },
+        {
+          "word": "sunshine",
+          "meaning": "阳光",
+          "phonetic": "ˈsənˌʃaɪn"
+        },
+        {
+          "word": "tidy",
+          "meaning": "整洁的，干净的",
+          "phonetic": "ˈtaɪdi"
+        },
+        {
+          "word": "tidy up",
+          "meaning": "收拾，整理",
+          "phonetic": "ˈtaɪdi əp"
+        },
+        {
+          "word": "untidy",
+          "meaning": "不整洁的",
+          "phonetic": "ənˈtaɪdi"
+        },
+        {
+          "word": "wardrobe",
+          "meaning": "衣柜；行头；全部戏装",
+          "phonetic": "ˈwɔrˌdroʊb"
+        }
+      ]
+    },
+    {
+      "id": "u6",
+      "module": "Module 2 · My neighbourhood（我的街区）",
+      "title": "Unit 6 Different places",
+      "cn": "不同的地方",
+      "words": [
+        {
+          "word": "bottom",
+          "meaning": "底部；底",
+          "phonetic": "ˈbɑtəm"
+        },
+        {
+          "word": "church",
+          "meaning": "教堂",
+          "phonetic": "ʧərʧ"
+        },
+        {
+          "word": "convenient",
+          "meaning": "方便的",
+          "phonetic": "kənˈvinjənt"
+        },
+        {
+          "word": "exciting",
+          "meaning": "令人激动的；振奋人心的",
+          "phonetic": "ɪkˈsaɪtɪŋ"
+        },
+        {
+          "word": "financial",
+          "meaning": "金融的；财政的",
+          "phonetic": "fəˈnænʃəl"
+        },
+        {
+          "word": "fountain",
+          "meaning": "喷泉，喷水池",
+          "phonetic": "ˈfaʊntən"
+        },
+        {
+          "word": "glove",
+          "meaning": "手套",
+          "phonetic": "gləv"
+        },
+        {
+          "word": "neighbourhood",
+          "meaning": "邻里，邻居关系",
+          "phonetic": "ˈneɪbərˌhʊd"
+        },
+        {
+          "word": "noisy",
+          "meaning": "喧闹的，嘈杂的",
+          "phonetic": "ˈnɔɪzi"
+        },
+        {
+          "word": "peaceful",
+          "meaning": "和平的；平静的",
+          "phonetic": "ˈpisfəl"
+        },
+        {
+          "word": "pleasant",
+          "meaning": "令人愉快的；舒适的",
+          "phonetic": "ˈplɛzənt"
+        },
+        {
+          "word": "relaxing",
+          "meaning": "轻松的",
+          "phonetic": "riˈlæksɪŋ"
+        },
+        {
+          "word": "statue",
+          "meaning": "雕塑；塑像",
+          "phonetic": "ˈstæˌʧu"
+        },
+        {
+          "word": "steep",
+          "meaning": "险峻的；陡峭的；急转直下",
+          "phonetic": "stip"
+        },
+        {
+          "word": "step",
+          "meaning": "脚步；步骤；梯级",
+          "phonetic": "stɛp"
+        },
+        {
+          "word": "storybook",
+          "meaning": "故事书；小说",
+          "phonetic": "ˈstɔriˌbʊk"
+        }
+      ]
+    },
+    {
+      "id": "u7",
+      "module": "Module 2 · My neighbourhood（我的街区）",
+      "title": "Unit 7 Signs around us",
+      "cn": "我们身边的标志",
+      "words": [
+        {
+          "word": "camp",
+          "meaning": "(夏令)营，营地",
+          "phonetic": "kæmp"
+        },
+        {
+          "word": "dice",
+          "meaning": "切成方块",
+          "phonetic": "daɪs"
+        },
+        {
+          "word": "direction",
+          "meaning": "方向；指导；用法说明；趋",
+          "phonetic": "daɪˈrɛkʃɪn"
+        },
+        {
+          "word": "go camping",
+          "meaning": "去野营",
+          "phonetic": "goʊ ˈkæmpɪŋ"
+        },
+        {
+          "word": "hike",
+          "meaning": "远足；徒步旅行",
+          "phonetic": "haɪk"
+        },
+        {
+          "word": "instruction",
+          "meaning": "说明；指示；命令",
+          "phonetic": "ˌɪnˈstrəkʃən"
+        },
+        {
+          "word": "land",
+          "meaning": "陆地；土地",
+          "phonetic": "lænd"
+        },
+        {
+          "word": "luck",
+          "meaning": "运气，好运",
+          "phonetic": "lək"
+        },
+        {
+          "word": "miss",
+          "meaning": "小姐，女士(称呼未婚妇女",
+          "phonetic": "mɪs"
+        },
+        {
+          "word": "player",
+          "meaning": "运动员；比赛者；表演者",
+          "phonetic": "pleɪər"
+        },
+        {
+          "word": "roll",
+          "meaning": "滚动；打滚；卷起",
+          "phonetic": "roʊl"
+        },
+        {
+          "word": "silence",
+          "meaning": "安静，沉默",
+          "phonetic": "ˈsaɪləns"
+        },
+        {
+          "word": "take turns",
+          "meaning": "依次；轮流",
+          "phonetic": "teɪk tərnz"
+        },
+        {
+          "word": "useful",
+          "meaning": "有用的，有益的",
+          "phonetic": "ˈjusfəl"
+        },
+        {
+          "word": "warning",
+          "meaning": "警告；预告；预兆",
+          "phonetic": "ˈwɔrnɪŋ"
+        }
+      ]
+    },
+    {
+      "id": "u8",
+      "module": "Module 3 · Diet and health（饮食与健康）",
+      "title": "Unit 8 Growing healthy, growing strong",
+      "cn": "健康成长",
+      "words": [
+        {
+          "word": "at least",
+          "meaning": "至少",
+          "phonetic": "æt list"
+        },
+        {
+          "word": "bar",
+          "meaning": "酒吧",
+          "phonetic": "bɑr"
+        },
+        {
+          "word": "cartoon",
+          "meaning": "动画片",
+          "phonetic": "kɑrˈtun"
+        },
+        {
+          "word": "crisp",
+          "meaning": "炸薯片",
+          "phonetic": "krɪsp"
+        },
+        {
+          "word": "DVD",
+          "meaning": "数码影碟",
+          "phonetic": "ˌdiˌviˈdi"
+        },
+        {
+          "word": "last",
+          "meaning": "最近刚过去的；最后的",
+          "phonetic": "læst"
+        },
+        {
+          "word": "lemonade",
+          "meaning": "柠檬水",
+          "phonetic": "ˈlɛməˈneɪd"
+        },
+        {
+          "word": "neither",
+          "meaning": "两者都不的",
+          "phonetic": "ˈnaɪðər"
+        },
+        {
+          "word": "not ... any longer",
+          "meaning": "不再",
+          "phonetic": "nɑt  ˈɛni ˈlɔŋgər",
+          "audio": "res://data/audio/not_any_longer.mp3"
+        },
+        {
+          "word": "outing",
+          "meaning": "郊游，远足",
+          "phonetic": "ˈaʊtɪŋ"
+        },
+        {
+          "word": "regularly",
+          "meaning": "有规律地，经常",
+          "phonetic": "ˈrɛgjələrli"
+        },
+        {
+          "word": "sheet",
+          "meaning": "成幅的薄片，薄板；一张纸",
+          "phonetic": "ʃit"
+        },
+        {
+          "word": "used to",
+          "meaning": "过去经常",
+          "phonetic": "juzd tu"
+        },
+        {
+          "word": "war",
+          "meaning": "战争",
+          "phonetic": "wɔr"
+        }
+      ]
+    },
+    {
+      "id": "u9",
+      "module": "Module 3 · Diet and health（饮食与健康）",
+      "title": "Unit 9 International Food Festival",
+      "cn": "国际美食节",
+      "words": [
+        {
+          "word": "add",
+          "meaning": "添加，增加",
+          "phonetic": "æd"
+        },
+        {
+          "word": "baking tray",
+          "meaning": "烤盘",
+          "phonetic": "ˈbeɪkɪŋ treɪ"
+        },
+        {
+          "word": "dough",
+          "meaning": "生面团；[美俚]金钱",
+          "phonetic": "doʊ"
+        },
+        {
+          "word": "firstly",
+          "meaning": "首先，第一",
+          "phonetic": "ˈfərstli"
+        },
+        {
+          "word": "flour",
+          "meaning": "面粉，粉",
+          "phonetic": "flaʊr"
+        },
+        {
+          "word": "hear from",
+          "meaning": "接到... 的信",
+          "phonetic": "hir frəm"
+        },
+        {
+          "word": "homeless",
+          "meaning": "无家可归的",
+          "phonetic": "ˈhoʊmləs"
+        },
+        {
+          "word": "millilitre",
+          "meaning": "[计量] 毫升",
+          "phonetic": "ˈmɪləˌlitər"
+        },
+        {
+          "word": "mixture",
+          "meaning": "混合物",
+          "phonetic": "ˈmɪksʧər"
+        },
+        {
+          "word": "of course",
+          "meaning": "当然",
+          "phonetic": "əv kɔrs"
+        },
+        {
+          "word": "oven",
+          "meaning": "烤炉，烤箱",
+          "phonetic": "ˈəvən"
+        },
+        {
+          "word": "pie",
+          "meaning": "甜馅饼",
+          "phonetic": "paɪ"
+        },
+        {
+          "word": "pour",
+          "meaning": "倾泻；不断流出；倒",
+          "phonetic": "pɔr"
+        },
+        {
+          "word": "raisin",
+          "meaning": "葡萄干",
+          "phonetic": "ˈreɪzɪn"
+        },
+        {
+          "word": "scone",
+          "meaning": "（英）烤饼；司康饼",
+          "phonetic": "skoʊn"
+        },
+        {
+          "word": "secondly",
+          "meaning": "第二；其次",
+          "phonetic": "ˈsɛkəndli"
+        },
+        {
+          "word": "self-raising flour",
+          "meaning": "自发面粉",
+          "phonetic": "sɛlf ˈreɪzɪŋ flaʊr"
+        },
+        {
+          "word": "sincerely",
+          "meaning": "真诚地",
+          "phonetic": "sɪnˈsɪrli"
+        },
+        {
+          "word": "sprinkle",
+          "meaning": "撒(粉末状物)；洒(液体",
+          "phonetic": "ˈsprɪŋkəl"
+        },
+        {
+          "word": "Thai",
+          "meaning": "泰国人",
+          "phonetic": "taɪ"
+        },
+        {
+          "word": "wide",
+          "meaning": "宽阔的；广泛的",
+          "phonetic": "waɪd"
+        }
+      ]
+    },
+    {
+      "id": "u10",
+      "module": "Module 3 · Diet and health（饮食与健康）",
+      "title": "Unit 10 A birthday party",
+      "cn": "生日聚会",
+      "words": [
+        {
+          "word": "add ... to ...",
+          "meaning": "加，增加；加重；更加",
+          "phonetic": "æd  tu",
+          "audio": "res://data/audio/add_to.mp3"
+        },
+        {
+          "word": "balloon",
+          "meaning": "气球",
+          "phonetic": "bəˈlun"
+        },
+        {
+          "word": "battery",
+          "meaning": "电池",
+          "phonetic": "ˈbætəri"
+        },
+        {
+          "word": "beat",
+          "meaning": "敲打；跳动；打赢",
+          "phonetic": "bit"
+        },
+        {
+          "word": "charcoal",
+          "meaning": "木炭",
+          "phonetic": "ˈʧɑrˌkoʊl"
+        },
+        {
+          "word": "chess",
+          "meaning": "象棋，国际象棋",
+          "phonetic": "ʧɛs"
+        },
+        {
+          "word": "decorate",
+          "meaning": "装饰…，修饰…",
+          "phonetic": "ˈdɛkərˌeɪt"
+        },
+        {
+          "word": "everybody",
+          "meaning": "每人，人人",
+          "phonetic": "ˈɛvriˌbɑdi"
+        },
+        {
+          "word": "fork",
+          "meaning": "叉，餐叉",
+          "phonetic": "fɔrk"
+        },
+        {
+          "word": "forward",
+          "meaning": "向前地",
+          "phonetic": "ˈfɔrwərd"
+        },
+        {
+          "word": "icing",
+          "meaning": "结冰；糖衣；酥皮",
+          "phonetic": "ˈaɪsɪŋ"
+        },
+        {
+          "word": "ingredient",
+          "meaning": "原料；要素；组成部分",
+          "phonetic": "ˌɪnˈgridiənt"
+        },
+        {
+          "word": "karaoke",
+          "meaning": "卡拉OK",
+          "phonetic": "ˌkɛriˈoʊki"
+        },
+        {
+          "word": "look forward to",
+          "meaning": "盼望",
+          "phonetic": "lʊk ˈfɔrwərd tu"
+        },
+        {
+          "word": "pity",
+          "meaning": "怜悯，同情；憾事",
+          "phonetic": "ˈpɪti"
+        },
+        {
+          "word": "powder",
+          "meaning": "粉，粉末",
+          "phonetic": "ˈpaʊdər"
+        },
+        {
+          "word": "sound",
+          "meaning": "听起来；发出声音",
+          "phonetic": "saʊnd"
+        },
+        {
+          "word": "soya milk",
+          "meaning": "豆奶，豆浆",
+          "phonetic": "sɔɪə mɪlk"
+        },
+        {
+          "word": "spring roll",
+          "meaning": "中国的）春卷；弹簧辊；薄饼",
+          "phonetic": "sprɪŋ roʊl"
+        },
+        {
+          "word": "stir",
+          "meaning": "搅动；搅合；搅拌",
+          "phonetic": "stər"
+        },
+        {
+          "word": "thirdly",
+          "meaning": "第三",
+          "phonetic": "ˈθərdli"
+        }
+      ]
+    }
+  ]
+}

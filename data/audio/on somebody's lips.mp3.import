@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c56tpojmsboja"
+path="res://.godot/imported/on somebody's lips.mp3-c7c9c74dc9b2784fea7035a47334c329.mp3str"
+
+[deps]
+
+source_file="res://data/audio/on somebody's lips.mp3"
+dest_files=["res://.godot/imported/on somebody's lips.mp3-c7c9c74dc9b2784fea7035a47334c329.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

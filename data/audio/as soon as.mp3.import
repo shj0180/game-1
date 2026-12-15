@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dwcfvaxilcdhd"
+path="res://.godot/imported/as soon as.mp3-6b27322806e22067c0c265ea17f5ef80.mp3str"
+
+[deps]
+
+source_file="res://data/audio/as soon as.mp3"
+dest_files=["res://.godot/imported/as soon as.mp3-6b27322806e22067c0c265ea17f5ef80.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

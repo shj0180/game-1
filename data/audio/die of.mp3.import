@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cs4uvktfid364"
+path="res://.godot/imported/die of.mp3-e9fde8f1d2067171532f3ef5d688a7ea.mp3str"
+
+[deps]
+
+source_file="res://data/audio/die of.mp3"
+dest_files=["res://.godot/imported/die of.mp3-e9fde8f1d2067171532f3ef5d688a7ea.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

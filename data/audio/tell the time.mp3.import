@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://v7ik5cpbq516"
+path="res://.godot/imported/tell the time.mp3-80e625d8560c4d5f2c12dde6966ba6e2.mp3str"
+
+[deps]
+
+source_file="res://data/audio/tell the time.mp3"
+dest_files=["res://.godot/imported/tell the time.mp3-80e625d8560c4d5f2c12dde6966ba6e2.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

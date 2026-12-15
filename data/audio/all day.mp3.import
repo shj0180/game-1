@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://yjxdvdf8060m"
+path="res://.godot/imported/all day.mp3-1e0c1948642c949eeb333e3e617818e6.mp3str"
+
+[deps]
+
+source_file="res://data/audio/all day.mp3"
+dest_files=["res://.godot/imported/all day.mp3-1e0c1948642c949eeb333e3e617818e6.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

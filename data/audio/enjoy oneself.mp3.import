@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c43axgh5m6oth"
+path="res://.godot/imported/enjoy oneself.mp3-6887f2a0c68c21f6533a9413352a6ff0.mp3str"
+
+[deps]
+
+source_file="res://data/audio/enjoy oneself.mp3"
+dest_files=["res://.godot/imported/enjoy oneself.mp3-6887f2a0c68c21f6533a9413352a6ff0.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

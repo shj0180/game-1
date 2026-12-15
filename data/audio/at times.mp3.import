@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://woaqbb6nbf24"
+path="res://.godot/imported/at times.mp3-59d3b34c2cad84e1860649c54f8d5771.mp3str"
+
+[deps]
+
+source_file="res://data/audio/at times.mp3"
+dest_files=["res://.godot/imported/at times.mp3-59d3b34c2cad84e1860649c54f8d5771.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

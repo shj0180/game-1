@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dj7fan4yodfcj"
+path="res://.godot/imported/pay attention to.mp3-5748d49c92d912477da310bd9f264329.mp3str"
+
+[deps]
+
+source_file="res://data/audio/pay attention to.mp3"
+dest_files=["res://.godot/imported/pay attention to.mp3-5748d49c92d912477da310bd9f264329.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

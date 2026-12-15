@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://7v27rx7035dr"
+path="res://.godot/imported/behind bars.mp3-8c1791f722a2a2957c3671df4a383674.mp3str"
+
+[deps]
+
+source_file="res://data/audio/behind bars.mp3"
+dest_files=["res://.godot/imported/behind bars.mp3-8c1791f722a2a2957c3671df4a383674.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

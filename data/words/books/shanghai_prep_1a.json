@@ -13,67 +13,83 @@
    "words": [
     {
      "word": "family",
-     "meaning": "家庭"
+     "meaning": "家庭",
+     "phonetic": "ˈfæməli"
     },
     {
      "word": "relative",
-     "meaning": "亲戚"
+     "meaning": "亲戚",
+     "phonetic": "ˈrɛlətɪv"
     },
     {
      "word": "grandfather",
-     "meaning": "祖父；外祖父"
+     "meaning": "祖父；外祖父",
+     "phonetic": "ˈgrænˌfɑðər"
     },
     {
      "word": "grandmother",
-     "meaning": "祖母；外祖母"
+     "meaning": "祖母；外祖母",
+     "phonetic": "ˈgrændˌməðər"
     },
     {
      "word": "grandson",
-     "meaning": "孙子；外孙"
+     "meaning": "孙子；外孙",
+     "phonetic": "ˈgrændˌsən"
     },
     {
      "word": "granddaughter",
-     "meaning": "孙女；外孙女"
+     "meaning": "孙女；外孙女",
+     "phonetic": "ˈgrænˌdɔtər"
     },
     {
      "word": "family tree",
-     "meaning": "家谱"
+     "meaning": "家谱",
+     "phonetic": "ˈfæməli tri"
     },
     {
      "word": "member",
-     "meaning": "成员"
+     "meaning": "成员",
+     "phonetic": "ˈmɛmbər"
     },
     {
      "word": "only",
-     "meaning": "唯一的"
+     "meaning": "唯一的",
+     "phonetic": "ˈoʊnli"
     },
     {
      "word": "cousin",
-     "meaning": "表（堂）兄弟姐妹"
+     "meaning": "表（堂）兄弟姐妹",
+     "phonetic": "ˈkəzən"
     },
     {
      "word": "uncle",
-     "meaning": "叔叔；舅舅"
+     "meaning": "叔叔；舅舅",
+     "phonetic": "ˈəŋkəl"
     },
     {
      "word": "aunt",
-     "meaning": "阿姨；姑姑"
+     "meaning": "阿姨；姑姑",
+     "phonetic": "ɔnt"
     },
     {
      "word": "son",
-     "meaning": "儿子"
+     "meaning": "儿子",
+     "phonetic": "sən"
     },
     {
      "word": "daughter",
-     "meaning": "女儿"
+     "meaning": "女儿",
+     "phonetic": "ˈdɔtər"
     },
     {
      "word": "nephew",
-     "meaning": "侄子；外甥"
+     "meaning": "侄子；外甥",
+     "phonetic": "ˈnɛfju"
     },
     {
      "word": "niece",
-     "meaning": "侄女；外甥女"
+     "meaning": "侄女；外甥女",
+     "phonetic": "nis"
     }
    ]
   },
@@ -85,59 +101,73 @@
    "words": [
     {
      "word": "classmate",
-     "meaning": "同学"
+     "meaning": "同学",
+     "phonetic": "ˈklæsˌmeɪt"
     },
     {
      "word": "friendly",
-     "meaning": "友好的"
+     "meaning": "友好的",
+     "phonetic": "ˈfrɛndli"
     },
     {
      "word": "helpful",
-     "meaning": "乐于助人的"
+     "meaning": "乐于助人的",
+     "phonetic": "ˈhɛlpfəl"
     },
     {
      "word": "kind",
-     "meaning": "友善的；和蔼的"
+     "meaning": "友善的；和蔼的",
+     "phonetic": "kaɪnd"
     },
     {
      "word": "naughty",
-     "meaning": "淘气的"
+     "meaning": "淘气的",
+     "phonetic": "ˈnɔti"
     },
     {
      "word": "each other",
-     "meaning": "互相"
+     "meaning": "互相",
+     "phonetic": "iʧ ˈəðər"
     },
     {
      "word": "other",
-     "meaning": "其他的"
+     "meaning": "其他的",
+     "phonetic": "ˈəðər"
     },
     {
      "word": "never",
-     "meaning": "从不"
+     "meaning": "从不",
+     "phonetic": "ˈnɛvər"
     },
     {
      "word": "almost",
-     "meaning": "几乎"
+     "meaning": "几乎",
+     "phonetic": "ˈɔlˌmoʊst"
     },
     {
      "word": "cycle",
-     "meaning": "骑自行车"
+     "meaning": "骑自行车",
+     "phonetic": "ˈsaɪkəl"
     },
     {
      "word": "badminton",
-     "meaning": "羽毛球"
+     "meaning": "羽毛球",
+     "phonetic": "ˈbædˌmɪntən"
     },
     {
      "word": "go shopping",
-     "meaning": "去购物"
+     "meaning": "去购物",
+     "phonetic": "goʊ ˈʃɑpɪŋ"
     },
     {
      "word": "shop",
-     "meaning": "商店"
+     "meaning": "商店",
+     "phonetic": "ʃɑp"
     },
     {
      "word": "else",
-     "meaning": "其他；别的"
+     "meaning": "其他；别的",
+     "phonetic": "ɛls"
     }
    ]
   },
@@ -149,75 +179,93 @@
    "words": [
     {
      "word": "weekend",
-     "meaning": "周末"
+     "meaning": "周末",
+     "phonetic": "ˈwiˌkɪnd"
     },
     {
      "word": "seaside",
-     "meaning": "海边"
+     "meaning": "海边",
+     "phonetic": "ˈsiˌsaɪd"
     },
     {
      "word": "bay",
-     "meaning": "海湾"
+     "meaning": "海湾",
+     "phonetic": "beɪ"
     },
     {
      "word": "island",
-     "meaning": "岛屿"
+     "meaning": "岛屿",
+     "phonetic": "ˈaɪlənd"
     },
     {
      "word": "sandcastle",
-     "meaning": "沙堡"
+     "meaning": "沙堡",
+     "phonetic": "ˈsændˌkæsəl"
     },
     {
      "word": "kite",
-     "meaning": "风筝"
+     "meaning": "风筝",
+     "phonetic": "kaɪt"
     },
     {
      "word": "barbecue",
-     "meaning": "烧烤"
+     "meaning": "烧烤",
+     "phonetic": "ˈbɑrbɪˌkju"
     },
     {
      "word": "activity",
-     "meaning": "活动"
+     "meaning": "活动",
+     "phonetic": "ækˈtɪvɪti"
     },
     {
      "word": "museum",
-     "meaning": "博物馆"
+     "meaning": "博物馆",
+     "phonetic": "mˈjuziəm"
     },
     {
      "word": "market",
-     "meaning": "市场"
+     "meaning": "市场",
+     "phonetic": "ˈmɑrkɪt"
     },
     {
      "word": "lucky",
-     "meaning": "幸运的"
+     "meaning": "幸运的",
+     "phonetic": "ˈləki"
     },
     {
      "word": "spend",
-     "meaning": "度过；花费"
+     "meaning": "度过；花费",
+     "phonetic": "spɛnd"
     },
     {
      "word": "collect",
-     "meaning": "收集"
+     "meaning": "收集",
+     "phonetic": "kəˈlɛkt"
     },
     {
      "word": "album",
-     "meaning": "相册"
+     "meaning": "相册",
+     "phonetic": "ˈælbəm"
     },
     {
      "word": "trip",
-     "meaning": "旅行"
+     "meaning": "旅行",
+     "phonetic": "trɪp"
     },
     {
      "word": "cost",
-     "meaning": "花费"
+     "meaning": "花费",
+     "phonetic": "kɔst"
     },
     {
      "word": "plan",
-     "meaning": "计划"
+     "meaning": "计划",
+     "phonetic": "plæn"
     },
     {
      "word": "dragon",
-     "meaning": "龙"
+     "meaning": "龙",
+     "phonetic": "ˈdrægən"
     }
    ]
   },
@@ -229,71 +277,88 @@
    "words": [
     {
      "word": "postman",
-     "meaning": "邮递员"
+     "meaning": "邮递员",
+     "phonetic": "ˈpoʊstmən"
     },
     {
      "word": "fireman",
-     "meaning": "消防员"
+     "meaning": "消防员",
+     "phonetic": "ˈfaɪrmən"
     },
     {
      "word": "pilot",
-     "meaning": "飞行员"
+     "meaning": "飞行员",
+     "phonetic": "ˈpaɪlət"
     },
     {
      "word": "dentist",
-     "meaning": "牙医"
+     "meaning": "牙医",
+     "phonetic": "ˈdɛntɪst"
     },
     {
      "word": "clerk",
-     "meaning": "职员"
+     "meaning": "职员",
+     "phonetic": "klərk"
     },
     {
      "word": "bank",
-     "meaning": "银行"
+     "meaning": "银行",
+     "phonetic": "bæŋk"
     },
     {
      "word": "secretary",
-     "meaning": "秘书"
+     "meaning": "秘书",
+     "phonetic": "ˈsɛkrəˌtɛri"
     },
     {
      "word": "shop assistant",
-     "meaning": "店员"
+     "meaning": "店员",
+     "phonetic": "ʃɑp əˈsɪstənt"
     },
     {
      "word": "interview",
-     "meaning": "面试；采访"
+     "meaning": "面试；采访",
+     "phonetic": "ˈɪntərvˌju"
     },
     {
      "word": "teach",
-     "meaning": "教"
+     "meaning": "教",
+     "phonetic": "tiʧ"
     },
     {
      "word": "put out",
-     "meaning": "扑灭"
+     "meaning": "扑灭",
+     "phonetic": "pʊt aʊt"
     },
     {
      "word": "find out",
-     "meaning": "查明"
+     "meaning": "查明",
+     "phonetic": "faɪnd aʊt"
     },
     {
      "word": "age",
-     "meaning": "年龄"
+     "meaning": "年龄",
+     "phonetic": "eɪʤ"
     },
     {
      "word": "finish",
-     "meaning": "完成"
+     "meaning": "完成",
+     "phonetic": "ˈfɪnɪʃ"
     },
     {
      "word": "if",
-     "meaning": "如果"
+     "meaning": "如果",
+     "phonetic": "ɪf"
     },
     {
      "word": "person",
-     "meaning": "人"
+     "meaning": "人",
+     "phonetic": "ˈpərsən"
     },
     {
      "word": "policewoman",
-     "meaning": "女警察"
+     "meaning": "女警察",
+     "phonetic": "pəˈlisˌwʊmən"
     }
    ]
   },
@@ -305,63 +370,78 @@
    "words": [
     {
      "word": "invitation",
-     "meaning": "邀请；请柬"
+     "meaning": "邀请；请柬",
+     "phonetic": "ˌɪnvɪˈteɪʃən"
     },
     {
      "word": "club",
-     "meaning": "俱乐部"
+     "meaning": "俱乐部",
+     "phonetic": "kləb"
     },
     {
      "word": "craft",
-     "meaning": "手艺；工艺"
+     "meaning": "手艺；工艺",
+     "phonetic": "kræft"
     },
     {
      "word": "project",
-     "meaning": "项目；课题"
+     "meaning": "项目；课题",
+     "phonetic": "ˈprɑʤɛkt"
     },
     {
      "word": "classroom",
-     "meaning": "教室"
+     "meaning": "教室",
+     "phonetic": "ˈklæsˌrum"
     },
     {
      "word": "arrive",
-     "meaning": "到达"
+     "meaning": "到达",
+     "phonetic": "əraɪv"
     },
     {
      "word": "parent",
-     "meaning": "家长"
+     "meaning": "家长",
+     "phonetic": "ˈpɛrənt"
     },
     {
      "word": "noticeboard",
-     "meaning": "布告栏"
+     "meaning": "布告栏",
+     "phonetic": "ˈnoʊtɪsbɔːrd"
     },
     {
      "word": "choir",
-     "meaning": "合唱队"
+     "meaning": "合唱队",
+     "phonetic": "kwaɪər"
     },
     {
      "word": "entrance",
-     "meaning": "入口"
+     "meaning": "入口",
+     "phonetic": "ˈɛntrəns"
     },
     {
      "word": "programme",
-     "meaning": "节目单"
+     "meaning": "节目单",
+     "phonetic": "ˈproʊˌgræm"
     },
     {
      "word": "ground",
-     "meaning": "操场；场地"
+     "meaning": "操场；场地",
+     "phonetic": "graʊnd"
     },
     {
      "word": "first",
-     "meaning": "第一"
+     "meaning": "第一",
+     "phonetic": "fərst"
     },
     {
      "word": "next",
-     "meaning": "下一个"
+     "meaning": "下一个",
+     "phonetic": "nɛkst"
     },
     {
      "word": "finally",
-     "meaning": "最后"
+     "meaning": "最后",
+     "phonetic": "ˈfaɪnəli"
     }
    ]
   },
@@ -373,71 +453,88 @@
    "words": [
     {
      "word": "travel",
-     "meaning": "旅行；出行"
+     "meaning": "旅行；出行",
+     "phonetic": "ˈtrævəl"
     },
     {
      "word": "ferry",
-     "meaning": "渡轮"
+     "meaning": "渡轮",
+     "phonetic": "ˈfɛri"
     },
     {
      "word": "minute",
-     "meaning": "分钟"
+     "meaning": "分钟",
+     "phonetic": "ˈmɪnət"
     },
     {
      "word": "hour",
-     "meaning": "小时"
+     "meaning": "小时",
+     "phonetic": "aʊər"
     },
     {
      "word": "half an hour",
-     "meaning": "半小时"
+     "meaning": "半小时",
+     "phonetic": "hæf ən aʊər"
     },
     {
      "word": "a lot of",
-     "meaning": "许多"
+     "meaning": "许多",
+     "phonetic": "ə lɔt əv"
     },
     {
      "word": "a few",
-     "meaning": "一些"
+     "meaning": "一些",
+     "phonetic": "ə fju"
     },
     {
      "word": "board",
-     "meaning": "上（车、船）"
+     "meaning": "上（车、船）",
+     "phonetic": "bɔrd"
     },
     {
      "word": "advertisement",
-     "meaning": "广告"
+     "meaning": "广告",
+     "phonetic": "ˌædvərˈtaɪzmənt"
     },
     {
      "word": "hotel",
-     "meaning": "旅馆"
+     "meaning": "旅馆",
+     "phonetic": "hoʊˈtɛl"
     },
     {
      "word": "light rail",
-     "meaning": "轻轨"
+     "meaning": "轻轨",
+     "phonetic": "laɪt reɪl"
     },
     {
      "word": "housing estate",
-     "meaning": "住宅区"
+     "meaning": "住宅区",
+     "phonetic": "ˈhaʊzɪŋ ɛˈsteɪt"
     },
     {
      "word": "kindergarten",
-     "meaning": "幼儿园"
+     "meaning": "幼儿园",
+     "phonetic": "ˈkɪndərˌgɑrtən"
     },
     {
      "word": "department store",
-     "meaning": "百货商店"
+     "meaning": "百货商店",
+     "phonetic": "dɪˈpɑrtmənt stɔr"
     },
     {
      "word": "temple",
-     "meaning": "寺庙"
+     "meaning": "寺庙",
+     "phonetic": "ˈtɛmpəl"
     },
     {
      "word": "wait for",
-     "meaning": "等待"
+     "meaning": "等待",
+     "phonetic": "weɪt fər"
     },
     {
      "word": "about",
-     "meaning": "大约"
+     "meaning": "大约",
+     "phonetic": "əˈbaʊt"
     }
    ]
   },
@@ -449,59 +546,73 @@
    "words": [
     {
      "word": "rule",
-     "meaning": "规则"
+     "meaning": "规则",
+     "phonetic": "rul"
     },
     {
      "word": "mean",
-     "meaning": "意思是；意味着"
+     "meaning": "意思是；意味着",
+     "phonetic": "min"
     },
     {
      "word": "loud",
-     "meaning": "大声的"
+     "meaning": "大声的",
+     "phonetic": "laʊd"
     },
     {
      "word": "enter",
-     "meaning": "进入"
+     "meaning": "进入",
+     "phonetic": "ˈɛnər"
     },
     {
      "word": "exit",
-     "meaning": "出口"
+     "meaning": "出口",
+     "phonetic": "ˈɛksət"
     },
     {
      "word": "centre",
-     "meaning": "中心"
+     "meaning": "中心",
+     "phonetic": "ˈsɛntər"
     },
     {
      "word": "upstairs",
-     "meaning": "楼上"
+     "meaning": "楼上",
+     "phonetic": "əpˈstɛrz"
     },
     {
      "word": "in the middle",
-     "meaning": "在中间"
+     "meaning": "在中间",
+     "phonetic": "ɪn ðə ˈmɪdəl"
     },
     {
      "word": "middle",
-     "meaning": "中间"
+     "meaning": "中间",
+     "phonetic": "ˈmɪdəl"
     },
     {
      "word": "on the right",
-     "meaning": "在右边"
+     "meaning": "在右边",
+     "phonetic": "ɔn ðə raɪt"
     },
     {
      "word": "on the left",
-     "meaning": "在左边"
+     "meaning": "在左边",
+     "phonetic": "ɔn ðə lɛft"
     },
     {
      "word": "escalator",
-     "meaning": "自动扶梯"
+     "meaning": "自动扶梯",
+     "phonetic": "ˈɛskəˌleɪtər"
     },
     {
      "word": "lift",
-     "meaning": "电梯"
+     "meaning": "电梯",
+     "phonetic": "lɪft"
     },
     {
      "word": "chase",
-     "meaning": "追逐"
+     "meaning": "追逐",
+     "phonetic": "ʧeɪs"
     }
    ]
   },
@@ -513,67 +624,83 @@
    "words": [
     {
      "word": "menu",
-     "meaning": "菜单"
+     "meaning": "菜单",
+     "phonetic": "ˈmɛnju"
     },
     {
      "word": "cabbage",
-     "meaning": "卷心菜"
+     "meaning": "卷心菜",
+     "phonetic": "ˈkæbɪʤ"
     },
     {
      "word": "garlic",
-     "meaning": "大蒜"
+     "meaning": "大蒜",
+     "phonetic": "ˈgɑrlɪk"
     },
     {
      "word": "noodle",
-     "meaning": "面条"
+     "meaning": "面条",
+     "phonetic": "ˈnudəl"
     },
     {
      "word": "seafood",
-     "meaning": "海鲜"
+     "meaning": "海鲜",
+     "phonetic": "ˈsiˌfud"
     },
     {
      "word": "prawn",
-     "meaning": "对虾"
+     "meaning": "对虾",
+     "phonetic": "prɔn"
     },
     {
      "word": "steam",
-     "meaning": "蒸"
+     "meaning": "蒸",
+     "phonetic": "stim"
     },
     {
      "word": "fry",
-     "meaning": "油炸；煎"
+     "meaning": "油炸；煎",
+     "phonetic": "fraɪ"
     },
     {
      "word": "boil",
-     "meaning": "煮"
+     "meaning": "煮",
+     "phonetic": "bɔɪl"
     },
     {
      "word": "bacon",
-     "meaning": "咸肉；培根"
+     "meaning": "咸肉；培根",
+     "phonetic": "ˈbeɪkən"
     },
     {
      "word": "wing",
-     "meaning": "翅膀；鸡翅"
+     "meaning": "翅膀；鸡翅",
+     "phonetic": "wɪŋ"
     },
     {
      "word": "stall",
-     "meaning": "摊位"
+     "meaning": "摊位",
+     "phonetic": "stɔl"
     },
     {
      "word": "section",
-     "meaning": "部分；区域"
+     "meaning": "部分；区域",
+     "phonetic": "ˈsɛkʃən"
     },
     {
      "word": "oven",
-     "meaning": "烤箱"
+     "meaning": "烤箱",
+     "phonetic": "ˈəvən"
     },
     {
      "word": "slice",
-     "meaning": "薄片"
+     "meaning": "薄片",
+     "phonetic": "slaɪs"
     },
     {
      "word": "ingredient",
-     "meaning": "原料"
+     "meaning": "原料",
+     "phonetic": "ˌɪnˈgridiənt"
     }
    ]
   },
@@ -585,75 +712,93 @@
    "words": [
     {
      "word": "picnic",
-     "meaning": "野餐"
+     "meaning": "野餐",
+     "phonetic": "ˈpɪkˌnɪk"
     },
     {
      "word": "prepare",
-     "meaning": "准备"
+     "meaning": "准备",
+     "phonetic": "priˈpɛr"
     },
     {
      "word": "spread",
-     "meaning": "涂抹；传播"
+     "meaning": "涂抹；传播",
+     "phonetic": "sprɛd"
     },
     {
      "word": "delicious",
-     "meaning": "美味的"
+     "meaning": "美味的",
+     "phonetic": "dɪˈlɪʃəs"
     },
     {
      "word": "tasty",
-     "meaning": "可口的"
+     "meaning": "可口的",
+     "phonetic": "ˈteɪsti"
     },
     {
      "word": "bitter",
-     "meaning": "苦的"
+     "meaning": "苦的",
+     "phonetic": "ˈbɪtər"
     },
     {
      "word": "sour",
-     "meaning": "酸的"
+     "meaning": "酸的",
+     "phonetic": "saʊər"
     },
     {
      "word": "chilli",
-     "meaning": "辣椒"
+     "meaning": "辣椒",
+     "phonetic": "ˈtʃɪli"
     },
     {
      "word": "snack",
-     "meaning": "小吃；零食"
+     "meaning": "小吃；零食",
+     "phonetic": "snæk"
     },
     {
      "word": "lemon",
-     "meaning": "柠檬"
+     "meaning": "柠檬",
+     "phonetic": "ˈlɛmən"
     },
     {
      "word": "nut",
-     "meaning": "坚果"
+     "meaning": "坚果",
+     "phonetic": "nət"
     },
     {
      "word": "spicy",
-     "meaning": "辣的"
+     "meaning": "辣的",
+     "phonetic": "ˈspaɪsi"
     },
     {
      "word": "cola",
-     "meaning": "可乐"
+     "meaning": "可乐",
+     "phonetic": "ˈkoʊlə"
     },
     {
      "word": "hamburger",
-     "meaning": "汉堡包"
+     "meaning": "汉堡包",
+     "phonetic": "ˈhæmbərgər"
     },
     {
      "word": "bake",
-     "meaning": "烘烤"
+     "meaning": "烘烤",
+     "phonetic": "beɪk"
     },
     {
      "word": "packet",
-     "meaning": "小包"
+     "meaning": "小包",
+     "phonetic": "ˈpækɪt"
     },
     {
      "word": "dumpling",
-     "meaning": "饺子"
+     "meaning": "饺子",
+     "phonetic": "ˈdəmplɪŋ"
     },
     {
      "word": "frozen",
-     "meaning": "冷冻的"
+     "meaning": "冷冻的",
+     "phonetic": "ˈfroʊzən"
     }
    ]
   },
@@ -665,75 +810,93 @@
    "words": [
     {
      "word": "healthy",
-     "meaning": "健康的"
+     "meaning": "健康的",
+     "phonetic": "ˈhɛlθi"
     },
     {
      "word": "unhealthy",
-     "meaning": "不健康的"
+     "meaning": "不健康的",
+     "phonetic": "ənˈhɛlθi"
     },
     {
      "word": "diet",
-     "meaning": "饮食"
+     "meaning": "饮食",
+     "phonetic": "daɪət"
     },
     {
      "word": "habit",
-     "meaning": "习惯"
+     "meaning": "习惯",
+     "phonetic": "ˈhæbət"
     },
     {
      "word": "exercise",
-     "meaning": "锻炼"
+     "meaning": "锻炼",
+     "phonetic": "ˈɛksərˌsaɪz"
     },
     {
      "word": "fit",
-     "meaning": "健康的；合适的"
+     "meaning": "健康的；合适的",
+     "phonetic": "fɪt"
     },
     {
      "word": "fresh",
-     "meaning": "新鲜的"
+     "meaning": "新鲜的",
+     "phonetic": "frɛʃ"
     },
     {
      "word": "plenty of",
-     "meaning": "大量的"
+     "meaning": "大量的",
+     "phonetic": "ˈplɛnti əv"
     },
     {
      "word": "a little",
-     "meaning": "一点儿"
+     "meaning": "一点儿",
+     "phonetic": "ə ˈlɪtəl"
     },
     {
      "word": "yogurt",
-     "meaning": "酸奶"
+     "meaning": "酸奶",
+     "phonetic": "ˈjoʊgərt"
     },
     {
      "word": "salt",
-     "meaning": "盐"
+     "meaning": "盐",
+     "phonetic": "sɔlt"
     },
     {
      "word": "pyramid",
-     "meaning": "金字塔"
+     "meaning": "金字塔",
+     "phonetic": "ˈpɪrəmɪd"
     },
     {
      "word": "salty",
-     "meaning": "咸的"
+     "meaning": "咸的",
+     "phonetic": "ˈsɔlti"
     },
     {
      "word": "enough",
-     "meaning": "足够的"
+     "meaning": "足够的",
+     "phonetic": "ɪˈnəf"
     },
     {
      "word": "porridge",
-     "meaning": "粥"
+     "meaning": "粥",
+     "phonetic": "ˈpɔrəʤ"
     },
     {
      "word": "stay",
-     "meaning": "保持"
+     "meaning": "保持",
+     "phonetic": "steɪ"
     },
     {
      "word": "countryside",
-     "meaning": "乡村"
+     "meaning": "乡村",
+     "phonetic": "ˈkəntriˌsaɪd"
     },
     {
      "word": "quiz",
-     "meaning": "小测验"
+     "meaning": "小测验",
+     "phonetic": "kwɪz"
     }
    ]
   }

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dcr5bpx51epd7"
+path="res://.godot/imported/very much.mp3-807e592132366dc65dd9c9e53c46d55f.mp3str"
+
+[deps]
+
+source_file="res://data/audio/very much.mp3"
+dest_files=["res://.godot/imported/very much.mp3-807e592132366dc65dd9c9e53c46d55f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

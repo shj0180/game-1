@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bllvokoiyawlo"
+path="res://.godot/imported/make a mistake.mp3-293750fe5dade57cac76ded3fdd6702b.mp3str"
+
+[deps]
+
+source_file="res://data/audio/make a mistake.mp3"
+dest_files=["res://.godot/imported/make a mistake.mp3-293750fe5dade57cac76ded3fdd6702b.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

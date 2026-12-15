@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://0nryuvr6s3gv"
+path="res://.godot/imported/make a living.mp3-892d1384ada36f0b3b6efe7ac93dbfde.mp3str"
+
+[deps]
+
+source_file="res://data/audio/make a living.mp3"
+dest_files=["res://.godot/imported/make a living.mp3-892d1384ada36f0b3b6efe7ac93dbfde.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

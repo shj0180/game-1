@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://gmskymqmt6tk"
+path="res://.godot/imported/have a good time.mp3-3ee768427ac9d8f84ae14d31bff35f1d.mp3str"
+
+[deps]
+
+source_file="res://data/audio/have a good time.mp3"
+dest_files=["res://.godot/imported/have a good time.mp3-3ee768427ac9d8f84ae14d31bff35f1d.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

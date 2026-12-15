@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c8lngw6pj5gqb"
+path="res://.godot/imported/of course.mp3-990d9ce152727a1ffe3d5dbf94fc1b5c.mp3str"
+
+[deps]
+
+source_file="res://data/audio/of course.mp3"
+dest_files=["res://.godot/imported/of course.mp3-990d9ce152727a1ffe3d5dbf94fc1b5c.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

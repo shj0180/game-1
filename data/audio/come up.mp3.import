@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bikt10p04akcn"
+path="res://.godot/imported/come up.mp3-afe5017c097e2c162e586e8ad39a3c9f.mp3str"
+
+[deps]
+
+source_file="res://data/audio/come up.mp3"
+dest_files=["res://.godot/imported/come up.mp3-afe5017c097e2c162e586e8ad39a3c9f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

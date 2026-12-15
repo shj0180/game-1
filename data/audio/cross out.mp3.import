@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dndio4yx160hm"
+path="res://.godot/imported/cross out.mp3-7650fdf3aac38ab973429166e648b400.mp3str"
+
+[deps]
+
+source_file="res://data/audio/cross out.mp3"
+dest_files=["res://.godot/imported/cross out.mp3-7650fdf3aac38ab973429166e648b400.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

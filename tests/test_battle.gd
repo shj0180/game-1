@@ -20,6 +20,10 @@ func _run() -> void:
 	expect(scene.words.size() >= 30, "word bank loaded")
 	expect(scene.hp == 100, "initial hp 100")
 	expect(scene.bullets == 0, "initial bullets 0")
+	expect(scene.field.scale.x < 1.0, "battlefield scaled down")
+	expect(scene.hp_bar.size.x <= 200.0, "hp bar smaller")
+	expect(ResourceLoader.exists("res://data/sfx/spawn.wav"), "spawn sfx exists")
+	expect(ResourceLoader.exists("res://data/sfx/levelup.wav"), "levelup sfx exists")
 
 	# 选择题答对
 	scene.answered = false
@@ -37,59 +41,201 @@ func _run() -> void:
 	expect(scene.bullets == before_bullets + 1, "choice gives 1 bullet")
 	await create_timer(0.6).timeout
 
-	# 拼写题答对（大小写不敏感，+2 子弹）
+	# 拼写题答对（大小写不敏感，+1 子弹）
 	scene.answered = false
 	scene.qtype = "spell"
-	scene.current_word = {"word": "abandon", "meaning": "放弃；抛弃"}
+	scene.current_word = {"word": "abandon", "meaning": "放弃；抛弃", "phonetic": "əˈbændən"}
 	before_bullets = scene.bullets
 	before_correct = scene.correct_count
 	scene._on_spell_submitted("Abandon")
 	expect(scene.correct_count == before_correct + 1, "spell correct count")
-	expect(scene.bullets == before_bullets + 2, "spell gives 2 bullets")
+	expect(scene.bullets == before_bullets + 1, "spell gives 1 bullet")
+	expect(scene.q_phonetic.text == "əˈbændən", "phonetic shown after correct answer")
 	await create_timer(0.6).timeout
 
-	# 拼写答错
+	# 拼写题答题时妖魔减速
+	scene.qtype = "spell"
 	scene.answered = false
-	scene.current_word = {"word": "abandon", "meaning": "放弃；抛弃"}
+	expect(scene._monster_speed_factor() == 0.5, "spell question slows monsters")
+	scene.answered = true
+	expect(scene._monster_speed_factor() == 1.0, "answered spell restores speed")
+
+	# 拼写答错 → 弹出记忆窗并暂停游戏
+	scene.answered = false
+	scene.current_word = {"word": "abandon", "meaning": "放弃；抛弃", "phonetic": "əˈbændən"}
 	before_correct = scene.correct_count
 	scene._on_spell_submitted("zzzz")
 	expect(scene.correct_count == before_correct, "wrong spell no count")
 	expect(scene.answered, "wrong spell locks question")
-	await create_timer(1.4).timeout
+	expect(scene.modal_open, "wrong answer opens memory modal")
+	expect(scene.modal_speaker_btn != null, "wrong modal has speaker button")
+	expect(scene.q_phonetic.text == "əˈbændən", "phonetic shown after wrong answer")
+	var paused_time: float = scene.game_time
+	await create_timer(0.25).timeout
+	expect(is_equal_approx(scene.game_time, paused_time), "game paused while modal open")
+	scene._on_wrong_confirm()
+	await create_timer(0.4).timeout
+	expect(not scene.modal_open, "modal closes on confirm")
+	expect(scene.modal_speaker_btn == null, "speaker button cleared on close")
+
+	# 路径与难度系统
+	var PathData = load("res://scripts/path_data.gd")
+	expect(PathData.POINTS.size() >= 8, "winding path defined")
+	expect(scene.path_length > 800.0, "path length computed")
+	expect(is_equal_approx(PathData.total_length(), scene.path_length), "battle path length matches")
+	expect(PathData.sample(0.0) == PathData.POINTS[0], "path sample start")
+	expect(PathData.sample(PathData.total_length()) == PathData.POINTS[PathData.POINTS.size() - 1], "path sample end")
+	scene.game_time = 0.0
+	var mult1: float = scene._difficulty_speed_mult()
+	var interval1: float = scene._spawn_interval()
+	scene.game_time = 40.0
+	await process_frame
+	await process_frame
+	expect(is_equal_approx(scene._difficulty_speed_mult(), mult1), "difficulty speed stays fixed over time")
+	expect(is_equal_approx(scene._spawn_interval(), interval1), "spawn interval stays fixed over time")
+	expect(scene.difficulty_label.text == "普通", "difficulty label shows no level, got %s" % scene.difficulty_label.text)
+	scene.game_time = 0.0
 
 	# 僵尸生成 + 自动开火 + 击杀
 	scene.answered = true
 	scene.spawn_timer = 999.0
+	scene.fire_timer = 999.0
 	scene.zombies.clear()
 	scene.bullets = 1
 	scene.kills = 0
 	scene._spawn_zombie()
 	expect(scene.zombies.size() == 1, "zombie spawned")
+	var m = scene.zombies[0]["node"]
+	expect(m.position.distance_to(scene.PathData.sample(0.0) - scene.MONSTER_SIZE * 0.5) < 1.0, "zombie positioned at path start")
+	expect(float(scene.zombies[0].get("dist", -1.0)) == 0.0, "zombie has path dist 0")
+	expect(m.has_method("set_anim"), "monster supports frame animation")
+	m.set_anim("attack")
+	expect(m.anim == "attack", "monster anim switches to attack")
+	m.set_anim("walk")
+	expect(m.anim == "walk", "monster anim switches back to walk")
+	expect(ResourceLoader.exists("res://data/sprites/frames/alien_walk_0.svg"), "walk frame exists")
+	expect(ResourceLoader.exists("res://data/sprites/frames/alien_attack_1.svg"), "attack frame exists")
+	# 向左走时镜像 + 身体朝行进方向微倾（固定为非幽灵，避免随机到幽灵无倾斜）
+	scene.zombies[0]["kind"] = "alien"
+	scene.zombies[0]["dist"] = 1000.0
+	await create_timer(0.12).timeout
+	expect(m.scale.x < 0.0, "moving left mirrors monster")
+	expect(m.rotation < 0.0, "moving left leans monster")
+	scene.zombies[0]["dist"] = 0.0
+	m.scale = Vector2.ONE
+	m.rotation = 0.0
+	await process_frame
 	scene._fire()
 	expect(scene.bullets == 0, "fire consumes 1 bullet")
-	await create_timer(0.25).timeout
+	await create_timer(0.6).timeout
 	expect(scene.kills == 1, "bullet kills one zombie")
+	expect(is_instance_valid(m), "killed monster stays for death animation")
+	await create_timer(0.4).timeout
+	expect(is_instance_valid(m) and absf(m.rotation) > 0.6, "killed monster falls over")
+	await create_timer(1.4).timeout
+	expect(not is_instance_valid(m), "killed monster disappears after blink")
 
-	# 僵尸到达机枪手 → 掉血
+	# 僵尸到达机枪手（走完路径）→ 掉血
 	scene.zombies.clear()
 	scene.hp = 100
 	scene._spawn_zombie()
-	var node = scene.zombies[0]["node"]
-	node.position.y = scene.REACH_Y
-	await process_frame
-	await process_frame
+	var z0: Dictionary = scene.zombies[0]
+	expect(is_equal_approx(float(z0.get("dist", -1.0)), 0.0), "zombie starts at path start")
+	z0["dist"] = scene.path_length - 0.05
+	await create_timer(0.1).timeout
 	expect(scene.hp == 80, "zombie reaching gunner deals 20 damage, hp=%s" % str(scene.hp))
 	expect(scene.zombies.is_empty(), "reaching zombie removed")
 
 	# 生命归零 → 游戏结束
 	scene.hp = 20
 	scene._spawn_zombie()
-	node = scene.zombies[0]["node"]
-	node.position.y = scene.REACH_Y
-	await process_frame
-	await process_frame
+	scene.zombies[0]["dist"] = scene.path_length - 0.05
+	await create_timer(0.1).timeout
 	expect(scene.hp == 0, "hp reaches 0")
 	expect(scene.game_over, "game over on hp 0")
+
+	# 开局难度选择：困难应该更快、刷新更密，且过程中不升级
+	var Selection = load("res://scripts/selection.gd")
+	Selection.question_mode = "spell"
+	Selection.difficulty = "hard"
+	var scene2 = load("res://scenes/battle.tscn").instantiate()
+	root.add_child(scene2)
+	await process_frame
+	await process_frame
+	expect(scene2.qtype == "spell", "battle uses selected question mode, got %s" % str(scene2.qtype))
+	expect(String(scene2.difficulty_preset.get("label", "")) == "困难", "hard preset loaded")
+	expect(scene2._difficulty_speed_mult() > 1.0, "hard speed mult > 1")
+	expect(scene2._spawn_interval() < 3.6, "hard spawn interval shorter")
+	expect(scene2.difficulty_label.text == "困难", "hard label shows no level")
+	var hard_mult: float = scene2._difficulty_speed_mult()
+	scene2.game_time = 60.0
+	await process_frame
+	await process_frame
+	expect(is_equal_approx(scene2._difficulty_speed_mult(), hard_mult), "hard difficulty does not level up over time")
+	scene2.queue_free()
+	Selection.question_mode = "choice"
+	Selection.difficulty = "normal"
+
+	# 音标字体回退（IPA 字形）
+	var UIStyle = load("res://scripts/ui_style.gd")
+	var th: Theme = UIStyle.make_theme()
+	var df = th.default_font
+	expect(df != null, "theme default font exists")
+	if df != null:
+		expect(df.fallbacks.size() >= 1, "IPA fallback font configured")
+
+	# 答错题隔 3 道后重现
+	var scene3 = load("res://scenes/battle.tscn").instantiate()
+	root.add_child(scene3)
+	await process_frame
+	await process_frame
+	scene3.qtype = "spell"
+	scene3.answered = false
+	scene3.current_word = {"word": "alpha", "meaning": "阿尔法", "phonetic": "ˈælfə"}
+	scene3._on_spell_submitted("zzzz")
+	expect(scene3.wrong_retry.size() == 1, "wrong word scheduled for retry")
+	scene3._on_wrong_confirm()
+	await create_timer(0.35).timeout
+	expect(String(scene3.current_word.get("word", "")) != "alpha", "wrong word not repeated immediately")
+	for k in 2:
+		scene3.advance_timer.stop()
+		scene3._new_question()
+		await process_frame
+		expect(String(scene3.current_word.get("word", "")) != "alpha", "wrong word skipped while pending %d" % (k + 2))
+	scene3.advance_timer.stop()
+	scene3._new_question()
+	await process_frame
+	expect(String(scene3.current_word.get("word", "")) == "alpha", "wrong word reappears after 3 other questions, got %s" % str(scene3.current_word.get("word", "")))
+	scene3.queue_free()
+
+	# 每局题量选择 + 同局题目不重复 + 答完通关
+	Selection.question_count = 20
+	var scene4 = load("res://scenes/battle.tscn").instantiate()
+	root.add_child(scene4)
+	await process_frame
+	await process_frame
+	expect(scene4.question_plan.size() == 20, "question plan limited to 20, got %s" % str(scene4.question_plan.size()))
+	var plan_keys := {}
+	for w in scene4.question_plan:
+		plan_keys[String(w.get("word", "")).to_lower()] = true
+	expect(plan_keys.size() == scene4.question_plan.size(), "no duplicate words in question plan")
+	expect(scene4.q_index_label.text == "第 1 / 20 题", "progress label shows 1/20, got %s" % scene4.q_index_label.text)
+	scene4.question_plan = [{"word": "apple", "meaning": "苹果"}, {"word": "banana", "meaning": "香蕉"}]
+	scene4.plan_pos = 0
+	scene4.wrong_retry.clear()
+	scene4.question_index = 0
+	scene4.round_finished = false
+	scene4.answered = false
+	scene4._new_question()
+	expect(String(scene4.current_word.get("word", "")) == "apple", "plan serves first word")
+	scene4.advance_timer.stop()
+	scene4._new_question()
+	expect(String(scene4.current_word.get("word", "")) == "banana", "plan serves next word")
+	scene4.advance_timer.stop()
+	scene4._new_question()
+	expect(scene4.round_finished, "round completes after all planned questions")
+	scene4.queue_free()
+	Selection.question_count = 0
 
 	print("Battle tests: ", "FAILED" if failed else "passed")
 	quit(1 if failed else 0)

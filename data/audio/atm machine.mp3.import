@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cr6dsvohky1y1"
+path="res://.godot/imported/atm machine.mp3-94ef23c4d7801b6b41a4ef1beef62323.mp3str"
+
+[deps]
+
+source_file="res://data/audio/atm machine.mp3"
+dest_files=["res://.godot/imported/atm machine.mp3-94ef23c4d7801b6b41a4ef1beef62323.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

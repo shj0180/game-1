@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://v7if1nu08rgg"
+path="res://.godot/imported/praise .mp3-1ec61ab8652d1fd46860ec3ef1baefad.mp3str"
+
+[deps]
+
+source_file="res://data/audio/praise .mp3"
+dest_files=["res://.godot/imported/praise .mp3-1ec61ab8652d1fd46860ec3ef1baefad.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

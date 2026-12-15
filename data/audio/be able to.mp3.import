@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cav5xeehkshod"
+path="res://.godot/imported/be able to.mp3-4a467d2af2f5f6044d172e6abd45ae9e.mp3str"
+
+[deps]
+
+source_file="res://data/audio/be able to.mp3"
+dest_files=["res://.godot/imported/be able to.mp3-4a467d2af2f5f6044d172e6abd45ae9e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -8,3 +8,6 @@
 # macOS / 编辑器
 .DS_Store
 *.tmp
+
+# 导出产物
+build/

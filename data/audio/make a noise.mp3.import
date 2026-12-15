@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c7umafgkdn7uj"
+path="res://.godot/imported/make a noise.mp3-b27b495636dfaa1ea0223657d2e37785.mp3str"
+
+[deps]
+
+source_file="res://data/audio/make a noise.mp3"
+dest_files=["res://.godot/imported/make a noise.mp3-b27b495636dfaa1ea0223657d2e37785.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

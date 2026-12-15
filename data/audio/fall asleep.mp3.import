@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://caxce1gt78uh2"
+path="res://.godot/imported/fall asleep.mp3-2d17895aecbb91b86328d063a0240692.mp3str"
+
+[deps]
+
+source_file="res://data/audio/fall asleep.mp3"
+dest_files=["res://.godot/imported/fall asleep.mp3-2d17895aecbb91b86328d063a0240692.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

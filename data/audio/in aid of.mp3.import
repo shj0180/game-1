@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://kwnm8fcopy2n"
+path="res://.godot/imported/in aid of.mp3-7c58f52696274c802e504ce8d54822f5.mp3str"
+
+[deps]
+
+source_file="res://data/audio/in aid of.mp3"
+dest_files=["res://.godot/imported/in aid of.mp3-7c58f52696274c802e504ce8d54822f5.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

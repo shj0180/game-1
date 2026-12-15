@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bx3nfkntodam8"
+path="res://.godot/imported/cable car.mp3-7ff81a7bc6585a3e701c19c2c0996d96.mp3str"
+
+[deps]
+
+source_file="res://data/audio/cable car.mp3"
+dest_files=["res://.godot/imported/cable car.mp3-7ff81a7bc6585a3e701c19c2c0996d96.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

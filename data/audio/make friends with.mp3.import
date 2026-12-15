@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dhkwla2t8u5ic"
+path="res://.godot/imported/make friends with.mp3-f0dee3a7bfcc1cb3bb93ce04cc52b052.mp3str"
+
+[deps]
+
+source_file="res://data/audio/make friends with.mp3"
+dest_files=["res://.godot/imported/make friends with.mp3-f0dee3a7bfcc1cb3bb93ce04cc52b052.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

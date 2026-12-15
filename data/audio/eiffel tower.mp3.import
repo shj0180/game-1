@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bq7qb1wnslag5"
+path="res://.godot/imported/eiffel tower.mp3-45cb6950f1db1c617e6c08f497b75b31.mp3str"
+
+[deps]
+
+source_file="res://data/audio/eiffel tower.mp3"
+dest_files=["res://.godot/imported/eiffel tower.mp3-45cb6950f1db1c617e6c08f497b75b31.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

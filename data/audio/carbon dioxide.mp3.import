@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b4vhb28xq8w5b"
+path="res://.godot/imported/carbon dioxide.mp3-138f300faa450eea91465e9b7a0756fb.mp3str"
+
+[deps]
+
+source_file="res://data/audio/carbon dioxide.mp3"
+dest_files=["res://.godot/imported/carbon dioxide.mp3-138f300faa450eea91465e9b7a0756fb.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

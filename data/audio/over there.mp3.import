@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bm17b6827nebv"
+path="res://.godot/imported/over there.mp3-cd7f831217a24f5756c1eee21b167035.mp3str"
+
+[deps]
+
+source_file="res://data/audio/over there.mp3"
+dest_files=["res://.godot/imported/over there.mp3-cd7f831217a24f5756c1eee21b167035.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

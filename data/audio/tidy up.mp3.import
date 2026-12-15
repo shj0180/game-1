@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dsrqm21h444vw"
+path="res://.godot/imported/tidy up.mp3-0697ee90d0e6cb0daa38a4037444ee7c.mp3str"
+
+[deps]
+
+source_file="res://data/audio/tidy up.mp3"
+dest_files=["res://.godot/imported/tidy up.mp3-0697ee90d0e6cb0daa38a4037444ee7c.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

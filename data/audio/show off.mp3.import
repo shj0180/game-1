@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cs53c8l0l6yq7"
+path="res://.godot/imported/show off.mp3-191c8bd1815b705c3c41d312ad156bea.mp3str"
+
+[deps]
+
+source_file="res://data/audio/show off.mp3"
+dest_files=["res://.godot/imported/show off.mp3-191c8bd1815b705c3c41d312ad156bea.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

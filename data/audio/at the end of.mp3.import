@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bv2r4erkmde6m"
+path="res://.godot/imported/at the end of.mp3-6a00260f8f736fcbb2a6372b4b666f0a.mp3str"
+
+[deps]
+
+source_file="res://data/audio/at the end of.mp3"
+dest_files=["res://.godot/imported/at the end of.mp3-6a00260f8f736fcbb2a6372b4b666f0a.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

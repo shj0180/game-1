@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bcp71oj8lwj6p"
+path="res://.godot/imported/floppy disk.mp3-a7822589e205e644cb3a09b5d8e7e408.mp3str"
+
+[deps]
+
+source_file="res://data/audio/floppy disk.mp3"
+dest_files=["res://.godot/imported/floppy disk.mp3-a7822589e205e644cb3a09b5d8e7e408.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

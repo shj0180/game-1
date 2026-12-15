@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bv2v0icnxjefc"
+path="res://.godot/imported/hold out.mp3-73d8b5e13f2a023df78b9f39c4f1de2d.mp3str"
+
+[deps]
+
+source_file="res://data/audio/hold out.mp3"
+dest_files=["res://.godot/imported/hold out.mp3-73d8b5e13f2a023df78b9f39c4f1de2d.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

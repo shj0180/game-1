@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://2kbxmj33f7iq"
+path="res://.godot/imported/changing room.mp3-8c81b0b9c97804b5339f528d77348104.mp3str"
+
+[deps]
+
+source_file="res://data/audio/changing room.mp3"
+dest_files=["res://.godot/imported/changing room.mp3-8c81b0b9c97804b5339f528d77348104.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

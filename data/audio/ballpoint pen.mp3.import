@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dch60hu10ydln"
+path="res://.godot/imported/ballpoint pen.mp3-f2680545f2d8f8db212a12d9d4a35d63.mp3str"
+
+[deps]
+
+source_file="res://data/audio/ballpoint pen.mp3"
+dest_files=["res://.godot/imported/ballpoint pen.mp3-f2680545f2d8f8db212a12d9d4a35d63.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

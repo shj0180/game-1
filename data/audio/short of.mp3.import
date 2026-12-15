@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dr4gfqemwa8kr"
+path="res://.godot/imported/short of.mp3-bb930b64d52f5b5529de42c10384d3a1.mp3str"
+
+[deps]
+
+source_file="res://data/audio/short of.mp3"
+dest_files=["res://.godot/imported/short of.mp3-bb930b64d52f5b5529de42c10384d3a1.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

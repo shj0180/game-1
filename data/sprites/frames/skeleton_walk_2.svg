@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+
+  <defs>
+    <linearGradient id="bone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6f0dd"/>
+      <stop offset="0.6" stop-color="#d7c9a8"/>
+      <stop offset="1" stop-color="#9c8a66"/>
+    </linearGradient>
+    <linearGradient id="boneDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cbbd9d"/>
+      <stop offset="1" stop-color="#7a6849"/>
+    </linearGradient>
+    <linearGradient id="iron" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8d9aa6"/>
+      <stop offset="0.5" stop-color="#4a5560"/>
+      <stop offset="1" stop-color="#1f262e"/>
+    </linearGradient>
+    <linearGradient id="blade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d5dde2"/>
+      <stop offset="0.6" stop-color="#7d8a94"/>
+      <stop offset="1" stop-color="#3c454d"/>
+    </linearGradient>
+    <linearGradient id="scarf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c23a3a"/>
+      <stop offset="1" stop-color="#5e1414"/>
+    </linearGradient>
+    <radialGradient id="eyeGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffc45a" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#ff8a1e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="128" cy="244" rx="76" ry="10" fill="#000" opacity="0.45"/>
+  <g transform="translate(0,-1.5)">
+<path d="M 196 124 L 228 44 L 244 60 L 220 134 Z" fill="url(#blade)" stroke="#1a1f24" stroke-width="2"/><path d="M 222 56 L 236 68" stroke="#8a5a3a" stroke-width="3" opacity="0.65"/><path d="M 215 78 L 230 90" stroke="#8a5a3a" stroke-width="3" opacity="0.65"/><path d="M 208 100 L 222 112" stroke="#8a5a3a" stroke-width="3" opacity="0.65"/><path d="M 232 40 L 246 48 L 244 64 Z" fill="url(#blade)" stroke="#1a1f24" stroke-width="1.5"/><path d="M 190 122 L 204 130 L 196 146 L 182 138 Z" fill="#4a2e1a" stroke="#1a0f07" stroke-width="1.5"/><path d="M 102 186 Q 128 176 154 186 L 148 202 Q 128 210 108 202 Z" fill="url(#bone)" stroke="#5a4a30" stroke-width="1.5"/><path d="M 114 196 Q 128 202 142 196" fill="none" stroke="#5a4a30" stroke-width="2" opacity="0.6"/><path d="M 112 96 Q 128 88 144 96 L 146 180 L 110 180 Z" fill="#2a2118" opacity="0.9"/><path d="M 128 96 L 128 184" stroke="url(#boneDark)" stroke-width="7" stroke-linecap="round"/><path d="M 96 108 Q 128 98 160 108 L 158 138 Q 128 146 98 138 Z" fill="url(#bone)" stroke="#5a4a30" stroke-width="1.5"/><path d="M 100 120 Q 128 112 156 120" fill="none" stroke="#5a4a30" stroke-width="3" opacity="0.55"/><path d="M 100 132 Q 128 124 156 132" fill="none" stroke="#5a4a30" stroke-width="3" opacity="0.55"/><path d="M 102 146 Q 128 140 154 146 L 150 166 Q 128 172 106 166 Z" fill="url(#bone)" stroke="#5a4a30" stroke-width="1.5"/><path d="M 106 156 Q 128 150 150 156" fill="none" stroke="#5a4a30" stroke-width="3" opacity="0.5"/><path d="M 76 100 Q 92 86 110 96 L 106 112 Q 88 116 76 112 Z" fill="url(#iron)" stroke="#0f1419" stroke-width="2"/><path d="M 180 100 Q 164 86 146 96 L 150 112 Q 168 116 180 112 Z" fill="url(#iron)" stroke="#0f1419" stroke-width="2"/><circle cx="86" cy="104" r="3" fill="#c9d3db"/><circle cx="170" cy="104" r="3" fill="#c9d3db"/><path d="M 84 112 C 64 124 54 144 52 164 L 66 168 C 70 150 78 134 92 126 Z" fill="url(#bone)" stroke="#5a4a30" stroke-width="1.5"/><circle cx="58" cy="168" r="36" fill="url(#iron)" stroke="#0f1419" stroke-width="3"/><circle cx="58" cy="168" r="26" fill="none" stroke="#9aa7b2" stroke-width="3" opacity="0.6"/><circle cx="58" cy="168" r="9" fill="#9aa7b2" stroke="#0f1419" stroke-width="2"/><path d="M 42 150 L 58 168 L 74 150" fill="none" stroke="#9aa7b2" stroke-width="2" opacity="0.5"/><path d="M 42 186 L 58 168 L 74 186" fill="none" stroke="#9aa7b2" stroke-width="2" opacity="0.5"/><path d="M 172 112 C 192 122 204 132 200 142 L 188 146 C 186 138 176 130 164 124 Z" fill="url(#bone)" stroke="#5a4a30" stroke-width="1.5"/><circle cx="196" cy="140" r="8" fill="url(#bone)" stroke="#5a4a30" stroke-width="1.5"/><path d="M 108 96 Q 128 104 148 96 Q 144 110 128 112 Q 112 110 108 96 Z" fill="url(#scarf)" stroke="#2c0a0a" stroke-width="1.5"/><path d="M 140 104 C 160 118 174 130 178 148 C 166 142 154 134 142 126 Z" fill="url(#scarf)" stroke="#2c0a0a" stroke-width="1.5"/><path d="M 96 60 Q 96 24 128 22 Q 160 24 160 60 Q 160 86 148 96 L 148 110 Q 128 120 108 110 L 108 96 Q 96 86 96 60 Z" fill="url(#bone)" stroke="#5a4a30" stroke-width="2"/><path d="M 142 32 L 136 44 L 144 52 L 138 62" fill="none" stroke="#7a6849" stroke-width="2" opacity="0.8"/><path d="M 110 42 L 116 50" fill="none" stroke="#7a6849" stroke-width="2" opacity="0.6"/><ellipse cx="113" cy="64" rx="12" ry="14" fill="#1a1410"/><ellipse cx="143" cy="64" rx="12" ry="14" fill="#1a1410"/><ellipse cx="113" cy="64" rx="18" ry="18" fill="url(#eyeGlow)"/><ellipse cx="143" cy="64" rx="18" ry="18" fill="url(#eyeGlow)"/><circle cx="113" cy="64" r="4.5" fill="#ffc45a"/><circle cx="143" cy="64" r="4.5" fill="#ffc45a"/><circle cx="113" cy="63" r="1.8" fill="#fff3d0"/><circle cx="143" cy="63" r="1.8" fill="#fff3d0"/><path d="M 124 80 L 128 74 L 132 80 L 128 86 Z" fill="#1a1410"/><path d="M 110 96 L 146 96 L 146 108 Q 128 116 110 108 Z" fill="#efe7d2" stroke="#5a4a30" stroke-width="1.5"/><path d="M 116 97 L 116 108" stroke="#5a4a30" stroke-width="2" opacity="0.7"/><path d="M 122 97 L 122 111" stroke="#5a4a30" stroke-width="2" opacity="0.7"/><path d="M 134 97 L 134 111" stroke="#5a4a30" stroke-width="2" opacity="0.7"/><path d="M 140 97 L 140 108" stroke="#5a4a30" stroke-width="2" opacity="0.7"/><path d="M 128 97 L 128 113" stroke="#5a4a30" stroke-width="2" opacity="0.7"/><path d="M 108 110 Q 128 120 148 110 L 146 118 Q 128 126 110 118 Z" fill="url(#boneDark)" stroke="#5a4a30" stroke-width="1.5"/>
+  </g>
+  <g transform="translate(0,0)">
+<path d="M 100 190 C 96 206 96 222 100 236 L 114 236 C 112 220 112 206 116 194 Z" fill="url(#boneDark)" stroke="#5a4a30" stroke-width="1.5"/><circle cx="106" cy="212" r="7" fill="url(#bone)" stroke="#5a4a30" stroke-width="1.5"/><path d="M 96 236 L 84 248 L 102 246 L 110 250 L 116 240 L 114 236 Z" fill="url(#bone)" stroke="#5a4a30" stroke-width="1.5"/>
+  </g>
+  <g transform="translate(1,-6)">
+<path d="M 156 190 C 160 206 160 222 156 236 L 142 236 C 144 220 144 206 140 194 Z" fill="url(#boneDark)" stroke="#5a4a30" stroke-width="1.5"/><circle cx="150" cy="212" r="7" fill="url(#bone)" stroke="#5a4a30" stroke-width="1.5"/><path d="M 160 236 L 172 248 L 154 246 L 146 250 L 140 240 L 142 236 Z" fill="url(#bone)" stroke="#5a4a30" stroke-width="1.5"/>
+  </g>
+
+</svg>

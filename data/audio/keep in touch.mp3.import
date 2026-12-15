@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c8ljqayjdcx0h"
+path="res://.godot/imported/keep in touch.mp3-0100975a9c136d8034223fe9a24934ad.mp3str"
+
+[deps]
+
+source_file="res://data/audio/keep in touch.mp3"
+dest_files=["res://.godot/imported/keep in touch.mp3-0100975a9c136d8034223fe9a24934ad.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

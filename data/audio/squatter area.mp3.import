@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c7g6k5tkrtfnw"
+path="res://.godot/imported/squatter area.mp3-106bb3ed48bfa8bbb0dec2aa64203870.mp3str"
+
+[deps]
+
+source_file="res://data/audio/squatter area.mp3"
+dest_files=["res://.godot/imported/squatter area.mp3-106bb3ed48bfa8bbb0dec2aa64203870.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

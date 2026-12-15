@@ -19,7 +19,7 @@ const CARDS := [
 		"id": "zombie",
 		"title": "异形来袭",
 		"tag": "第一关 · 单词防线",
-		"brief": "看英文选中文 · 看中文拼写",
+		"brief": "开局自选每局题量与出题类型 · 看英文选中文 / 看中文拼写",
 		"available": true,
 	},
 	{
@@ -53,7 +53,7 @@ func _ready() -> void:
 	sfx = SfxScript.new()
 	add_child(sfx)
 	_build_ui()
-	_select(0, false, false)
+	_select(0, false)
 
 func _build_ui() -> void:
 	var bg := TextureRect.new()
@@ -125,6 +125,7 @@ func _build_ui() -> void:
 	left.size = Vector2(48, 40)
 	UIStyle.style_button(left, Color(0.1, 0.17, 0.13, 0.75), Color(0.2, 0.33, 0.25, 0.9), Color(0.08, 0.13, 0.1, 0.9), UIStyle.COL_TEXT, 22, 8)
 	left.pressed.connect(_step.bind(-1))
+	UIStyle.add_button_sfx(left, sfx)
 	add_child(left)
 	arrows.append(left)
 
@@ -134,6 +135,7 @@ func _build_ui() -> void:
 	right.size = Vector2(48, 40)
 	UIStyle.style_button(right, Color(0.1, 0.17, 0.13, 0.75), Color(0.2, 0.33, 0.25, 0.9), Color(0.08, 0.13, 0.1, 0.9), UIStyle.COL_TEXT, 22, 8)
 	right.pressed.connect(_step.bind(1))
+	UIStyle.add_button_sfx(right, sfx)
 	add_child(right)
 	arrows.append(right)
 
@@ -149,7 +151,8 @@ func _build_ui() -> void:
 		dot.custom_minimum_size = Vector2(16, 16)
 		dot.focus_mode = Control.FOCUS_NONE
 		dot.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		dot.pressed.connect(_select.bind(i, true, true))
+		dot.pressed.connect(_select.bind(i, true))
+		UIStyle.add_button_sfx(dot, sfx)
 		dot_box.add_child(dot)
 		dots.append(dot)
 
@@ -199,6 +202,7 @@ func _build_ui() -> void:
 	confirm_btn.size_flags_horizontal = Control.SIZE_SHRINK_END
 	UIStyle.style_button(confirm_btn, UIStyle.COL_ACCENT, Color("#b4f27d"), Color("#7cc24c"), Color("#10231b"), 24, 12)
 	confirm_btn.pressed.connect(_on_confirm_pressed)
+	UIStyle.add_button_sfx(confirm_btn, sfx)
 	foot.add_child(confirm_btn)
 
 func _make_card(data: Dictionary) -> Control:
@@ -271,15 +275,15 @@ func _base_x(i: int) -> float:
 func _detail_texts(card_data: Dictionary) -> Dictionary:
 	if String(card_data.get("id", "")) == "zombie":
 		return {
-			"brief": "看英文选中文 · 看中文拼写",
-			"extra": "玩法一：看英文选中文（答对 +1 子弹）\n玩法二：看中文拼写（答对 +2 子弹）\n异形、恶魔、幽灵、骷髅从夜空降下，机枪手自动开火；答对题目囤积子弹消灭妖魔，100 点生命值归零即失败。",
+			"brief": "开局自选每局题量与出题类型 · 看英文选中文 / 看中文拼写",
+			"extra": "开局选择每局题量（20/30/40/50/全部）与出题类型：看英文选中文（4 选 1）或 看中文拼写（答对均 +1 子弹）\n异形、恶魔、幽灵、骷髅从夜空降下，机枪手自动开火；答对题目囤积子弹消灭妖魔，答完本局题目即通关，100 点生命值归零则失败。",
 		}
 	return {
 		"brief": "更多玩法开发中",
 		"extra": "该玩法尚未开放，敬请期待。",
 	}
 
-func _select(new_index: int, animate: bool = true, play_sound: bool = true) -> void:
+func _select(new_index: int, animate: bool = true) -> void:
 	new_index = clampi(new_index, 0, CARDS.size() - 1)
 	var changed := new_index != index
 	index = new_index
@@ -291,8 +295,8 @@ func _select(new_index: int, animate: bool = true, play_sound: bool = true) -> v
 	else:
 		track.position.x = _base_x(index)
 	_update_ui()
-	if changed and play_sound:
-		sfx.play("click")
+	if changed and animate:
+		UIStyle.pulse(cards[index], 1.015, 0.18)
 
 func _update_ui() -> void:
 	for i in cards.size():
@@ -322,7 +326,7 @@ func _update_ui() -> void:
 func _step(delta_index: int) -> void:
 	var target := clampi(index + delta_index, 0, CARDS.size() - 1)
 	if target != index:
-		_select(target, true, true)
+		_select(target, true)
 
 func _on_win_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
@@ -344,13 +348,16 @@ func _on_win_gui_input(event: InputEvent) -> void:
 					next += 1
 				elif dx > STEP * 0.18:
 					next -= 1
-				_select(next, true, true)
+				if next != index:
+					sfx.play("swipe")
+				_select(next, true)
 			else:
 				# 没拖动 → 点击卡片直接选中
 				var local_x := drag_start_x - track.position.x
 				var clicked := clampi(int(floor(local_x / STEP)), 0, CARDS.size() - 1)
 				if local_x - clicked * STEP <= CARD_W:
-					_select(clicked, true, true)
+					sfx.play("click")
+					_select(clicked, true)
 	elif event is InputEventMouseMotion and drag_active:
 		var dx2: float = event.position.x - drag_start_x
 		if absf(dx2) > 8.0:
@@ -362,13 +369,18 @@ func _on_win_gui_input(event: InputEvent) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_LEFT:
+			var before := index
 			_step(-1)
+			if index != before:
+				sfx.play("click")
 		elif event.keycode == KEY_RIGHT:
+			var before := index
 			_step(1)
+			if index != before:
+				sfx.play("click")
 
 func _on_confirm_pressed() -> void:
 	var data: Dictionary = CARDS[index]
 	if not data.get("available", false):
 		return
-	sfx.play("click")
 	get_tree().change_scene_to_file("res://scenes/book_select.tscn")

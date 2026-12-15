@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c51mh3vnbqpla"
+path="res://.godot/imported/be familiar to.mp3-6f1e2e93c6d55a8f50b7e953a5a801bf.mp3str"
+
+[deps]
+
+source_file="res://data/audio/be familiar to.mp3"
+dest_files=["res://.godot/imported/be familiar to.mp3-6f1e2e93c6d55a8f50b7e953a5a801bf.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

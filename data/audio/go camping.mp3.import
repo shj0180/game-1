@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ddwyou5gy2ran"
+path="res://.godot/imported/go camping.mp3-7b6d58508541241012ff3cf4fd06a9ab.mp3str"
+
+[deps]
+
+source_file="res://data/audio/go camping.mp3"
+dest_files=["res://.godot/imported/go camping.mp3-7b6d58508541241012ff3cf4fd06a9ab.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

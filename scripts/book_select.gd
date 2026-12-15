@@ -1,5 +1,5 @@
 extends Control
-## 词书选择界面：选择单词书 + 分类单元，然后进入战斗。
+## 词书选择界面：选择单词书 + 分类单元 + 出题类型，然后进入战斗。
 
 const UIStyle := preload("res://scripts/ui_style.gd")
 const SfxScript := preload("res://scripts/sfx.gd")
@@ -11,6 +11,13 @@ var sfx
 var books: Array = []
 var cur_book_index := 0
 var cur_unit_id := "all"
+var question_mode := "choice"
+var mode_buttons: Array = []
+var difficulty := "normal"
+var difficulty_buttons: Array = []
+var question_count := 0
+var question_count_buttons: Array = []
+const QUESTION_COUNT_OPTIONS := [20, 30, 40, 50, 0]
 var book_cards: Array = []
 var unit_chips: Array = []
 var units_box: VBoxContainer
@@ -23,9 +30,9 @@ func _ready() -> void:
 	books = WordBank.load_books()
 	if books.is_empty():
 		books = [{
-			"id": "core", "order": 1, "title": "核心示例词", "subtitle": "",
+			"id": "core", "order": 1, "title": "核心词", "subtitle": "",
 			"desc": "未找到词书，使用内置词库", "count": 0,
-			"units": [{"id": "u_all", "module": "", "title": "全部示例词", "cn": "", "words": []}],
+			"units": [{"id": "u_all", "module": "", "title": "全部核心词", "cn": "", "words": []}],
 		}]
 	for i in books.size():
 		if String(books[i].get("id", "")) == Selection.book_id:
@@ -33,6 +40,15 @@ func _ready() -> void:
 	cur_unit_id = Selection.unit_id
 	if not _unit_exists(cur_unit_id):
 		cur_unit_id = "all"
+	question_mode = String(Selection.question_mode)
+	if question_mode not in ["choice", "spell"]:
+		question_mode = "choice"
+	difficulty = String(Selection.difficulty)
+	if difficulty not in ["easy", "normal", "hard"]:
+		difficulty = "normal"
+	question_count = int(Selection.question_count)
+	if question_count not in QUESTION_COUNT_OPTIONS:
+		question_count = 0
 	_build_ui()
 	_refresh_all()
 
@@ -69,7 +85,7 @@ func _build_ui() -> void:
 	add_child(title)
 
 	var sub := Label.new()
-	sub.text = "选择单词书与分类单元 · 开始战斗"
+	sub.text = "选择词书、单元、题量、出题类型与难度 · 开始战斗"
 	sub.position = Vector2(700, 28)
 	sub.size = Vector2(440, 30)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -77,58 +93,177 @@ func _build_ui() -> void:
 	sub.add_theme_color_override("font_color", UIStyle.COL_MUTED)
 	add_child(sub)
 
-	# 词书卡片
-	var row := HBoxContainer.new()
-	row.position = Vector2(60, 66)
-	row.size = Vector2(1080, 112)
-	row.add_theme_constant_override("separation", 16)
-	add_child(row)
+	# 左侧词书列表（可滚动）
+	var list_panel := PanelContainer.new()
+	list_panel.position = Vector2(60, 66)
+	list_panel.size = Vector2(420, 470)
+	list_panel.add_theme_stylebox_override("panel", UIStyle.flat(UIStyle.COL_PANEL, 14, UIStyle.COL_BORDER, 1))
+	add_child(list_panel)
+
+	var list_margin := MarginContainer.new()
+	list_margin.add_theme_constant_override("margin_left", 8)
+	list_margin.add_theme_constant_override("margin_right", 8)
+	list_margin.add_theme_constant_override("margin_top", 8)
+	list_margin.add_theme_constant_override("margin_bottom", 8)
+	list_panel.add_child(list_margin)
+
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	list_margin.add_child(scroll)
+
+	var book_list := GridContainer.new()
+	book_list.columns = 2
+	book_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	book_list.add_theme_constant_override("h_separation", 4)
+	book_list.add_theme_constant_override("v_separation", 4)
+	scroll.add_child(book_list)
 	for i in books.size():
 		var card := _make_book_card(books[i], i)
 		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		card.custom_minimum_size = Vector2(0, 112)
-		row.add_child(card)
+		card.custom_minimum_size = Vector2(0, 52)
+		book_list.add_child(card)
 		book_cards.append(card)
 
-	# 单元分类面板
+	# 右侧单元分类面板
 	var panel := PanelContainer.new()
-	panel.position = Vector2(60, 204)
-	panel.size = Vector2(1080, 424)
-	panel.add_theme_stylebox_override("panel", UIStyle.flat(UIStyle.COL_PANEL, 16, UIStyle.COL_BORDER, 1))
+	panel.position = Vector2(496, 66)
+	panel.size = Vector2(644, 470)
+	panel.add_theme_stylebox_override("panel", UIStyle.flat(UIStyle.COL_PANEL, 14, UIStyle.COL_BORDER, 1))
 	add_child(panel)
 
 	var margin := MarginContainer.new()
-	margin.add_theme_constant_override("margin_left", 24)
-	margin.add_theme_constant_override("margin_right", 24)
-	margin.add_theme_constant_override("margin_top", 14)
-	margin.add_theme_constant_override("margin_bottom", 14)
+	margin.add_theme_constant_override("margin_left", 18)
+	margin.add_theme_constant_override("margin_right", 18)
+	margin.add_theme_constant_override("margin_top", 12)
+	margin.add_theme_constant_override("margin_bottom", 12)
 	panel.add_child(margin)
 
+	var units_scroll := ScrollContainer.new()
+	units_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	units_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	units_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	units_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	margin.add_child(units_scroll)
+
 	units_box = VBoxContainer.new()
-	units_box.add_theme_constant_override("separation", 6)
-	margin.add_child(units_box)
+	units_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	units_box.add_theme_constant_override("separation", 4)
+	units_scroll.add_child(units_box)
+
+	# 出题类型选择
+	var mode_row := HBoxContainer.new()
+	mode_row.position = Vector2(60, 548)
+	mode_row.size = Vector2(1080, 42)
+	mode_row.add_theme_constant_override("separation", 12)
+	add_child(mode_row)
+
+	var mode_title := Label.new()
+	mode_title.text = "出题类型"
+	mode_title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	mode_title.add_theme_font_size_override("font_size", 20)
+	mode_title.add_theme_color_override("font_color", UIStyle.COL_TEXT)
+	mode_row.add_child(mode_title)
+
+	for item in [["choice", "看英文选中文"], ["spell", "看中文拼写"]]:
+		var btn := Button.new()
+		btn.text = String(item[1])
+		btn.focus_mode = Control.FOCUS_NONE
+		btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		btn.custom_minimum_size = Vector2(0, 42)
+		btn.pressed.connect(_on_mode_pressed.bind(String(item[0])))
+		UIStyle.add_button_sfx(btn, sfx)
+		mode_row.add_child(btn)
+		mode_buttons.append({"id": String(item[0]), "node": btn})
+
+	var gap := Control.new()
+	gap.custom_minimum_size = Vector2(18, 0)
+	mode_row.add_child(gap)
+
+	var diff_title := Label.new()
+	diff_title.text = "难度"
+	diff_title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	diff_title.add_theme_font_size_override("font_size", 20)
+	diff_title.add_theme_color_override("font_color", UIStyle.COL_TEXT)
+	mode_row.add_child(diff_title)
+
+	for item in [["easy", "简单"], ["normal", "普通"], ["hard", "困难"]]:
+		var dbtn := Button.new()
+		dbtn.text = String(item[1])
+		dbtn.focus_mode = Control.FOCUS_NONE
+		dbtn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		dbtn.custom_minimum_size = Vector2(0, 42)
+		dbtn.pressed.connect(_on_difficulty_pressed.bind(String(item[0])))
+		UIStyle.add_button_sfx(dbtn, sfx)
+		mode_row.add_child(dbtn)
+		difficulty_buttons.append({"id": String(item[0]), "node": dbtn})
+
+	var mode_hint := Label.new()
+	mode_hint.text = "答对 +1 子弹 · 拼写时妖魔减速"
+	mode_hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	mode_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	mode_hint.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	mode_hint.add_theme_font_size_override("font_size", 14)
+	mode_hint.add_theme_color_override("font_color", UIStyle.COL_MUTED)
+	mode_row.add_child(mode_hint)
+
+	# 每局题量选择
+	var count_row := HBoxContainer.new()
+	count_row.position = Vector2(60, 594)
+	count_row.size = Vector2(1080, 42)
+	count_row.add_theme_constant_override("separation", 12)
+	add_child(count_row)
+
+	var count_title := Label.new()
+	count_title.text = "每局题量"
+	count_title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	count_title.add_theme_font_size_override("font_size", 20)
+	count_title.add_theme_color_override("font_color", UIStyle.COL_TEXT)
+	count_row.add_child(count_title)
+
+	for value in QUESTION_COUNT_OPTIONS:
+		var cbtn := Button.new()
+		cbtn.text = "全部" if int(value) == 0 else str(int(value))
+		cbtn.focus_mode = Control.FOCUS_NONE
+		cbtn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		cbtn.custom_minimum_size = Vector2(64, 42)
+		cbtn.pressed.connect(_on_question_count_pressed.bind(int(value)))
+		UIStyle.add_button_sfx(cbtn, sfx)
+		count_row.add_child(cbtn)
+		question_count_buttons.append({"id": int(value), "node": cbtn})
+
+	var count_hint := Label.new()
+	count_hint.text = "同一局题目不重复"
+	count_hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	count_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	count_hint.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	count_hint.add_theme_font_size_override("font_size", 14)
+	count_hint.add_theme_color_override("font_color", UIStyle.COL_MUTED)
+	count_row.add_child(count_hint)
 
 	summary_label = Label.new()
-	summary_label.position = Vector2(60, 638)
-	summary_label.size = Vector2(1080, 32)
+	summary_label.position = Vector2(60, 636)
+	summary_label.size = Vector2(1080, 26)
 	summary_label.add_theme_font_size_override("font_size", 18)
 	summary_label.add_theme_color_override("font_color", UIStyle.COL_MUTED)
 	add_child(summary_label)
 
 	var back := Button.new()
 	back.text = "返回选择"
-	back.position = Vector2(60, 680)
-	back.size = Vector2(180, 56)
+	back.position = Vector2(60, 670)
+	back.size = Vector2(180, 52)
 	UIStyle.style_button(back, UIStyle.COL_PANEL_LIGHT, Color("#2b4c3c"), Color("#132019"), UIStyle.COL_TEXT, 22, 12)
 	back.pressed.connect(_on_back_pressed)
+	UIStyle.add_button_sfx(back, sfx)
 	add_child(back)
 
 	var start := Button.new()
 	start.text = "开始战斗"
-	start.position = Vector2(940, 680)
-	start.size = Vector2(200, 56)
+	start.position = Vector2(940, 670)
+	start.size = Vector2(200, 52)
 	UIStyle.style_button(start, UIStyle.COL_ACCENT, Color("#b4f27d"), Color("#7cc24c"), Color("#10231b"), 24, 12)
 	start.pressed.connect(_on_start_pressed)
+	UIStyle.add_button_sfx(start, sfx)
 	add_child(start)
 
 func _make_book_card(book: Dictionary, idx: int) -> PanelContainer:
@@ -136,39 +271,41 @@ func _make_book_card(book: Dictionary, idx: int) -> PanelContainer:
 	card.mouse_filter = Control.MOUSE_FILTER_STOP
 	card.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	card.gui_input.connect(_on_book_card_input.bind(idx))
+	card.tooltip_text = "%s\n%s" % [String(book.get("title", "")), String(book.get("subtitle", ""))]
 	var margin := MarginContainer.new()
 	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	margin.add_theme_constant_override("margin_left", 24)
-	margin.add_theme_constant_override("margin_right", 24)
-	margin.add_theme_constant_override("margin_top", 12)
-	margin.add_theme_constant_override("margin_bottom", 12)
+	margin.add_theme_constant_override("margin_left", 8)
+	margin.add_theme_constant_override("margin_right", 8)
+	margin.add_theme_constant_override("margin_top", 2)
+	margin.add_theme_constant_override("margin_bottom", 2)
 	card.add_child(margin)
 	var vb := VBoxContainer.new()
 	vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	vb.add_theme_constant_override("separation", 4)
+	vb.add_theme_constant_override("separation", 0)
 	margin.add_child(vb)
 	var t := Label.new()
 	t.text = String(book.get("title", ""))
 	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	t.add_theme_font_size_override("font_size", 24)
+	t.clip_text = true
+	t.add_theme_font_size_override("font_size", 14)
 	t.add_theme_color_override("font_color", UIStyle.COL_TEXT)
 	vb.add_child(t)
 	var s := Label.new()
-	s.text = String(book.get("subtitle", ""))
+	var sub_text := String(book.get("subtitle", ""))
+	sub_text = sub_text.replace("牛津英语 ", "").split(" · ")[0]
+	s.text = "%s · %d 词" % [sub_text, int(book.get("count", 0))]
 	s.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	s.add_theme_font_size_override("font_size", 15)
+	s.clip_text = true
+	s.add_theme_font_size_override("font_size", 10)
 	s.add_theme_color_override("font_color", UIStyle.COL_MUTED)
 	vb.add_child(s)
-	var d := Label.new()
-	d.text = String(book.get("desc", ""))
-	d.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	d.add_theme_font_size_override("font_size", 15)
-	d.add_theme_color_override("font_color", UIStyle.COL_TEXT)
-	vb.add_child(d)
 	return card
 
 func _on_book_card_input(event: InputEvent, idx: int) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		sfx.play("click")
+		if idx >= 0 and idx < book_cards.size():
+			UIStyle.pulse(book_cards[idx], 1.02, 0.14)
 		_select_book(idx)
 
 func _select_book(idx: int) -> void:
@@ -176,7 +313,6 @@ func _select_book(idx: int) -> void:
 		return
 	cur_book_index = clampi(idx, 0, books.size() - 1)
 	cur_unit_id = "all"
-	sfx.play("click")
 	_refresh_all()
 
 func _style_book_cards() -> void:
@@ -185,7 +321,7 @@ func _style_book_cards() -> void:
 		var selected := i == cur_book_index
 		card.add_theme_stylebox_override("panel", UIStyle.flat(
 			UIStyle.COL_PANEL_LIGHT if selected else UIStyle.COL_PANEL,
-			16,
+			10,
 			UIStyle.COL_ACCENT if selected else UIStyle.COL_BORDER,
 			2 if selected else 1
 		))
@@ -198,7 +334,7 @@ func _rebuild_units() -> void:
 	var book: Dictionary = books[cur_book_index]
 	var head := Label.new()
 	head.text = "分类单元 · " + String(book.get("title", ""))
-	head.add_theme_font_size_override("font_size", 20)
+	head.add_theme_font_size_override("font_size", 18)
 	head.add_theme_color_override("font_color", UIStyle.COL_TEXT)
 	units_box.add_child(head)
 
@@ -217,7 +353,8 @@ func _rebuild_units() -> void:
 			if mod != "":
 				var ml := Label.new()
 				ml.text = mod
-				ml.add_theme_font_size_override("font_size", 15)
+				ml.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+				ml.add_theme_font_size_override("font_size", 14)
 				ml.add_theme_color_override("font_color", UIStyle.COL_ACCENT_DARK)
 				units_box.add_child(ml)
 			flow = HFlowContainer.new()
@@ -239,8 +376,9 @@ func _make_chip(id: String, label: String, count: int) -> Button:
 	btn.text = "%s (%d)" % [label, count]
 	btn.focus_mode = Control.FOCUS_NONE
 	btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	btn.custom_minimum_size = Vector2(0, 42)
+	btn.custom_minimum_size = Vector2(0, 40)
 	btn.pressed.connect(_on_unit_chip_pressed.bind(id))
+	UIStyle.add_button_sfx(btn, sfx)
 	unit_chips.append({"id": id, "node": btn})
 	return btn
 
@@ -257,9 +395,72 @@ func _on_unit_chip_pressed(id: String) -> void:
 	if id == cur_unit_id:
 		return
 	cur_unit_id = id
-	sfx.play("click")
+	_clamp_question_count()
 	_style_chips()
+	_style_question_count_buttons()
 	_update_summary()
+
+func _on_mode_pressed(mode: String) -> void:
+	if mode == question_mode:
+		return
+	question_mode = mode
+	_style_mode_buttons()
+	_update_summary()
+
+func _style_mode_buttons() -> void:
+	for item in mode_buttons:
+		var btn: Button = item["node"]
+		var selected := String(item["id"]) == question_mode
+		if selected:
+			UIStyle.style_button(btn, UIStyle.COL_ACCENT, Color("#b4f27d"), Color("#7cc24c"), Color("#10231b"), 16, 9)
+		else:
+			UIStyle.style_button(btn, UIStyle.COL_PANEL_LIGHT, Color("#2b4c3c"), Color("#132019"), UIStyle.COL_TEXT, 16, 9)
+
+func _on_difficulty_pressed(value: String) -> void:
+	if value == difficulty:
+		return
+	difficulty = value
+	_style_difficulty_buttons()
+	_update_summary()
+
+func _style_difficulty_buttons() -> void:
+	for item in difficulty_buttons:
+		var btn: Button = item["node"]
+		var selected := String(item["id"]) == difficulty
+		if selected:
+			UIStyle.style_button(btn, UIStyle.COL_ACCENT, Color("#b4f27d"), Color("#7cc24c"), Color("#10231b"), 16, 9)
+		else:
+			UIStyle.style_button(btn, UIStyle.COL_PANEL_LIGHT, Color("#2b4c3c"), Color("#132019"), UIStyle.COL_TEXT, 16, 9)
+
+func _available_word_count() -> int:
+	var book: Dictionary = books[cur_book_index]
+	return WordBank.book_words(book, cur_unit_id).size()
+
+func _clamp_question_count() -> void:
+	var available := _available_word_count()
+	if question_count > 0 and question_count > available:
+		question_count = 0
+
+func _on_question_count_pressed(value: int) -> void:
+	if value == question_count:
+		return
+	if value > 0 and value > _available_word_count():
+		return
+	question_count = value
+	_style_question_count_buttons()
+	_update_summary()
+
+func _style_question_count_buttons() -> void:
+	var available := _available_word_count()
+	for item in question_count_buttons:
+		var btn: Button = item["node"]
+		var value: int = item["id"]
+		btn.disabled = value > 0 and value > available
+		var selected := value == question_count
+		if selected:
+			UIStyle.style_button(btn, UIStyle.COL_ACCENT, Color("#b4f27d"), Color("#7cc24c"), Color("#10231b"), 16, 9)
+		else:
+			UIStyle.style_button(btn, UIStyle.COL_PANEL_LIGHT, Color("#2b4c3c"), Color("#132019"), UIStyle.COL_TEXT, 16, 9)
 
 func _update_summary() -> void:
 	var book: Dictionary = books[cur_book_index]
@@ -273,21 +474,32 @@ func _update_summary() -> void:
 					unit_title += " · " + cn
 				break
 	var words: Array = WordBank.book_words(book, cur_unit_id)
-	summary_label.text = "当前：%s / %s（%d 词）" % [String(book.get("title", "")), unit_title, words.size()]
+	var mode_label := "看英文选中文" if question_mode == "choice" else "看中文拼写"
+	var diff_labels := {"easy": "简单", "normal": "普通", "hard": "困难"}
+	var count_label := "全部" if question_count == 0 else "%d 题" % question_count
+	summary_label.text = "当前：%s / %s（%d 词） · 题量：%s · 出题：%s · 难度：%s" % [String(book.get("title", "")), unit_title, words.size(), count_label, mode_label, String(diff_labels.get(difficulty, "普通"))]
 
 func _refresh_all() -> void:
 	_style_book_cards()
+	_style_mode_buttons()
+	_style_difficulty_buttons()
+	_clamp_question_count()
+	_style_question_count_buttons()
 	_rebuild_units()
 	_update_summary()
 
 func _on_start_pressed() -> void:
 	Selection.book_id = String(books[cur_book_index].get("id", "core"))
 	Selection.unit_id = cur_unit_id
-	sfx.play("click")
+	Selection.question_mode = question_mode
+	Selection.difficulty = difficulty
+	Selection.question_count = question_count
 	get_tree().change_scene_to_file("res://scenes/battle.tscn")
 
 func _on_back_pressed() -> void:
 	Selection.book_id = String(books[cur_book_index].get("id", "core"))
 	Selection.unit_id = cur_unit_id
-	sfx.play("click")
+	Selection.question_mode = question_mode
+	Selection.difficulty = difficulty
+	Selection.question_count = question_count
 	get_tree().change_scene_to_file("res://scenes/main.tscn")

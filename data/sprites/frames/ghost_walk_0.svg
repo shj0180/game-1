@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+
+  <defs>
+    <linearGradient id="ghost" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8feff" stop-opacity="0.95"/>
+      <stop offset="0.35" stop-color="#8eefff" stop-opacity="0.88"/>
+      <stop offset="0.7" stop-color="#35b6da" stop-opacity="0.82"/>
+      <stop offset="1" stop-color="#116488" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="hood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c2f42"/>
+      <stop offset="1" stop-color="#04141f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#9ff6ff" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#4bd8ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="eyeGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#8ff4ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="128" cy="120" rx="96" ry="104" fill="url(#glow)"/>
+  <g transform="translate(0,-3)">
+
+  <path d="M 90 180 C 80 206 72 224 60 240 C 78 234 90 224 98 208 Z" fill="#3fc3e4" opacity="0.35"/>
+  <path d="M 166 180 C 176 206 184 224 196 240 C 178 234 166 224 158 208 Z" fill="#3fc3e4" opacity="0.35"/>
+  <path d="M 128 28 C 68 28 50 84 54 130 C 56 162 42 192 34 216 C 60 208 78 198 88 180 C 92 206 102 224 114 240 C 120 216 126 198 128 186 C 130 198 136 216 142 240 C 154 224 164 206 168 180 C 178 198 196 208 222 216 C 214 192 200 162 202 130 C 206 84 188 28 128 28 Z" fill="url(#ghost)" stroke="#d8fdff" stroke-width="2" stroke-opacity="0.5"/>
+  <path d="M 84 100 C 78 132 84 160 92 180 M 172 100 C 178 132 172 160 164 180 M 128 132 C 122 156 122 176 128 196 M 106 130 C 100 156 102 180 110 204 M 150 130 C 156 156 154 180 146 204" fill="none" stroke="#eaffff" stroke-width="2.5" opacity="0.28" stroke-linecap="round"/>
+  <path d="M 96 86 C 98 58 158 58 160 86 C 160 104 148 116 128 120 C 108 116 96 104 96 86 Z" fill="url(#hood)" opacity="0.94"/>
+  <path d="M 96 86 C 98 58 158 58 160 86" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.45" stroke-linecap="round"/>
+  <ellipse cx="113" cy="86" rx="15" ry="15" fill="url(#eyeGlow)"/>
+  <ellipse cx="143" cy="86" rx="15" ry="15" fill="url(#eyeGlow)"/>
+  <ellipse cx="113" cy="86" rx="6" ry="9" fill="#d9feff"/>
+  <ellipse cx="143" cy="86" rx="6" ry="9" fill="#d9feff"/>
+  <ellipse cx="128" cy="106" rx="8" ry="11" fill="#021019" stroke="#63dcf5" stroke-width="1.5" opacity="0.95"/>
+  <ellipse cx="128" cy="108" rx="3.5" ry="5" fill="#1e8cb5" opacity="0.6"/>
+  <path d="M 62 122 C 36 118 18 132 14 152 C 30 148 42 154 54 166 C 60 152 64 136 66 126 Z" fill="#7be8fb" opacity="0.75" stroke="#d8fdff" stroke-width="2" stroke-opacity="0.4"/>
+  <path d="M 194 122 C 220 118 238 132 242 152 C 226 148 214 154 202 166 C 196 152 192 136 190 126 Z" fill="#7be8fb" opacity="0.75" stroke="#d8fdff" stroke-width="2" stroke-opacity="0.4"/>
+  <path d="M 24 138 C 14 150 12 162 16 172 M 232 138 C 242 150 244 162 240 172" fill="none" stroke="#bff6ff" stroke-width="3" opacity="0.7" stroke-linecap="round"/>
+  <circle cx="52" cy="76" r="3.5" fill="#c8fbff" opacity="0.7"/>
+  <circle cx="206" cy="70" r="2.5" fill="#c8fbff" opacity="0.6"/>
+  <circle cx="192" cy="196" r="3" fill="#c8fbff" opacity="0.45"/>
+  <circle cx="58" cy="210" r="2.5" fill="#c8fbff" opacity="0.45"/>
+
+  </g>
+
+</svg>

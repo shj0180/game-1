@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cwrjl4tuht5ns"
+path="res://.godot/imported/get on with.mp3-5d34604c1131541d67a10793d76099ee.mp3str"
+
+[deps]
+
+source_file="res://data/audio/get on with.mp3"
+dest_files=["res://.godot/imported/get on with.mp3-5d34604c1131541d67a10793d76099ee.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

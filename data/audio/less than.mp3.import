@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://mq8o83fnxc4m"
+path="res://.godot/imported/less than.mp3-53b4e034284a5c36eebdc0c6b1abc933.mp3str"
+
+[deps]
+
+source_file="res://data/audio/less than.mp3"
+dest_files=["res://.godot/imported/less than.mp3-53b4e034284a5c36eebdc0c6b1abc933.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

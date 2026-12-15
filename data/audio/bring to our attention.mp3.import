@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://hplq3psafe5i"
+path="res://.godot/imported/bring to our attention.mp3-29a26cdd2f7007510d99a75ba075911b.mp3str"
+
+[deps]
+
+source_file="res://data/audio/bring to our attention.mp3"
+dest_files=["res://.godot/imported/bring to our attention.mp3-29a26cdd2f7007510d99a75ba075911b.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

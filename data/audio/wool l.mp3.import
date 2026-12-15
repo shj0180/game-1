@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://435ty8x05ifb"
+path="res://.godot/imported/wool l.mp3-ab43f78079bd62fe203bfc5ca5d89e77.mp3str"
+
+[deps]
+
+source_file="res://data/audio/wool l.mp3"
+dest_files=["res://.godot/imported/wool l.mp3-ab43f78079bd62fe203bfc5ca5d89e77.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

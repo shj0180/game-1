@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b03k2n2mxhwuo"
+path="res://.godot/imported/break down.mp3-ed29b8c0bc6a86b5946f87f599069b6f.mp3str"
+
+[deps]
+
+source_file="res://data/audio/break down.mp3"
+dest_files=["res://.godot/imported/break down.mp3-ed29b8c0bc6a86b5946f87f599069b6f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

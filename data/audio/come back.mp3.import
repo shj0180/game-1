@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://rdgqgwme0yw"
+path="res://.godot/imported/come back.mp3-17d0db96d818059e7aadc18d846ca498.mp3str"
+
+[deps]
+
+source_file="res://data/audio/come back.mp3"
+dest_files=["res://.godot/imported/come back.mp3-17d0db96d818059e7aadc18d846ca498.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

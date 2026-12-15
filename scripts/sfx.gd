@@ -9,6 +9,10 @@ const SOUND_FILES := {
 	"kill": "res://data/sfx/kill.wav",
 	"hurt": "res://data/sfx/hurt.wav",
 	"gameover": "res://data/sfx/gameover.wav",
+	"select": "res://data/sfx/select.wav",
+	"swipe": "res://data/sfx/swipe.wav",
+	"spawn": "res://data/sfx/spawn.wav",
+	"levelup": "res://data/sfx/levelup.wav",
 }
 
 var _streams := {}
@@ -19,7 +23,7 @@ func _ready() -> void:
 	for key in SOUND_FILES:
 		if ResourceLoader.exists(SOUND_FILES[key]):
 			_streams[key] = load(SOUND_FILES[key])
-	for i in 10:
+	for i in 14:
 		var p := AudioStreamPlayer.new()
 		add_child(p)
 		_players.append(p)

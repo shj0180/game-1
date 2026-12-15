@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bqv3nu1ylysli"
+path="res://.godot/imported/talk to.mp3-eaf5f9bb144328c8dce522373cd179bf.mp3str"
+
+[deps]
+
+source_file="res://data/audio/talk to.mp3"
+dest_files=["res://.godot/imported/talk to.mp3-eaf5f9bb144328c8dce522373cd179bf.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

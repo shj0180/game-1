@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bkdvs2itx74nx"
+path="res://.godot/imported/turn off.mp3-d76295a1344173f6d003c7b1aedb562b.mp3str"
+
+[deps]
+
+source_file="res://data/audio/turn off.mp3"
+dest_files=["res://.godot/imported/turn off.mp3-d76295a1344173f6d003c7b1aedb562b.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

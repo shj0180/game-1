@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://3v0x7emdaati"
+path="res://.godot/imported/amusement park.mp3-a67e6b8e34bed5e00488f9a138dd2382.mp3str"
+
+[deps]
+
+source_file="res://data/audio/amusement park.mp3"
+dest_files=["res://.godot/imported/amusement park.mp3-a67e6b8e34bed5e00488f9a138dd2382.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

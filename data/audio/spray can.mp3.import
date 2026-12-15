@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://co4laduxss0lx"
+path="res://.godot/imported/spray can.mp3-8d298385c572a9b593a7aeadaea2d559.mp3str"
+
+[deps]
+
+source_file="res://data/audio/spray can.mp3"
+dest_files=["res://.godot/imported/spray can.mp3-8d298385c572a9b593a7aeadaea2d559.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

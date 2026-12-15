@@ -1,0 +1,1256 @@
+{
+  "id": "shanghai_grade8_1a",
+  "order": 6,
+  "title": "上海初中八年级（上）",
+  "subtitle": "牛津英语 八年级第一学期 · Unit 1–7",
+  "desc": "3 个模块 · 7 个单元 · 共 237 词",
+  "units": [
+    {
+      "id": "u1",
+      "module": "Module 1 · My life（我的生活）",
+      "title": "Unit 1 Penfriends",
+      "cn": "笔友",
+      "words": [
+        {
+          "word": "accountant",
+          "meaning": "会计",
+          "phonetic": "əˈkaʊntənt"
+        },
+        {
+          "word": "ambition",
+          "meaning": "大志，雄心；野心",
+          "phonetic": "æmˈbɪʃən"
+        },
+        {
+          "word": "baseball",
+          "meaning": "棒球",
+          "phonetic": "ˈbeɪsˈbɔl"
+        },
+        {
+          "word": "be keen on",
+          "meaning": "喜爱，渴望",
+          "phonetic": "bi kin ɑn"
+        },
+        {
+          "word": "best",
+          "meaning": "good、well 的最高级",
+          "phonetic": "bɛst"
+        },
+        {
+          "word": "college",
+          "meaning": "大学，学院",
+          "phonetic": "ˈkɑlɪʤ"
+        },
+        {
+          "word": "corner",
+          "meaning": "角；角落",
+          "phonetic": "ˈkɔrnər"
+        },
+        {
+          "word": "dream",
+          "meaning": "梦；梦想",
+          "phonetic": "drim"
+        },
+        {
+          "word": "during",
+          "meaning": "在…期间；在…过程",
+          "phonetic": "dərɪŋ"
+        },
+        {
+          "word": "enclose",
+          "meaning": "随函(或包裹)附上；附入",
+          "phonetic": "ɪnˈkloʊz"
+        },
+        {
+          "word": "height",
+          "meaning": "高，高度",
+          "phonetic": "haɪt"
+        },
+        {
+          "word": "keen",
+          "meaning": "喜爱的；着迷的；热心",
+          "phonetic": "kin"
+        },
+        {
+          "word": "maybe",
+          "meaning": "可能；大概；也许",
+          "phonetic": "ˈmeɪbi"
+        },
+        {
+          "word": "metre",
+          "meaning": "(m)米，公尺，电表",
+          "phonetic": "ˈmitər"
+        },
+        {
+          "word": "nearby",
+          "meaning": "附近的",
+          "phonetic": "ˈnɪrˈbaɪ"
+        },
+        {
+          "word": "Newcastle",
+          "meaning": "纽卡斯尔（英国港市）",
+          "phonetic": "ˈnuˌkæsəl"
+        },
+        {
+          "word": "own",
+          "meaning": "自己的",
+          "phonetic": "oʊn"
+        },
+        {
+          "word": "physics",
+          "meaning": "物理；物理学",
+          "phonetic": "ˈfɪzɪks"
+        },
+        {
+          "word": "probably",
+          "meaning": "很可能，大概",
+          "phonetic": "ˈprɑbəˌbli"
+        },
+        {
+          "word": "roof",
+          "meaning": "屋顶；顶部",
+          "phonetic": "ruf"
+        },
+        {
+          "word": "ski",
+          "meaning": "滑雪板；滑雪",
+          "phonetic": "ski"
+        },
+        {
+          "word": "table tennis",
+          "meaning": "乒乓球",
+          "phonetic": "ˈteɪbəl ˈtɛnəs"
+        },
+        {
+          "word": "tie",
+          "meaning": "(用绳，线)系；拴；扎",
+          "phonetic": "taɪ"
+        },
+        {
+          "word": "title",
+          "meaning": "标题，题目",
+          "phonetic": "ˈtaɪtəl"
+        },
+        {
+          "word": "university",
+          "meaning": "大学",
+          "phonetic": "ˌjunəˈvərsəti"
+        },
+        {
+          "word": "Walker",
+          "meaning": "步行者；散步者；参加竞走",
+          "phonetic": "ˈwɔkər"
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "module": "Module 1 · My life（我的生活）",
+      "title": "Unit 2 Work and play",
+      "cn": "工作与玩耍",
+      "words": [
+        {
+          "word": "(be) responsible for",
+          "meaning": "对……负责；是……的原因",
+          "phonetic": "(bi) riˈspɑnsəbəl frər",
+          "audio": "res://data/audio/be_responsible_for.mp3"
+        },
+        {
+          "word": "(be) similar to",
+          "meaning": "与…相似",
+          "phonetic": "(bi) ˈsɪmələr tu",
+          "audio": "res://data/audio/be_similar_to.mp3"
+        },
+        {
+          "word": "achieve",
+          "meaning": "达到；完成",
+          "phonetic": "əˈʧiv"
+        },
+        {
+          "word": "article",
+          "meaning": "文章；物品；冠词",
+          "phonetic": "ˈɑrtəkəl"
+        },
+        {
+          "word": "assist",
+          "meaning": "协助，帮助",
+          "phonetic": "əˈsɪst"
+        },
+        {
+          "word": "attend",
+          "meaning": "参加",
+          "phonetic": "əˈtɛnd"
+        },
+        {
+          "word": "boring",
+          "meaning": "乏味的；令人厌烦的",
+          "phonetic": "ˈbɔrɪŋ"
+        },
+        {
+          "word": "business",
+          "meaning": "(本分)工作，职业；职责",
+          "phonetic": "ˈbɪznəs"
+        },
+        {
+          "word": "cell",
+          "meaning": "细胞；电池",
+          "phonetic": "sɛl"
+        },
+        {
+          "word": "client",
+          "meaning": "委托人；顾客；客户",
+          "phonetic": "klaɪənt"
+        },
+        {
+          "word": "continue",
+          "meaning": "继续；连续",
+          "phonetic": "kənˈtɪnju"
+        },
+        {
+          "word": "energy",
+          "meaning": "能量；精力",
+          "phonetic": "ˈɛnərʤi"
+        },
+        {
+          "word": "exam",
+          "meaning": "考试，测试",
+          "phonetic": "ɪgˈzæm"
+        },
+        {
+          "word": "expect",
+          "meaning": "盼望；期待",
+          "phonetic": "ɪkˈspɛkt"
+        },
+        {
+          "word": "explain",
+          "meaning": "解释，说明",
+          "phonetic": "ɪkˈspleɪn"
+        },
+        {
+          "word": "fail",
+          "meaning": "失败；不及格；衰退；不能",
+          "phonetic": "feɪl"
+        },
+        {
+          "word": "force",
+          "meaning": "力量",
+          "phonetic": "fɔrs"
+        },
+        {
+          "word": "heat",
+          "meaning": "热",
+          "phonetic": "hit"
+        },
+        {
+          "word": "luckily",
+          "meaning": "幸运地",
+          "phonetic": "ˈləkəli"
+        },
+        {
+          "word": "physical",
+          "meaning": "物理的；身体的",
+          "phonetic": "ˈfɪzɪkəl"
+        },
+        {
+          "word": "popular",
+          "meaning": "流行的，受欢迎的",
+          "phonetic": "ˈpɑpjələr"
+        },
+        {
+          "word": "put on",
+          "meaning": "穿，戴上；上演",
+          "phonetic": "pʊt ɑn"
+        },
+        {
+          "word": "repeat",
+          "meaning": "重说，重做",
+          "phonetic": "riˈpit"
+        },
+        {
+          "word": "responsible",
+          "meaning": "负责的",
+          "phonetic": "riˈspɑnsəbəl"
+        },
+        {
+          "word": "return",
+          "meaning": "归还；回报；回答；返回；",
+          "phonetic": "riˈtərn"
+        },
+        {
+          "word": "sale",
+          "meaning": "卖，出售",
+          "phonetic": "seɪl"
+        },
+        {
+          "word": "seldom",
+          "meaning": "很少，不常",
+          "phonetic": "ˈsɛldəm"
+        },
+        {
+          "word": "similar",
+          "meaning": "相似的，像",
+          "phonetic": "ˈsɪmələr"
+        },
+        {
+          "word": "simple",
+          "meaning": "简单的，简易的",
+          "phonetic": "ˈsɪmpəl"
+        },
+        {
+          "word": "successful",
+          "meaning": "成功的；有成就的",
+          "phonetic": "səkˈsɛsfəl"
+        },
+        {
+          "word": "usual",
+          "meaning": "通常的，平常的",
+          "phonetic": "ˈjuʒuəl"
+        },
+        {
+          "word": "whizz-kid",
+          "meaning": "神通，有为青年",
+          "phonetic": "ˈwɪz ˌkɪd"
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "module": "Module 1 · My life（我的生活）",
+      "title": "Unit 3 Trouble!",
+      "cn": "麻烦！",
+      "words": [
+        {
+          "word": "(be) afraid of",
+          "meaning": "害怕",
+          "phonetic": "(bi) əˈfreɪd əv",
+          "audio": "res://data/audio/be_afraid_of.mp3"
+        },
+        {
+          "word": "aboard",
+          "meaning": "上(船、飞机)等",
+          "phonetic": "əˈbɔrd"
+        },
+        {
+          "word": "argue",
+          "meaning": "争辩，争论",
+          "phonetic": "ˈɑrgju"
+        },
+        {
+          "word": "argument",
+          "meaning": "争论，争辩",
+          "phonetic": "ˈɑrgjəmənt"
+        },
+        {
+          "word": "be going on",
+          "meaning": "停止",
+          "phonetic": "bi goʊɪn ɑn"
+        },
+        {
+          "word": "be going to",
+          "meaning": "准备；打算；计划",
+          "phonetic": "bi goʊɪn tu"
+        },
+        {
+          "word": "crowd",
+          "meaning": "人群",
+          "phonetic": "kraʊd"
+        },
+        {
+          "word": "deal with",
+          "meaning": "处理，应付",
+          "phonetic": "dil wɪð"
+        },
+        {
+          "word": "detail",
+          "meaning": "细节",
+          "phonetic": "dɪˈteɪl"
+        },
+        {
+          "word": "dial",
+          "meaning": "转盘；刻度盘",
+          "phonetic": "daɪl"
+        },
+        {
+          "word": "downstairs",
+          "meaning": "在楼下；到楼下",
+          "phonetic": "ˈdaʊnˈstɛrz"
+        },
+        {
+          "word": "ever",
+          "meaning": "曾经；无论何时",
+          "phonetic": "ˈɛvər"
+        },
+        {
+          "word": "fight",
+          "meaning": "打仗(架)，争论",
+          "phonetic": "faɪt"
+        },
+        {
+          "word": "gate",
+          "meaning": "大门；门",
+          "phonetic": "geɪt"
+        },
+        {
+          "word": "get off",
+          "meaning": "脱下(衣服等)；下车",
+          "phonetic": "gɛt ɔf"
+        },
+        {
+          "word": "go after",
+          "meaning": "追求，追逐",
+          "phonetic": "goʊ ˈæftər"
+        },
+        {
+          "word": "gone",
+          "meaning": "离去的；消失了的",
+          "phonetic": "gɔn"
+        },
+        {
+          "word": "happen to",
+          "meaning": "发生于；偶然发生",
+          "phonetic": "ˈhæpən tu"
+        },
+        {
+          "word": "hold out",
+          "meaning": "坚持；伸出；提供；维持；抵制；",
+          "phonetic": "hoʊld aʊt"
+        },
+        {
+          "word": "postcard",
+          "meaning": "明信片",
+          "phonetic": "ˈpoʊstˌkɑrd"
+        },
+        {
+          "word": "purse",
+          "meaning": "钱包",
+          "phonetic": "pərs"
+        },
+        {
+          "word": "put down",
+          "meaning": "镇压；记下；贬低；制止",
+          "phonetic": "pʊt daʊn"
+        },
+        {
+          "word": "quietly",
+          "meaning": "安静地，静静地",
+          "phonetic": "kˈwaɪətli"
+        },
+        {
+          "word": "rather",
+          "meaning": "相当，宁可；很，非常",
+          "phonetic": "ˈræðər"
+        },
+        {
+          "word": "realize",
+          "meaning": "认识到；实现",
+          "phonetic": "ˈriəˌlaɪz"
+        },
+        {
+          "word": "stare",
+          "meaning": "盯，凝视",
+          "phonetic": "stɛr"
+        },
+        {
+          "word": "steal",
+          "meaning": "偷",
+          "phonetic": "stil"
+        },
+        {
+          "word": "strange",
+          "meaning": "奇怪的；陌生的",
+          "phonetic": "streɪnʤ"
+        },
+        {
+          "word": "theft",
+          "meaning": "盗窃；偷；[罕]赃物",
+          "phonetic": "θɛft"
+        },
+        {
+          "word": "through",
+          "meaning": "穿(通)过",
+          "phonetic": "θru"
+        },
+        {
+          "word": "trouble",
+          "meaning": "麻烦",
+          "phonetic": "ˈtrəbəl"
+        },
+        {
+          "word": "unusual",
+          "meaning": "不寻常的，异常的",
+          "phonetic": "ənˈjuʒwəl"
+        },
+        {
+          "word": "well done",
+          "meaning": "干（做）得好",
+          "phonetic": "wɛl dən"
+        },
+        {
+          "word": "worried",
+          "meaning": "担心的",
+          "phonetic": "ˈwərid"
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "module": "Module 2 · Amazing things（神奇的事物）",
+      "title": "Unit 4 Numbers",
+      "cn": "数字",
+      "words": [
+        {
+          "word": "abacus",
+          "meaning": "算盘",
+          "phonetic": "ˈæbəkəs"
+        },
+        {
+          "word": "accurate",
+          "meaning": "精确的",
+          "phonetic": "ˈækjərət"
+        },
+        {
+          "word": "against",
+          "meaning": "反对；挨着，靠着",
+          "phonetic": "əˈgeɪnst"
+        },
+        {
+          "word": "amazing",
+          "meaning": "令人惊异的",
+          "phonetic": "əˈmeɪzɪŋ"
+        },
+        {
+          "word": "brain",
+          "meaning": "头脑，电脑，智慧",
+          "phonetic": "breɪn"
+        },
+        {
+          "word": "calculate",
+          "meaning": "计算",
+          "phonetic": "ˈkælkjəˌleɪt"
+        },
+        {
+          "word": "calculation",
+          "meaning": "计算；估计；深思熟虑",
+          "phonetic": "ˌkælkjəˈleɪʃən"
+        },
+        {
+          "word": "calculator",
+          "meaning": "计算器",
+          "phonetic": "ˈkælkjəˌleɪtər"
+        },
+        {
+          "word": "check",
+          "meaning": "检查；批改",
+          "phonetic": "ʧɛk"
+        },
+        {
+          "word": "complete",
+          "meaning": "完整的；彻底的",
+          "phonetic": "kəmˈplit"
+        },
+        {
+          "word": "degree",
+          "meaning": "程度，等级；度；学位；阶",
+          "phonetic": "dɪˈgri"
+        },
+        {
+          "word": "develop",
+          "meaning": "(使)发展；开发；养成",
+          "phonetic": "dɪˈvɛləp"
+        },
+        {
+          "word": "divide",
+          "meaning": "分，划分；除，除以；",
+          "phonetic": "dɪˈvaɪd"
+        },
+        {
+          "word": "electronic",
+          "meaning": "电子的",
+          "phonetic": "ˌɪˌlɛkˈtrɑnɪk"
+        },
+        {
+          "word": "especially",
+          "meaning": "特别，尤其",
+          "phonetic": "əˈspɛʃli"
+        },
+        {
+          "word": "following",
+          "meaning": "接着的；以下的",
+          "phonetic": "ˈfɑloʊɪŋ"
+        },
+        {
+          "word": "human",
+          "meaning": "人；人类",
+          "phonetic": "ˈhjumən"
+        },
+        {
+          "word": "in a flash",
+          "meaning": "瞬间；立刻",
+          "phonetic": "ɪn eɪ flæʃ"
+        },
+        {
+          "word": "invent",
+          "meaning": "发明；创造",
+          "phonetic": "ˌɪnˈvɛnt"
+        },
+        {
+          "word": "invention",
+          "meaning": "发明；创造",
+          "phonetic": "ˌɪnˈvɛnʃən"
+        },
+        {
+          "word": "language",
+          "meaning": "语言",
+          "phonetic": "ˈlæŋgwəʤ"
+        },
+        {
+          "word": "lifetime",
+          "meaning": "一生，终生",
+          "phonetic": "ˈlaɪfˌtaɪm"
+        },
+        {
+          "word": "lightning",
+          "meaning": "闪电",
+          "phonetic": "ˈlaɪtnɪŋ"
+        },
+        {
+          "word": "like lightning",
+          "meaning": "闪电般地；飞快地",
+          "phonetic": "laɪk ˈlaɪtnɪŋ"
+        },
+        {
+          "word": "living",
+          "meaning": "活着的",
+          "phonetic": "ˈlɪvɪŋ"
+        },
+        {
+          "word": "multiply",
+          "meaning": "乘；使相乘",
+          "phonetic": "ˈməltəˌplaɪ"
+        },
+        {
+          "word": "nearly",
+          "meaning": "将近，几乎",
+          "phonetic": "ˈnɪrli"
+        },
+        {
+          "word": "part",
+          "meaning": "部分；成分；角色",
+          "phonetic": "pɑrt"
+        },
+        {
+          "word": "percentage",
+          "meaning": "百分率",
+          "phonetic": "pərˈsɛntəʤ"
+        },
+        {
+          "word": "power",
+          "meaning": "力，动力",
+          "phonetic": "paʊər"
+        },
+        {
+          "word": "powerful",
+          "meaning": "强大的；强有力的",
+          "phonetic": "ˈpaʊərfəl"
+        },
+        {
+          "word": "program",
+          "meaning": "节目；项目；程序；指令",
+          "phonetic": "ˈproʊˌgræm"
+        },
+        {
+          "word": "solve",
+          "meaning": "解决；解答(难题等)",
+          "phonetic": "sɑlv"
+        },
+        {
+          "word": "square root",
+          "meaning": "数] 平方根；二次根",
+          "phonetic": "skwɛr rut"
+        },
+        {
+          "word": "subtract",
+          "meaning": "从…减去",
+          "phonetic": "səbˈtrækt"
+        },
+        {
+          "word": "system",
+          "meaning": "体系；系统",
+          "phonetic": "ˈsɪstəm"
+        },
+        {
+          "word": "whole",
+          "meaning": "整个的，完整的",
+          "phonetic": "hoʊl"
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "module": "Module 2 · Amazing things（神奇的事物）",
+      "title": "Unit 5 Encyclopaedias",
+      "cn": "百科全书",
+      "words": [
+        {
+          "word": "Africa",
+          "meaning": "非洲",
+          "phonetic": "ˈæfrɪkɑ"
+        },
+        {
+          "word": "amusement park",
+          "meaning": "游乐园",
+          "phonetic": "əmˈjuzmənt pɑrk"
+        },
+        {
+          "word": "as ... as possible",
+          "meaning": "尽可能",
+          "phonetic": "æz  æz ˈpɑsəbəl",
+          "audio": "res://data/audio/as_as_possible.mp3"
+        },
+        {
+          "word": "believe",
+          "meaning": "相信；认为",
+          "phonetic": "bɪˈliv"
+        },
+        {
+          "word": "cause",
+          "meaning": "原因，起因",
+          "phonetic": "kɑz"
+        },
+        {
+          "word": "character",
+          "meaning": "(汉)字，字符；性格；角",
+          "phonetic": "ˈkɛrɪktər"
+        },
+        {
+          "word": "create",
+          "meaning": "创造；造成",
+          "phonetic": "kriˈeɪt"
+        },
+        {
+          "word": "die of",
+          "meaning": "因……死，死于",
+          "phonetic": "daɪ əv"
+        },
+        {
+          "word": "die out",
+          "meaning": "灭绝",
+          "phonetic": "daɪ aʊt"
+        },
+        {
+          "word": "dinosaur",
+          "meaning": "恐龙",
+          "phonetic": "ˈdaɪnəˌsɔr"
+        },
+        {
+          "word": "disease",
+          "meaning": "病，疾病；弊病",
+          "phonetic": "dɪˈziz"
+        },
+        {
+          "word": "encyclopaedia",
+          "meaning": "百科全书",
+          "phonetic": "ɪnˌsaɪkloʊˈpidiə"
+        },
+        {
+          "word": "Europe",
+          "meaning": "欧洲",
+          "phonetic": "ˈjʊrəp"
+        },
+        {
+          "word": "even",
+          "meaning": "甚至，连(…都)；更",
+          "phonetic": "ˈivɪn"
+        },
+        {
+          "word": "exist",
+          "meaning": "存在",
+          "phonetic": "ɪgˈzɪst"
+        },
+        {
+          "word": "fee",
+          "meaning": "费，费用",
+          "phonetic": "fi"
+        },
+        {
+          "word": "fierce",
+          "meaning": "猛烈的；凶猛的",
+          "phonetic": "fɪrs"
+        },
+        {
+          "word": "footprint",
+          "meaning": "足迹；脚印",
+          "phonetic": "ˈfʊtˌprɪnt"
+        },
+        {
+          "word": "government",
+          "meaning": "政府",
+          "phonetic": "ˈgəvərnmənt"
+        },
+        {
+          "word": "Greece",
+          "meaning": "希腊",
+          "phonetic": "gris"
+        },
+        {
+          "word": "harm",
+          "meaning": "伤害；损伤",
+          "phonetic": "hɑrm"
+        },
+        {
+          "word": "harmful",
+          "meaning": "有害的",
+          "phonetic": "ˈhɑrmfəl"
+        },
+        {
+          "word": "harmless",
+          "meaning": "无害的",
+          "phonetic": "ˈhɑrmləs"
+        },
+        {
+          "word": "jar",
+          "meaning": "罐子；坛子",
+          "phonetic": "ʤɑr"
+        },
+        {
+          "word": "journey",
+          "meaning": "旅行，旅途",
+          "phonetic": "ˈʤərni"
+        },
+        {
+          "word": "know about",
+          "meaning": "了解，知道……的情况；知道关于",
+          "phonetic": "noʊ əˈbaʊt"
+        },
+        {
+          "word": "leave ... behind",
+          "meaning": "留下；丢下；忘记；忘记带走",
+          "phonetic": "liv  bɪˈhaɪnd",
+          "audio": "res://data/audio/leave_behind.mp3"
+        },
+        {
+          "word": "look up",
+          "meaning": "查阅",
+          "phonetic": "lʊk əp"
+        },
+        {
+          "word": "mail",
+          "meaning": "邮件；邮政",
+          "phonetic": "meɪl"
+        },
+        {
+          "word": "nobody",
+          "meaning": "没有人",
+          "phonetic": "ˈnoʊbədi"
+        },
+        {
+          "word": "real",
+          "meaning": "真实的；真正的；确实的",
+          "phonetic": "ril"
+        },
+        {
+          "word": "repair",
+          "meaning": "修理；修补",
+          "phonetic": "rɪˈpɛr"
+        },
+        {
+          "word": "skeleton",
+          "meaning": "骨骼；骨架；骨骼标本，骷",
+          "phonetic": "ˈskɛlətən"
+        },
+        {
+          "word": "thinker",
+          "meaning": "思考者；思想家",
+          "phonetic": "ˈθɪŋkər"
+        },
+        {
+          "word": "though",
+          "meaning": "虽然；然而；可是",
+          "phonetic": "ðoʊ"
+        },
+        {
+          "word": "while",
+          "meaning": "在…的时候，和…同",
+          "phonetic": "hwaɪl"
+        }
+      ]
+    },
+    {
+      "id": "u6",
+      "module": "Module 3 · Science fiction（科幻）",
+      "title": "Unit 6 Nobody wins (I)",
+      "cn": "无人获胜（一）",
+      "words": [
+        {
+          "word": "alien",
+          "meaning": "外国的；外来的",
+          "phonetic": "ˈeɪliən"
+        },
+        {
+          "word": "approach",
+          "meaning": "靠近，接近",
+          "phonetic": "əˈproʊʧ"
+        },
+        {
+          "word": "arrange",
+          "meaning": "安排，布置",
+          "phonetic": "əreɪnʤ"
+        },
+        {
+          "word": "below",
+          "meaning": "在. . . 下面",
+          "phonetic": "biˈloʊ"
+        },
+        {
+          "word": "blood",
+          "meaning": "血，血液",
+          "phonetic": "bləd"
+        },
+        {
+          "word": "bring down",
+          "meaning": "使倒下，减少",
+          "phonetic": "brɪŋ daʊn"
+        },
+        {
+          "word": "cage",
+          "meaning": "笼子",
+          "phonetic": "keɪʤ"
+        },
+        {
+          "word": "captain",
+          "meaning": "船长；队长",
+          "phonetic": "ˈkæptən"
+        },
+        {
+          "word": "clearly",
+          "meaning": "清楚地，无疑地",
+          "phonetic": "ˈklɪrli"
+        },
+        {
+          "word": "cliff",
+          "meaning": "悬崖；绝壁",
+          "phonetic": "klɪf"
+        },
+        {
+          "word": "close to",
+          "meaning": "接近于；在附近",
+          "phonetic": "kloʊs tu"
+        },
+        {
+          "word": "crew",
+          "meaning": "队，组；全体人员",
+          "phonetic": "kru"
+        },
+        {
+          "word": "do ... a favour",
+          "meaning": "帮忙",
+          "phonetic": "du  eɪ ˈfeɪvər",
+          "audio": "res://data/audio/do_a_favour.mp3"
+        },
+        {
+          "word": "except",
+          "meaning": "除…之外",
+          "phonetic": "ɪkˈsɛpt"
+        },
+        {
+          "word": "favour",
+          "meaning": "恩惠；好意；帮助",
+          "phonetic": "ˈfeɪvər"
+        },
+        {
+          "word": "frighten",
+          "meaning": "使惊恐，吓唬",
+          "phonetic": "ˈfraɪtən"
+        },
+        {
+          "word": "giant",
+          "meaning": "巨人，伟人",
+          "phonetic": "ʤaɪənt"
+        },
+        {
+          "word": "in peace",
+          "meaning": "安静，宁静",
+          "phonetic": "ɪn pis"
+        },
+        {
+          "word": "in pieces",
+          "meaning": "破碎的；（意见，信念）分岐",
+          "phonetic": "ɪn ˈpisəz"
+        },
+        {
+          "word": "in trouble",
+          "meaning": "遇到麻烦",
+          "phonetic": "ɪn ˈtrəbəl"
+        },
+        {
+          "word": "kangaroo",
+          "meaning": "袋鼠，大袋鼠",
+          "phonetic": "ˌkæŋgərˈu"
+        },
+        {
+          "word": "lost",
+          "meaning": "失去的；迷惑的；",
+          "phonetic": "lɔst"
+        },
+        {
+          "word": "magnet",
+          "meaning": "磁铁，磁石，磁体",
+          "phonetic": "ˈmægnət"
+        },
+        {
+          "word": "monster",
+          "meaning": "怪物；妖怪",
+          "phonetic": "ˈmɑnstər"
+        },
+        {
+          "word": "navigator",
+          "meaning": "导航员",
+          "phonetic": "ˈnævəˌgeɪtər"
+        },
+        {
+          "word": "offer",
+          "meaning": "提供；提出",
+          "phonetic": "ˈɔfər"
+        },
+        {
+          "word": "partly",
+          "meaning": "部分地",
+          "phonetic": "ˈpɑrtli"
+        },
+        {
+          "word": "peace",
+          "meaning": "和平",
+          "phonetic": "pis"
+        },
+        {
+          "word": "rat",
+          "meaning": "老鼠",
+          "phonetic": "ræt"
+        },
+        {
+          "word": "roar",
+          "meaning": "吼叫；怒号",
+          "phonetic": "rɔr"
+        },
+        {
+          "word": "rock",
+          "meaning": "岩石；摇滚乐",
+          "phonetic": "rɑk"
+        },
+        {
+          "word": "run out of",
+          "meaning": "用完",
+          "phonetic": "rən aʊt əv"
+        },
+        {
+          "word": "single",
+          "meaning": "单一的，单个的",
+          "phonetic": "ˈsɪŋgəl"
+        },
+        {
+          "word": "steel",
+          "meaning": "钢，钢铁",
+          "phonetic": "stil"
+        },
+        {
+          "word": "storey",
+          "meaning": "(=story)楼层",
+          "phonetic": "ˈstɔri"
+        },
+        {
+          "word": "take place",
+          "meaning": "发生",
+          "phonetic": "teɪk pleɪs"
+        },
+        {
+          "word": "trap",
+          "meaning": "陷阱",
+          "phonetic": "træp"
+        },
+        {
+          "word": "trust",
+          "meaning": "相信，信任，信赖",
+          "phonetic": "trəst"
+        },
+        {
+          "word": "unexplored",
+          "meaning": "未勘查过的",
+          "phonetic": "ˌənɪkˈsplɔrd"
+        },
+        {
+          "word": "valley",
+          "meaning": "山谷，溪谷",
+          "phonetic": "ˈvæli"
+        }
+      ]
+    },
+    {
+      "id": "u7",
+      "module": "Module 3 · Science fiction（科幻）",
+      "title": "Unit 7 Nobody wins (II)",
+      "cn": "无人获胜（二）",
+      "words": [
+        {
+          "word": "aim",
+          "meaning": "目的；目标",
+          "phonetic": "eɪm"
+        },
+        {
+          "word": "aim at",
+          "meaning": "针对；致力于；旨在",
+          "phonetic": "eɪm æt"
+        },
+        {
+          "word": "attack",
+          "meaning": "攻击，袭击",
+          "phonetic": "əˈtæk"
+        },
+        {
+          "word": "attract",
+          "meaning": "吸引；引起",
+          "phonetic": "əˈtrækt"
+        },
+        {
+          "word": "base",
+          "meaning": "基础；基地",
+          "phonetic": "beɪs"
+        },
+        {
+          "word": "be done for",
+          "meaning": "不能用了",
+          "phonetic": "bi dən frər"
+        },
+        {
+          "word": "beam",
+          "meaning": "光线，横梁，容光焕发",
+          "phonetic": "bim"
+        },
+        {
+          "word": "case",
+          "meaning": "情况；箱；案例",
+          "phonetic": "keɪs"
+        },
+        {
+          "word": "crash",
+          "meaning": "碰撞；崩溃；坠落",
+          "phonetic": "kræʃ"
+        },
+        {
+          "word": "damage",
+          "meaning": "毁坏，损害",
+          "phonetic": "ˈdæməʤ"
+        },
+        {
+          "word": "decide",
+          "meaning": "决定；下决心",
+          "phonetic": "ˌdɪˈsaɪd"
+        },
+        {
+          "word": "escape",
+          "meaning": "逃脱；逃避",
+          "phonetic": "ɪˈskeɪp"
+        },
+        {
+          "word": "escape from",
+          "meaning": "逃脱",
+          "phonetic": "ɪˈskeɪp frəm"
+        },
+        {
+          "word": "fall asleep",
+          "meaning": "入睡",
+          "phonetic": "fɑl əsˈlip"
+        },
+        {
+          "word": "figure",
+          "meaning": "数字；图形",
+          "phonetic": "ˈfɪgjər"
+        },
+        {
+          "word": "finished",
+          "meaning": "完成；结束；毁掉",
+          "phonetic": "ˈfɪnɪʃt"
+        },
+        {
+          "word": "freedom",
+          "meaning": "自由",
+          "phonetic": "ˈfridəm"
+        },
+        {
+          "word": "hit",
+          "meaning": "打；撞击；碰撞",
+          "phonetic": "hɪt"
+        },
+        {
+          "word": "interrupt",
+          "meaning": "中断；打断；插嘴；妨碍",
+          "phonetic": "ˌɪntərˈəpt"
+        },
+        {
+          "word": "kill",
+          "meaning": "杀死，弄死",
+          "phonetic": "kɪl"
+        },
+        {
+          "word": "laser",
+          "meaning": "激光",
+          "phonetic": "ˈleɪzər"
+        },
+        {
+          "word": "lie",
+          "meaning": "说谎；躺；位于",
+          "phonetic": "laɪ"
+        },
+        {
+          "word": "make sure",
+          "meaning": "核实或查明某事物",
+          "phonetic": "meɪk ʃʊr"
+        },
+        {
+          "word": "moment",
+          "meaning": "片刻，瞬间",
+          "phonetic": "ˈmoʊmənt"
+        },
+        {
+          "word": "panic",
+          "meaning": "恐慌；惊恐",
+          "phonetic": "ˈpænɪk"
+        },
+        {
+          "word": "per",
+          "meaning": "每，每一",
+          "phonetic": "pər"
+        },
+        {
+          "word": "petrol",
+          "meaning": "汽油",
+          "phonetic": "ˈpɛtroʊl"
+        },
+        {
+          "word": "search",
+          "meaning": "搜寻，搜查；搜索",
+          "phonetic": "sərʧ"
+        },
+        {
+          "word": "silently",
+          "meaning": "静静地；默默地",
+          "phonetic": "ˈsaɪləntli"
+        },
+        {
+          "word": "snore",
+          "meaning": "打鼾",
+          "phonetic": "snɔr"
+        },
+        {
+          "word": "torch",
+          "meaning": "手电筒",
+          "phonetic": "tɔrʧ"
+        },
+        {
+          "word": "whisper",
+          "meaning": "耳语，低语",
+          "phonetic": "hˈwɪspər"
+        }
+      ]
+    }
+  ]
+}
