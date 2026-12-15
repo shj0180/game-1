@@ -1,0 +1,741 @@
+{
+ "id": "shanghai_prep_1a",
+ "order": 2,
+ "title": "上海初中预备班（上）",
+ "subtitle": "牛津英语 六年级第一学期 · Unit 1–10",
+ "desc": "3 个模块 · 10 个单元 · 共 163 词",
+ "units": [
+  {
+   "id": "u1",
+   "module": "Module 1 · Relationships（关系）",
+   "title": "Unit 1 Family and relatives",
+   "cn": "家庭与亲戚",
+   "words": [
+    {
+     "word": "family",
+     "meaning": "家庭"
+    },
+    {
+     "word": "relative",
+     "meaning": "亲戚"
+    },
+    {
+     "word": "grandfather",
+     "meaning": "祖父；外祖父"
+    },
+    {
+     "word": "grandmother",
+     "meaning": "祖母；外祖母"
+    },
+    {
+     "word": "grandson",
+     "meaning": "孙子；外孙"
+    },
+    {
+     "word": "granddaughter",
+     "meaning": "孙女；外孙女"
+    },
+    {
+     "word": "family tree",
+     "meaning": "家谱"
+    },
+    {
+     "word": "member",
+     "meaning": "成员"
+    },
+    {
+     "word": "only",
+     "meaning": "唯一的"
+    },
+    {
+     "word": "cousin",
+     "meaning": "表（堂）兄弟姐妹"
+    },
+    {
+     "word": "uncle",
+     "meaning": "叔叔；舅舅"
+    },
+    {
+     "word": "aunt",
+     "meaning": "阿姨；姑姑"
+    },
+    {
+     "word": "son",
+     "meaning": "儿子"
+    },
+    {
+     "word": "daughter",
+     "meaning": "女儿"
+    },
+    {
+     "word": "nephew",
+     "meaning": "侄子；外甥"
+    },
+    {
+     "word": "niece",
+     "meaning": "侄女；外甥女"
+    }
+   ]
+  },
+  {
+   "id": "u2",
+   "module": "Module 1 · Relationships（关系）",
+   "title": "Unit 2 I have a good friend",
+   "cn": "我有一个好朋友",
+   "words": [
+    {
+     "word": "classmate",
+     "meaning": "同学"
+    },
+    {
+     "word": "friendly",
+     "meaning": "友好的"
+    },
+    {
+     "word": "helpful",
+     "meaning": "乐于助人的"
+    },
+    {
+     "word": "kind",
+     "meaning": "友善的；和蔼的"
+    },
+    {
+     "word": "naughty",
+     "meaning": "淘气的"
+    },
+    {
+     "word": "each other",
+     "meaning": "互相"
+    },
+    {
+     "word": "other",
+     "meaning": "其他的"
+    },
+    {
+     "word": "never",
+     "meaning": "从不"
+    },
+    {
+     "word": "almost",
+     "meaning": "几乎"
+    },
+    {
+     "word": "cycle",
+     "meaning": "骑自行车"
+    },
+    {
+     "word": "badminton",
+     "meaning": "羽毛球"
+    },
+    {
+     "word": "go shopping",
+     "meaning": "去购物"
+    },
+    {
+     "word": "shop",
+     "meaning": "商店"
+    },
+    {
+     "word": "else",
+     "meaning": "其他；别的"
+    }
+   ]
+  },
+  {
+   "id": "u3",
+   "module": "Module 1 · Relationships（关系）",
+   "title": "Unit 3 Spending a day out together",
+   "cn": "一起外出的一天",
+   "words": [
+    {
+     "word": "weekend",
+     "meaning": "周末"
+    },
+    {
+     "word": "seaside",
+     "meaning": "海边"
+    },
+    {
+     "word": "bay",
+     "meaning": "海湾"
+    },
+    {
+     "word": "island",
+     "meaning": "岛屿"
+    },
+    {
+     "word": "sandcastle",
+     "meaning": "沙堡"
+    },
+    {
+     "word": "kite",
+     "meaning": "风筝"
+    },
+    {
+     "word": "barbecue",
+     "meaning": "烧烤"
+    },
+    {
+     "word": "activity",
+     "meaning": "活动"
+    },
+    {
+     "word": "museum",
+     "meaning": "博物馆"
+    },
+    {
+     "word": "market",
+     "meaning": "市场"
+    },
+    {
+     "word": "lucky",
+     "meaning": "幸运的"
+    },
+    {
+     "word": "spend",
+     "meaning": "度过；花费"
+    },
+    {
+     "word": "collect",
+     "meaning": "收集"
+    },
+    {
+     "word": "album",
+     "meaning": "相册"
+    },
+    {
+     "word": "trip",
+     "meaning": "旅行"
+    },
+    {
+     "word": "cost",
+     "meaning": "花费"
+    },
+    {
+     "word": "plan",
+     "meaning": "计划"
+    },
+    {
+     "word": "dragon",
+     "meaning": "龙"
+    }
+   ]
+  },
+  {
+   "id": "u4",
+   "module": "Module 2 · My neighbourhood（我的街区）",
+   "title": "Unit 4 What would you like to be?",
+   "cn": "你想成为什么？",
+   "words": [
+    {
+     "word": "postman",
+     "meaning": "邮递员"
+    },
+    {
+     "word": "fireman",
+     "meaning": "消防员"
+    },
+    {
+     "word": "pilot",
+     "meaning": "飞行员"
+    },
+    {
+     "word": "dentist",
+     "meaning": "牙医"
+    },
+    {
+     "word": "clerk",
+     "meaning": "职员"
+    },
+    {
+     "word": "bank",
+     "meaning": "银行"
+    },
+    {
+     "word": "secretary",
+     "meaning": "秘书"
+    },
+    {
+     "word": "shop assistant",
+     "meaning": "店员"
+    },
+    {
+     "word": "interview",
+     "meaning": "面试；采访"
+    },
+    {
+     "word": "teach",
+     "meaning": "教"
+    },
+    {
+     "word": "put out",
+     "meaning": "扑灭"
+    },
+    {
+     "word": "find out",
+     "meaning": "查明"
+    },
+    {
+     "word": "age",
+     "meaning": "年龄"
+    },
+    {
+     "word": "finish",
+     "meaning": "完成"
+    },
+    {
+     "word": "if",
+     "meaning": "如果"
+    },
+    {
+     "word": "person",
+     "meaning": "人"
+    },
+    {
+     "word": "policewoman",
+     "meaning": "女警察"
+    }
+   ]
+  },
+  {
+   "id": "u5",
+   "module": "Module 2 · My neighbourhood（我的街区）",
+   "title": "Unit 5 Open Day",
+   "cn": "开放日",
+   "words": [
+    {
+     "word": "invitation",
+     "meaning": "邀请；请柬"
+    },
+    {
+     "word": "club",
+     "meaning": "俱乐部"
+    },
+    {
+     "word": "craft",
+     "meaning": "手艺；工艺"
+    },
+    {
+     "word": "project",
+     "meaning": "项目；课题"
+    },
+    {
+     "word": "classroom",
+     "meaning": "教室"
+    },
+    {
+     "word": "arrive",
+     "meaning": "到达"
+    },
+    {
+     "word": "parent",
+     "meaning": "家长"
+    },
+    {
+     "word": "noticeboard",
+     "meaning": "布告栏"
+    },
+    {
+     "word": "choir",
+     "meaning": "合唱队"
+    },
+    {
+     "word": "entrance",
+     "meaning": "入口"
+    },
+    {
+     "word": "programme",
+     "meaning": "节目单"
+    },
+    {
+     "word": "ground",
+     "meaning": "操场；场地"
+    },
+    {
+     "word": "first",
+     "meaning": "第一"
+    },
+    {
+     "word": "next",
+     "meaning": "下一个"
+    },
+    {
+     "word": "finally",
+     "meaning": "最后"
+    }
+   ]
+  },
+  {
+   "id": "u6",
+   "module": "Module 2 · My neighbourhood（我的街区）",
+   "title": "Unit 6 Going to school",
+   "cn": "上学路上",
+   "words": [
+    {
+     "word": "travel",
+     "meaning": "旅行；出行"
+    },
+    {
+     "word": "ferry",
+     "meaning": "渡轮"
+    },
+    {
+     "word": "minute",
+     "meaning": "分钟"
+    },
+    {
+     "word": "hour",
+     "meaning": "小时"
+    },
+    {
+     "word": "half an hour",
+     "meaning": "半小时"
+    },
+    {
+     "word": "a lot of",
+     "meaning": "许多"
+    },
+    {
+     "word": "a few",
+     "meaning": "一些"
+    },
+    {
+     "word": "board",
+     "meaning": "上（车、船）"
+    },
+    {
+     "word": "advertisement",
+     "meaning": "广告"
+    },
+    {
+     "word": "hotel",
+     "meaning": "旅馆"
+    },
+    {
+     "word": "light rail",
+     "meaning": "轻轨"
+    },
+    {
+     "word": "housing estate",
+     "meaning": "住宅区"
+    },
+    {
+     "word": "kindergarten",
+     "meaning": "幼儿园"
+    },
+    {
+     "word": "department store",
+     "meaning": "百货商店"
+    },
+    {
+     "word": "temple",
+     "meaning": "寺庙"
+    },
+    {
+     "word": "wait for",
+     "meaning": "等待"
+    },
+    {
+     "word": "about",
+     "meaning": "大约"
+    }
+   ]
+  },
+  {
+   "id": "u7",
+   "module": "Module 3 · Diet and health（饮食与健康）",
+   "title": "Unit 7 Rules round us",
+   "cn": "身边的规则",
+   "words": [
+    {
+     "word": "rule",
+     "meaning": "规则"
+    },
+    {
+     "word": "mean",
+     "meaning": "意思是；意味着"
+    },
+    {
+     "word": "loud",
+     "meaning": "大声的"
+    },
+    {
+     "word": "enter",
+     "meaning": "进入"
+    },
+    {
+     "word": "exit",
+     "meaning": "出口"
+    },
+    {
+     "word": "centre",
+     "meaning": "中心"
+    },
+    {
+     "word": "upstairs",
+     "meaning": "楼上"
+    },
+    {
+     "word": "in the middle",
+     "meaning": "在中间"
+    },
+    {
+     "word": "middle",
+     "meaning": "中间"
+    },
+    {
+     "word": "on the right",
+     "meaning": "在右边"
+    },
+    {
+     "word": "on the left",
+     "meaning": "在左边"
+    },
+    {
+     "word": "escalator",
+     "meaning": "自动扶梯"
+    },
+    {
+     "word": "lift",
+     "meaning": "电梯"
+    },
+    {
+     "word": "chase",
+     "meaning": "追逐"
+    }
+   ]
+  },
+  {
+   "id": "u8",
+   "module": "Module 3 · Diet and health（饮食与健康）",
+   "title": "Unit 8 The food we eat",
+   "cn": "我们吃的食物",
+   "words": [
+    {
+     "word": "menu",
+     "meaning": "菜单"
+    },
+    {
+     "word": "cabbage",
+     "meaning": "卷心菜"
+    },
+    {
+     "word": "garlic",
+     "meaning": "大蒜"
+    },
+    {
+     "word": "noodle",
+     "meaning": "面条"
+    },
+    {
+     "word": "seafood",
+     "meaning": "海鲜"
+    },
+    {
+     "word": "prawn",
+     "meaning": "对虾"
+    },
+    {
+     "word": "steam",
+     "meaning": "蒸"
+    },
+    {
+     "word": "fry",
+     "meaning": "油炸；煎"
+    },
+    {
+     "word": "boil",
+     "meaning": "煮"
+    },
+    {
+     "word": "bacon",
+     "meaning": "咸肉；培根"
+    },
+    {
+     "word": "wing",
+     "meaning": "翅膀；鸡翅"
+    },
+    {
+     "word": "stall",
+     "meaning": "摊位"
+    },
+    {
+     "word": "section",
+     "meaning": "部分；区域"
+    },
+    {
+     "word": "oven",
+     "meaning": "烤箱"
+    },
+    {
+     "word": "slice",
+     "meaning": "薄片"
+    },
+    {
+     "word": "ingredient",
+     "meaning": "原料"
+    }
+   ]
+  },
+  {
+   "id": "u9",
+   "module": "Module 3 · Diet and health（饮食与健康）",
+   "title": "Unit 9 Picnics are fun",
+   "cn": "野餐真有趣",
+   "words": [
+    {
+     "word": "picnic",
+     "meaning": "野餐"
+    },
+    {
+     "word": "prepare",
+     "meaning": "准备"
+    },
+    {
+     "word": "spread",
+     "meaning": "涂抹；传播"
+    },
+    {
+     "word": "delicious",
+     "meaning": "美味的"
+    },
+    {
+     "word": "tasty",
+     "meaning": "可口的"
+    },
+    {
+     "word": "bitter",
+     "meaning": "苦的"
+    },
+    {
+     "word": "sour",
+     "meaning": "酸的"
+    },
+    {
+     "word": "chilli",
+     "meaning": "辣椒"
+    },
+    {
+     "word": "snack",
+     "meaning": "小吃；零食"
+    },
+    {
+     "word": "lemon",
+     "meaning": "柠檬"
+    },
+    {
+     "word": "nut",
+     "meaning": "坚果"
+    },
+    {
+     "word": "spicy",
+     "meaning": "辣的"
+    },
+    {
+     "word": "cola",
+     "meaning": "可乐"
+    },
+    {
+     "word": "hamburger",
+     "meaning": "汉堡包"
+    },
+    {
+     "word": "bake",
+     "meaning": "烘烤"
+    },
+    {
+     "word": "packet",
+     "meaning": "小包"
+    },
+    {
+     "word": "dumpling",
+     "meaning": "饺子"
+    },
+    {
+     "word": "frozen",
+     "meaning": "冷冻的"
+    }
+   ]
+  },
+  {
+   "id": "u10",
+   "module": "Module 3 · Diet and health（饮食与健康）",
+   "title": "Unit 10 Healthy eating",
+   "cn": "健康饮食",
+   "words": [
+    {
+     "word": "healthy",
+     "meaning": "健康的"
+    },
+    {
+     "word": "unhealthy",
+     "meaning": "不健康的"
+    },
+    {
+     "word": "diet",
+     "meaning": "饮食"
+    },
+    {
+     "word": "habit",
+     "meaning": "习惯"
+    },
+    {
+     "word": "exercise",
+     "meaning": "锻炼"
+    },
+    {
+     "word": "fit",
+     "meaning": "健康的；合适的"
+    },
+    {
+     "word": "fresh",
+     "meaning": "新鲜的"
+    },
+    {
+     "word": "plenty of",
+     "meaning": "大量的"
+    },
+    {
+     "word": "a little",
+     "meaning": "一点儿"
+    },
+    {
+     "word": "yogurt",
+     "meaning": "酸奶"
+    },
+    {
+     "word": "salt",
+     "meaning": "盐"
+    },
+    {
+     "word": "pyramid",
+     "meaning": "金字塔"
+    },
+    {
+     "word": "salty",
+     "meaning": "咸的"
+    },
+    {
+     "word": "enough",
+     "meaning": "足够的"
+    },
+    {
+     "word": "porridge",
+     "meaning": "粥"
+    },
+    {
+     "word": "stay",
+     "meaning": "保持"
+    },
+    {
+     "word": "countryside",
+     "meaning": "乡村"
+    },
+    {
+     "word": "quiz",
+     "meaning": "小测验"
+    }
+   ]
+  }
+ ]
+}

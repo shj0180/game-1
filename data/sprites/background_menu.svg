@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#04070f"/>
+      <stop offset="0.4" stop-color="#0d1830"/>
+      <stop offset="0.75" stop-color="#26213f"/>
+      <stop offset="1" stop-color="#3d2438"/>
+    </linearGradient>
+    <radialGradient id="moonGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#cfe6e2" stop-opacity="0.3"/>
+      <stop offset="0.4" stop-color="#8fb0c9" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#8fb0c9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="moon" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#f4f7e6"/>
+      <stop offset="0.7" stop-color="#c3d2c0"/>
+      <stop offset="1" stop-color="#8ea08f"/>
+    </radialGradient>
+    <linearGradient id="mtnFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a2440"/>
+      <stop offset="1" stop-color="#0a1020"/>
+    </linearGradient>
+    <linearGradient id="mtnNear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101828"/>
+      <stop offset="1" stop-color="#070b12"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a2a1f"/>
+      <stop offset="1" stop-color="#070c08"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="760" fill="url(#sky)"/>
+  <g fill="#ffffff">
+    <circle cx="120" cy="60" r="1.5" opacity="0.8"/><circle cx="260" cy="120" r="1" opacity="0.5"/>
+    <circle cx="420" cy="40" r="1.3" opacity="0.7"/><circle cx="560" cy="96" r="0.9" opacity="0.5"/>
+    <circle cx="690" cy="50" r="1.4" opacity="0.75"/><circle cx="820" cy="130" r="0.9" opacity="0.45"/>
+    <circle cx="940" cy="36" r="1.2" opacity="0.65"/><circle cx="1090" cy="70" r="1.5" opacity="0.8"/>
+    <circle cx="180" cy="230" r="0.8" opacity="0.4"/><circle cx="360" cy="200" r="1" opacity="0.55"/>
+    <circle cx="640" cy="180" r="0.8" opacity="0.4"/><circle cx="880" cy="240" r="1.1" opacity="0.55"/>
+    <circle cx="1120" cy="270" r="0.9" opacity="0.5"/><circle cx="520" cy="300" r="0.7" opacity="0.35"/>
+    <circle cx="300" cy="330" r="0.8" opacity="0.4"/><circle cx="760" cy="320" r="0.9" opacity="0.45"/>
+  </g>
+  <circle cx="1010" cy="130" r="110" fill="url(#moonGlow)"/>
+  <circle cx="1010" cy="130" r="58" fill="url(#moon)"/>
+  <g fill="#8ea08f" opacity="0.35">
+    <ellipse cx="992" cy="114" rx="12" ry="9"/><ellipse cx="1028" cy="146" rx="15" ry="11"/>
+    <ellipse cx="1004" cy="162" rx="7" ry="5"/><ellipse cx="1036" cy="110" rx="6" ry="4"/>
+  </g>
+  <path d="M 90 260 Q 240 226 400 256 Q 540 238 700 266 Q 620 292 480 284 Q 320 304 140 288 Z" fill="#223250" opacity="0.35"/>
+  <path d="M 720 320 Q 840 294 960 314 Q 1060 302 1170 326 Q 1090 350 970 342 Q 850 362 760 346 Z" fill="#2a3557" opacity="0.3"/>
+  <path d="M 0 520 L 100 440 L 200 480 L 320 380 L 440 470 L 560 420 L 680 500 L 800 410 L 920 480 L 1040 420 L 1140 490 L 1200 440 L 1200 620 L 0 620 Z" fill="url(#mtnFar)" opacity="0.85"/>
+  <path d="M 0 590 L 120 520 L 250 566 L 380 500 L 510 580 L 640 540 L 770 596 L 900 540 L 1020 590 L 1140 520 L 1200 560 L 1200 680 L 0 680 Z" fill="url(#mtnNear)"/>
+  <path d="M 0 600 Q 300 580 600 600 Q 900 620 1200 596 L 1200 760 L 0 760 Z" fill="url(#ground)"/>
+  <path d="M 0 600 Q 300 580 600 600 Q 900 620 1200 596" fill="none" stroke="#6b8f6a" stroke-width="3" opacity="0.3"/>
+  <g stroke="#05080e" fill="none" stroke-linecap="round">
+    <path d="M 90 600 L 90 450" stroke-width="10"/>
+    <path d="M 90 520 L 44 460 M 90 480 L 136 420 M 90 560 L 148 510 M 90 544 L 36 508" stroke-width="6"/>
+    <path d="M 44 460 L 24 430 M 136 420 L 152 390 M 148 510 L 176 480 M 36 508 L 8 478" stroke-width="4"/>
+    <path d="M 1110 600 L 1110 470" stroke-width="10"/>
+    <path d="M 1110 540 L 1062 490 M 1110 510 L 1158 452 M 1110 574 L 1162 534" stroke-width="6"/>
+    <path d="M 1062 490 L 1040 460 M 1158 452 L 1174 424 M 1162 534 L 1188 508" stroke-width="4"/>
+  </g>
+  <path d="M 0 0 L 200 0 L 0 200 Z" fill="#000" opacity="0.4"/>
+  <path d="M 1200 0 L 1000 0 L 1200 200 Z" fill="#000" opacity="0.4"/>
+  <path d="M 0 760 L 0 560 L 200 760 Z" fill="#000" opacity="0.4"/>
+  <path d="M 1200 760 L 1200 560 L 1000 760 Z" fill="#000" opacity="0.4"/>
+</svg>

@@ -1,0 +1,10 @@
+# Godot 编辑器缓存
+.godot/
+
+# 本机 DSH 状态（AI 记忆库、会话记录、技能包）
+.dsh/
+.dsh-meow/
+
+# macOS / 编辑器
+.DS_Store
+*.tmp

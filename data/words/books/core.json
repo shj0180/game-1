@@ -1,0 +1,168 @@
+{
+ "id": "core",
+ "order": 1,
+ "title": "核心示例词",
+ "subtitle": "内置示例词库",
+ "desc": "内置常用示例词 · 共 30 词",
+ "units": [
+  {
+   "id": "u_all",
+   "module": "",
+   "title": "全部示例词",
+   "cn": "示例词",
+   "words": [
+    {
+     "word": "abandon",
+     "meaning": "放弃；抛弃",
+     "example": "He abandoned his plan."
+    },
+    {
+     "word": "benefit",
+     "meaning": "好处；获益",
+     "example": "Exercise has many benefits."
+    },
+    {
+     "word": "capable",
+     "meaning": "有能力的",
+     "example": "She is capable of doing it."
+    },
+    {
+     "word": "decline",
+     "meaning": "下降；婉拒",
+     "example": "Sales declined last year."
+    },
+    {
+     "word": "efficient",
+     "meaning": "高效的",
+     "example": "This is an efficient way."
+    },
+    {
+     "word": "fragile",
+     "meaning": "易碎的；脆弱的",
+     "example": "Glass is fragile."
+    },
+    {
+     "word": "generate",
+     "meaning": "产生；生成",
+     "example": "We generate new ideas."
+    },
+    {
+     "word": "hesitate",
+     "meaning": "犹豫",
+     "example": "Don't hesitate to ask."
+    },
+    {
+     "word": "isolate",
+     "meaning": "隔离；孤立",
+     "example": "The village is isolated."
+    },
+    {
+     "word": "journey",
+     "meaning": "旅程",
+     "example": "It was a long journey."
+    },
+    {
+     "word": "keen",
+     "meaning": "敏锐的；热衷的",
+     "example": "She has a keen mind."
+    },
+    {
+     "word": "loyal",
+     "meaning": "忠诚的",
+     "example": "A loyal friend."
+    },
+    {
+     "word": "maintain",
+     "meaning": "维持；保养",
+     "example": "Maintain a healthy diet."
+    },
+    {
+     "word": "narrative",
+     "meaning": "叙述；故事",
+     "example": "The game has a strong narrative."
+    },
+    {
+     "word": "obvious",
+     "meaning": "明显的",
+     "example": "The answer is obvious."
+    },
+    {
+     "word": "persuade",
+     "meaning": "说服",
+     "example": "He persuaded me to go."
+    },
+    {
+     "word": "qualify",
+     "meaning": "有资格；合格",
+     "example": "She qualified as a doctor."
+    },
+    {
+     "word": "reliable",
+     "meaning": "可靠的",
+     "example": "A reliable source."
+    },
+    {
+     "word": "shrink",
+     "meaning": "缩小；收缩",
+     "example": "The shirt shrank.",
+     "blank": "shrank"
+    },
+    {
+     "word": "tolerant",
+     "meaning": "宽容的；耐受的",
+     "example": "Be tolerant of others."
+    },
+    {
+     "word": "urgent",
+     "meaning": "紧急的",
+     "example": "This is an urgent matter."
+    },
+    {
+     "word": "various",
+     "meaning": "各种各样的",
+     "example": "Various colors are available."
+    },
+    {
+     "word": "witness",
+     "meaning": "目击；见证",
+     "example": "She witnessed the accident."
+    },
+    {
+     "word": "yield",
+     "meaning": "产出；让步",
+     "example": "The farm yields good crops."
+    },
+    {
+     "word": "zone",
+     "meaning": "区域；地带",
+     "example": "A no-parking zone."
+    },
+    {
+     "word": "acquire",
+     "meaning": "获得；习得",
+     "example": "Acquire a new skill."
+    },
+    {
+     "word": "boost",
+     "meaning": "提升；促进",
+     "example": "Boost your confidence."
+    },
+    {
+     "word": "crucial",
+     "meaning": "关键的",
+     "example": "Sleep is crucial for health."
+    },
+    {
+     "word": "derive",
+     "meaning": "源自；获得",
+     "example": "This word derives from Latin."
+    },
+    {
+     "word": "embrace",
+     "meaning": "拥抱；欣然接受",
+     "example": "Embrace new technology."
+    }
+   ]
+  }
+ ]
+}
