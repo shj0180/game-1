@@ -22,6 +22,9 @@ var book_cards: Array = []
 var unit_chips: Array = []
 var units_box: VBoxContainer
 var summary_label: Label
+var units_scroll: ScrollContainer
+var _unit_panels: Dictionary = {}
+var _unit_chips_by_book: Dictionary = {}
 
 func _ready() -> void:
 	theme = UIStyle.make_theme()
@@ -51,6 +54,7 @@ func _ready() -> void:
 		question_count = 0
 	_build_ui()
 	_refresh_all()
+	_warm_units_cache.call_deferred()
 
 func _unit_exists(unit_id: String) -> bool:
 	if unit_id == "all":
@@ -139,7 +143,7 @@ func _build_ui() -> void:
 	margin.add_theme_constant_override("margin_bottom", 12)
 	panel.add_child(margin)
 
-	var units_scroll := ScrollContainer.new()
+	units_scroll = ScrollContainer.new()
 	units_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	units_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 	units_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -148,7 +152,7 @@ func _build_ui() -> void:
 
 	units_box = VBoxContainer.new()
 	units_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	units_box.add_theme_constant_override("separation", 4)
+	units_box.add_theme_constant_override("separation", 0)
 	units_scroll.add_child(units_box)
 
 	# 出题类型选择
@@ -309,11 +313,28 @@ func _on_book_card_input(event: InputEvent, idx: int) -> void:
 		_select_book(idx)
 
 func _select_book(idx: int) -> void:
+	if idx < 0 or idx >= books.size():
+		return
 	if idx == cur_book_index:
 		return
-	cur_book_index = clampi(idx, 0, books.size() - 1)
+	cur_book_index = idx
 	cur_unit_id = "all"
-	_refresh_all()
+	_style_book_cards()
+	if _unit_panels.has(cur_book_index):
+		_refresh_selection()
+		return
+	# 该词书的单元面板还没建好：先把卡片高亮/摘要即时切过去并隐藏旧面板，
+	# 下一帧再构建新面板，避免 iPad 上首次点击出现「按了没反应」的卡顿。
+	_clamp_question_count()
+	_style_question_count_buttons()
+	_update_summary()
+	for i in _unit_panels:
+		var p: VBoxContainer = _unit_panels[i]
+		p.visible = false
+	await get_tree().process_frame
+	if not is_inside_tree() or cur_book_index != idx:
+		return
+	_refresh_selection()
 
 func _style_book_cards() -> void:
 	for i in book_cards.size():
@@ -326,23 +347,46 @@ func _style_book_cards() -> void:
 			2 if selected else 1
 		))
 
+func _count_words(book: Dictionary, unit_id: String) -> int:
+	if unit_id == "all":
+		return int(book.get("count", 0))
+	for u in book.get("units", []):
+		if String(u.get("id", "")) == unit_id:
+			return int(u.get("words", []).size())
+	return 0
+
 func _rebuild_units() -> void:
-	for c in units_box.get_children():
-		units_box.remove_child(c)
-		c.queue_free()
-	unit_chips.clear()
-	var book: Dictionary = books[cur_book_index]
+	var panel := _get_units_panel(cur_book_index)
+	for i in _unit_panels:
+		var p: VBoxContainer = _unit_panels[i]
+		p.visible = i == cur_book_index
+	unit_chips = _unit_chips_by_book.get(cur_book_index, [])
+	if units_scroll != null:
+		units_scroll.scroll_vertical = 0
+	_style_chips()
+
+## 每本书的单元面板只建一次并缓存；切换词书时只切换可见性，不再每次重建按钮。
+func _get_units_panel(idx: int) -> VBoxContainer:
+	if _unit_panels.has(idx):
+		return _unit_panels[idx]
+	var book: Dictionary = books[idx]
+	var box := VBoxContainer.new()
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	box.add_theme_constant_override("separation", 4)
+	box.visible = idx == cur_book_index
+	units_box.add_child(box)
+	var chips: Array = []
 	var head := Label.new()
 	head.text = "分类单元 · " + String(book.get("title", ""))
 	head.add_theme_font_size_override("font_size", 18)
 	head.add_theme_color_override("font_color", UIStyle.COL_TEXT)
-	units_box.add_child(head)
+	box.add_child(head)
 
 	var all_flow := HFlowContainer.new()
 	all_flow.add_theme_constant_override("h_separation", 10)
 	all_flow.add_theme_constant_override("v_separation", 8)
-	units_box.add_child(all_flow)
-	all_flow.add_child(_make_chip("all", "全部单元", int(book.get("count", 0))))
+	box.add_child(all_flow)
+	all_flow.add_child(_make_chip(chips, "all", "全部单元", int(book.get("count", 0))))
 
 	var last_module := "__init__"
 	var flow: HFlowContainer = null
@@ -356,11 +400,11 @@ func _rebuild_units() -> void:
 				ml.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 				ml.add_theme_font_size_override("font_size", 14)
 				ml.add_theme_color_override("font_color", UIStyle.COL_ACCENT_DARK)
-				units_box.add_child(ml)
+				box.add_child(ml)
 			flow = HFlowContainer.new()
 			flow.add_theme_constant_override("h_separation", 10)
 			flow.add_theme_constant_override("v_separation", 8)
-			units_box.add_child(flow)
+			box.add_child(flow)
 		var uid := String(u.get("id", ""))
 		var cn := String(u.get("cn", ""))
 		var label := String(u.get("title", ""))
@@ -368,10 +412,12 @@ func _rebuild_units() -> void:
 			label = "Unit %s · %s" % [uid.substr(1), cn]
 		elif cn != "":
 			label += " · " + cn
-		flow.add_child(_make_chip(uid, label, int(u.get("words", []).size())))
-	_style_chips()
+		flow.add_child(_make_chip(chips, uid, label, int(u.get("words", []).size())))
+	_unit_panels[idx] = box
+	_unit_chips_by_book[idx] = chips
+	return box
 
-func _make_chip(id: String, label: String, count: int) -> Button:
+func _make_chip(chips: Array, id: String, label: String, count: int) -> Button:
 	var btn := Button.new()
 	btn.text = "%s (%d)" % [label, count]
 	btn.focus_mode = Control.FOCUS_NONE
@@ -379,8 +425,17 @@ func _make_chip(id: String, label: String, count: int) -> Button:
 	btn.custom_minimum_size = Vector2(0, 40)
 	btn.pressed.connect(_on_unit_chip_pressed.bind(id))
 	UIStyle.add_button_sfx(btn, sfx)
-	unit_chips.append({"id": id, "node": btn})
+	chips.append({"id": id, "node": btn})
 	return btn
+
+## 页面显示后逐帧把其余词书的单元面板建好并缓存；每次只建一本，避免阻塞画面。
+func _warm_units_cache() -> void:
+	for i in books.size():
+		if not is_inside_tree():
+			return
+		if not _unit_panels.has(i):
+			_get_units_panel(i)
+			await get_tree().process_frame
 
 func _style_chips() -> void:
 	for item in unit_chips:
@@ -433,8 +488,7 @@ func _style_difficulty_buttons() -> void:
 			UIStyle.style_button(btn, UIStyle.COL_PANEL_LIGHT, Color("#2b4c3c"), Color("#132019"), UIStyle.COL_TEXT, 16, 9)
 
 func _available_word_count() -> int:
-	var book: Dictionary = books[cur_book_index]
-	return WordBank.book_words(book, cur_unit_id).size()
+	return _count_words(books[cur_book_index], cur_unit_id)
 
 func _clamp_question_count() -> void:
 	var available := _available_word_count()
@@ -473,20 +527,24 @@ func _update_summary() -> void:
 				if cn != "":
 					unit_title += " · " + cn
 				break
-	var words: Array = WordBank.book_words(book, cur_unit_id)
+	var word_count := _count_words(book, cur_unit_id)
 	var mode_label := "看英文选中文" if question_mode == "choice" else "看中文拼写"
 	var diff_labels := {"easy": "简单", "normal": "普通", "hard": "困难"}
 	var count_label := "全部" if question_count == 0 else "%d 题" % question_count
-	summary_label.text = "当前：%s / %s（%d 词） · 题量：%s · 出题：%s · 难度：%s" % [String(book.get("title", "")), unit_title, words.size(), count_label, mode_label, String(diff_labels.get(difficulty, "普通"))]
+	summary_label.text = "当前：%s / %s（%d 词） · 题量：%s · 出题：%s · 难度：%s" % [String(book.get("title", "")), unit_title, word_count, count_label, mode_label, String(diff_labels.get(difficulty, "普通"))]
+
+## 选书/选单元后的轻量刷新：只更新与词书、单元相关的控件，不重复给模式与难度按钮重建样式。
+func _refresh_selection() -> void:
+	_clamp_question_count()
+	_style_question_count_buttons()
+	_rebuild_units()
+	_update_summary()
 
 func _refresh_all() -> void:
 	_style_book_cards()
 	_style_mode_buttons()
 	_style_difficulty_buttons()
-	_clamp_question_count()
-	_style_question_count_buttons()
-	_rebuild_units()
-	_update_summary()
+	_refresh_selection()
 
 func _on_start_pressed() -> void:
 	Selection.book_id = String(books[cur_book_index].get("id", "core"))

@@ -14,6 +14,7 @@ const BulletVisual := preload("res://scripts/bullet_visual.gd")
 const PathData := preload("res://scripts/path_data.gd")
 const PathVisual := preload("res://scripts/path_visual.gd")
 const BLOOD_VISUAL := preload("res://scripts/blood_visual.gd")
+const StoneReward := preload("res://scripts/stone_reward.gd")
 const AudioHelper := preload("res://scripts/audio_helper.gd")
 const SPEAKER_ICON := preload("res://data/sprites/speaker.svg")
 const IPA_FONT := preload("res://assets/fonts/DejaVuSans.ttf")
@@ -54,6 +55,7 @@ var words: Array = []
 var hp := MAX_HP
 var bullets := 0
 var kills := 0
+var stone_reward = null
 var correct_count := 0
 var question_index := 0
 var game_time := 0.0
@@ -117,6 +119,8 @@ func _ready() -> void:
 	advance_timer = Timer.new()
 	advance_timer.one_shot = true
 	add_child(advance_timer)
+	stone_reward = StoneReward.new()
+	add_child(stone_reward)
 	_build_ui()
 	_update_hud()
 	_new_question()
@@ -884,6 +888,22 @@ func _spawn_score_pop(pos: Vector2, txt: String) -> void:
 	tw.tween_property(lbl, "modulate:a", 0.0, 0.55).set_delay(0.15)
 	tw.chain().tween_callback(lbl.queue_free)
 
+func _spawn_reward_pop(pos: Vector2) -> void:
+	if stone_reward == null or not bool(stone_reward.get("enabled")):
+		return
+	var lbl := Label.new()
+	lbl.text = "灵石 +5"
+	lbl.add_theme_font_size_override("font_size", 19)
+	lbl.add_theme_color_override("font_color", Color("#8ff4ff"))
+	lbl.position = pos - Vector2(16, -8)
+	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	field.add_child(lbl)
+	var tw := create_tween()
+	tw.set_parallel(true)
+	tw.tween_property(lbl, "position:y", lbl.position.y - 36.0, 0.7).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_property(lbl, "modulate:a", 0.0, 0.7).set_delay(0.3)
+	tw.chain().tween_callback(lbl.queue_free)
+
 func _shake_field() -> void:
 	var base := field_base_pos
 	var tw := create_tween()
@@ -894,6 +914,8 @@ func _shake_field() -> void:
 func _kill_zombie(z: Dictionary) -> void:
 	zombies.erase(z)
 	kills += 1
+	if stone_reward != null:
+		stone_reward.reward_kill()
 	var node: Control = z["node"]
 	var pos := node.position + node.size * 0.5
 	var ground := pos + Vector2(0, node.size.y * 0.32)
@@ -934,6 +956,7 @@ func _kill_zombie(z: Dictionary) -> void:
 		tp2.tween_callback(pool.queue_free)
 		_spawn_dust(ground)
 	_spawn_score_pop(pos, "+1")
+	_spawn_reward_pop(pos)
 	_shake_field()
 	sfx.play("kill", 0.12)
 	_update_hud()
