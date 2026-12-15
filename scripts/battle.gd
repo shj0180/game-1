@@ -850,7 +850,7 @@ func _spawn_hit_fx(pos: Vector2) -> void:
 	for i in 12:
 		var ang := randf_range(-PI, 0.0)
 		var r := randf_range(1.6, 5.2)
-		var col: Color = [Color("#b3121a"), Color("#8a0c12"), Color("#5a070b")][randi() % 3]
+		var col: Color = [Color("#8f5bff"), Color("#6a3dd4"), Color("#4630a0")][randi() % 3]
 		var p := _blood_circle(pos + Vector2(randf_range(-4, 4), randf_range(-4, 4)), r, col)
 		p.rotation = ang
 		p.scale = Vector2(randf_range(1.2, 2.2), randf_range(0.7, 1.0))
@@ -862,7 +862,7 @@ func _spawn_hit_fx(pos: Vector2) -> void:
 		tw.tween_property(p, "modulate:a", 0.0, 0.25).set_delay(0.25)
 		tw.chain().tween_callback(p.queue_free)
 	for i in 3:
-		var mist := _blood_circle(pos, randf_range(7.0, 12.0), Color(0.55, 0.03, 0.06, 0.35))
+		var mist := _blood_circle(pos, randf_range(7.0, 12.0), Color(0.42, 0.25, 0.8, 0.35))
 		var tm := create_tween()
 		tm.set_parallel(true)
 		tm.tween_property(mist, "position", mist.position + Vector2(randf_range(-14, 14), randf_range(4, 18)), 0.22)
@@ -916,9 +916,9 @@ func _kill_zombie(z: Dictionary) -> void:
 		var tp := create_tween()
 		tp.tween_property(pool, "scale", Vector2(1.06, 1.0), 0.26).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		# 受击白闪 → 倒地、下坠、压扁
-		node.modulate = Color(1.6, 1.45, 1.45)
+		node.modulate = Color(1.5, 1.45, 1.65)
 		var tw := create_tween()
-		tw.tween_property(node, "modulate", Color(1.0, 0.82, 0.82), 0.1)
+		tw.tween_property(node, "modulate", Color(0.86, 0.82, 1.0), 0.1)
 		tw.tween_callback(_fall_monster.bind(node, base_rot, fall_rot, base_scale, facing))
 		# 倒地停留约 1 秒后闪烁消失，血泊同步淡出
 		var tw2 := create_tween()
