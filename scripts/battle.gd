@@ -5,6 +5,7 @@ extends Control
 ## 难度在开局选定后全程固定，不会中途提升；答错时弹出记忆窗口并暂停游戏。
 
 const UIStyle := preload("res://scripts/ui_style.gd")
+const LearnData := preload("res://scripts/learn_data.gd")
 const SfxScript := preload("res://scripts/sfx.gd")
 const WordBank := preload("res://scripts/word_bank.gd")
 const Selection := preload("res://scripts/selection.gd")
@@ -64,6 +65,7 @@ var qtype := ""
 var current_word: Dictionary = {}
 var last_word := ""
 var wrong_retry: Array = []
+var used_word_keys: Array = []
 var question_plan: Array = []
 var plan_pos := 0
 var current_is_retry := false
@@ -223,9 +225,9 @@ func _build_ui() -> void:
 
 	var back_btn := Button.new()
 	back_btn.text = "返回选择"
-	back_btn.position = Vector2(1058, 16)
-	back_btn.size = Vector2(118, 40)
-	UIStyle.style_button(back_btn, UIStyle.COL_PANEL_LIGHT, Color("#2b4c3c"), Color("#132019"), UIStyle.COL_TEXT, 16, 8)
+	back_btn.position = Vector2(28, 700)
+	back_btn.size = Vector2(100, 34)
+	UIStyle.style_button(back_btn, UIStyle.COL_PANEL_LIGHT, Color("#2b4c3c"), Color("#132019"), UIStyle.COL_TEXT, 14, 6)
 	back_btn.pressed.connect(_on_back_pressed)
 	UIStyle.add_button_sfx(back_btn, sfx)
 	add_child(back_btn)
@@ -348,18 +350,26 @@ func _new_question() -> void:
 	question_index += 1
 	current_is_retry = false
 	var pick: Dictionary = {}
-	# 1) 到期的错题优先重练
-	for i in wrong_retry.size():
-		var entry: Dictionary = wrong_retry[i]
-		if int(entry.get("due_index", 0)) <= question_index:
-			pick = entry["word"]
-			wrong_retry.remove_at(i)
-			current_is_retry = true
-			break
+	# 0) 持久错题库中到期未复习的单词优先（按时间与错误次数安排）
+	var due_word: Dictionary = LearnData.take_due_word(String(Selection.book_id), String(Selection.unit_id), _used_word_keys())
+	if not due_word.is_empty():
+		pick = due_word
+		current_is_retry = true
+	# 1) 本局内到期的错题重练
+	if pick.is_empty():
+		for i in wrong_retry.size():
+			var entry: Dictionary = wrong_retry[i]
+			if int(entry.get("due_index", 0)) <= question_index:
+				pick = entry["word"]
+				wrong_retry.remove_at(i)
+				current_is_retry = true
+				break
 	# 2) 从本局题池按顺序取新词（洗牌后不重复）
-	if pick.is_empty() and plan_pos < question_plan.size():
-		pick = question_plan[plan_pos]
+	while pick.is_empty() and plan_pos < question_plan.size():
+		var cand: Dictionary = question_plan[plan_pos]
 		plan_pos += 1
+		if not used_word_keys.has(_word_key(cand)):
+			pick = cand
 	# 3) 新词出完但还有未到期的错题，直接安排复习
 	if pick.is_empty() and not wrong_retry.is_empty():
 		pick = wrong_retry[0]["word"]
@@ -371,6 +381,9 @@ func _new_question() -> void:
 		return
 	last_word = String(pick.get("word", ""))
 	current_word = pick
+	var used_key := _word_key(pick)
+	if not used_word_keys.has(used_key):
+		used_word_keys.append(used_key)
 	qtype = Selection.question_mode if Selection.question_mode in ["choice", "spell"] else "choice"
 	_clear_q_area()
 	q_feedback.text = ""
@@ -507,7 +520,11 @@ func _play_word() -> void:
 func _on_play_word_pressed() -> void:
 	_play_word()
 
+func _used_word_keys() -> Array:
+	return used_word_keys
+
 func _handle_correct() -> void:
+	LearnData.record_word(current_word, String(Selection.book_id), String(current_word.get("unit", Selection.unit_id)), true)
 	correct_count += 1
 	var gain: int = BULLETS_CHOICE if qtype == "choice" else BULLETS_SPELL
 	bullets += gain
@@ -537,6 +554,7 @@ func _schedule_wrong_retry() -> void:
 	wrong_retry.append({"word": current_word.duplicate(true), "due_index": due_index})
 
 func _handle_wrong() -> void:
+	LearnData.record_word(current_word, String(Selection.book_id), String(current_word.get("unit", Selection.unit_id)), false)
 	sfx.play("wrong")
 	_schedule_wrong_retry()
 	q_phonetic.text = String(current_word.get("phonetic", ""))
@@ -1132,7 +1150,7 @@ func _on_restart_pressed() -> void:
 	get_tree().reload_current_scene()
 
 func _on_back_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/main.tscn")
+	get_tree().change_scene_to_file("res://scenes/game_select.tscn")
 
 
 func _spawn_hud_pop(base_pos: Vector2, txt: String) -> void:
@@ -1148,3 +1166,17 @@ func _spawn_hud_pop(base_pos: Vector2, txt: String) -> void:
 	tw.tween_property(lbl, "position:y", lbl.position.y - 26.0, 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tw.tween_property(lbl, "modulate:a", 0.0, 0.5).set_delay(0.15)
 	tw.chain().tween_callback(lbl.queue_free)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not (event is InputEventKey) or not event.pressed or event.echo:
+		return
+	var key := event as InputEventKey
+	if key.keycode != KEY_ENTER and key.keycode != KEY_KP_ENTER:
+		return
+	if modal_open:
+		_on_wrong_confirm()
+		get_viewport().set_input_as_handled()
+	elif game_over or round_finished:
+		_on_restart_pressed()
+		get_viewport().set_input_as_handled()

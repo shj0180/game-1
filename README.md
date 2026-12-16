@@ -1,7 +1,22 @@
 # 单词防线（Godot 4.8 原型，自用）
 
-背单词小游戏合集。当前已上线的玩法是 **异形来袭**：
-上方是可左右滑动的游戏类型窗口，选中「异形来袭」后下方显示玩法说明，确认后进入**词书选择**（选词书、单元、每局题量、出题类型、难度），再进入战斗。
+背单词小游戏合集。当前已上线的玩法有 **异形来袭**（背单词）与 **语法保卫**（语法题 + 兵种对抗）：
+首页把「开始游戏」与「学习中心」分开：游戏入口里是左右滑动的游戏类型窗口（异形来袭 / 语法保卫），学习入口里是知识地图与错题库，避免所有选择挤在一个界面。
+
+## 首页与学习中心（错题库、知识地图）
+
+- **首页**（`scenes/main.tscn` / `scripts/home.gd`）：两个入口——「开始游戏」→ `scenes/game_select.tscn`；「学习中心」→ `scenes/learn_center.tscn`。
+- **学习中心**（`scripts/learn_center.gd`）：进入「知识地图」与「错题库」，顶部显示当前错题总数与已到期数量。
+- **错题库**（`scripts/wrong_book.gd`）：答错的语法题与单词自动收录，记录知识点、难度、错误次数、连续答对次数与下次复习时间；可筛选 全部 / 语法题 / 单词。
+  - 复习规则（`scripts/learn_data.gd`）：按错误次数定基础间隔——1 次 10 分钟、2 次 1 小时、3 次 4 小时、4 次 1 天、5 次 2 天、6 次 4 天、7 次 7 天（更多次每多错 1 次 +1 天，最长 30 天）；到期后若在对应范围/词书的战斗里出现会优先抽出复习；复习答对间隔翻倍（×2^连对次数），连续答对 3 次移出错题库。
+  - 数据保存在 `user://learn_data.json`（每次答题后自动写入），无网络依赖。
+- **统一交互**：所有页面的「返回上一页」按钮统一放在左下角。
+- **知识地图**（`scripts/learn_map.gd`）：与「游戏路线」共用同一套精细地图体系（`scripts/route_world_map.gd` + `scripts/route_data.gd`）：世界总地图使用用户提供的世界地图图片（`data/sprites/route/world_map_user.jpg`，等比显示在 1160×560 地图框内），图上 5 块大陆对应 5 个游戏区域（卡利姆多→弓手密林、东部王国→步兵平原、北裂境→术士高塔、潘达利亚→牧师圣殿、破碎群岛→咒术师荒原），悬停区域出现高亮框、点击区域或名牌进入 `scenes/route_region.tscn`（区域章节地图，章节关卡节点沿道路串联），点章节进入 `scenes/route_scope.tscn`（章节关卡地图，WoW 风格区域底图，知识点小关卡节点按底图道路/地标手选位置摆放，不额外画线；编号/星级/颜色=掌握等级）。顶层数字：5 大区域是兵种领域，13 章节是语法板块，共 48 个知识点关卡。
+  - 关卡解锁：每个章节的第 1 关默认解锁，上一关通关（或掌握等级 ≥ 初步了解）后解锁下一关；每关需在该知识点范围内答对 `min(5, 题目数)` 题即通关，通关记录保存在 `user://learn_data.json` 的 `levels` 字段。
+  - 知识点掌握度按同一教学主题聚合多个原始 topic（例如「名词单复数与不可数名词 + 名词 + 名词所有格」合并为「名词单复数与所有格」），知识地图与游戏路线数据完全一致。
+  - 掌握度 = 难度加权正确率 × 答题覆盖度（加权答题量 / 30），满分 100；难度权重 简单 1 / 普通 1.5 / 困难 2。
+  - 等级（门槛已提高）：**未接触**（未作答）→ **初步了解**（答过题，但未达熟悉）→ **熟悉**（加权答题量 ≥ 10 且正确率 ≥ 60%）→ **精通**（加权答题量 ≥ 30、正确率 ≥ 85% 且掌握度 ≥ 75）。
+- 异形来袭与语法保卫答题时都会记录：答对/答错计入知识点统计，答错写入错题库并按上述规则安排复习。
 
 ## 词书与分类
 
@@ -38,10 +53,35 @@
 - 机枪手每消耗 1 颗子弹击杀 1 只妖魔：命中处喷血，妖魔流血倒地，停留约 1 秒后闪烁消失。
 - 妖魔沿道路走到机枪手身边会扣 **20 点**血，共 100 点生命，归零游戏失败。
 - **发音与音标**：题目区显示单词音标（IPA，使用 DejaVu Sans 字体渲染，Noto Sans SC 缺少 IPA 字形）；单词发音用神经网络语音预生成（edge-tts `en-US-EmmaNeural`，24kHz 单声道，比 macOS 自带 `say` 自然），所有词书共 1949 个不重复单词各有音频：6A 原 163 词为 `data/audio/<word>.wav`，其余 1756 词为 `data/audio/<word>.mp3`（个别带括号/省略号的词条在 JSON 中指定 `audio` 字段）；答对时自动朗读该单词；答错弹窗里显示音标并带「听发音」小喇叭按钮，点「已记住 · 继续」关闭时会再朗读一次。
-- **错题重练**：答错的词会进入错题队列，隔 3 道题后自动重新出现；连续答错会重新计时。新词出完后若还有未到期错题，会顺延复习直至清空。
+- **错题重练**：答错的词会进入本局错题队列（隔 3 道题后重新出现，连续答错重新计时），同时写入**持久错题库**；之后在相同词书/单元开始新一局时，到期未复习的错词会优先出现（复习时连对 3 次移出错题库）。新词出完后若还有未到期错题，会顺延复习直至清空。
 - **答错暂停**：答错后弹出记忆小窗并暂停游戏（妖魔、刷怪、时间都停止），显示正确单词、音标与释义，点「已记住 · 继续」后关闭并换下一题；不扣血、不给子弹。
 - 路径定义在 `scripts/path_data.gd`（`POINTS` 路点），绘制在 `scripts/path_visual.gd`。
 - 后续计划：根据单词难度升级武器。
+
+## 玩法：语法保卫（第二关 · 人族守卫）
+
+- 入口界面（`scenes/grammar_select.tscn`）分两页：
+  - 第 1 页 **游戏设置**：选择**种族**（人族已开放，兽族/亡灵/暗夜精灵置灰敬请期待）与**难度**（简单/普通/困难），点「下一步：游戏路线」进入第 2 页。
+  - 第 2 页 **游戏路线**：世界总地图使用用户提供的世界地图图片（`data/sprites/route/world_map_user.jpg`，等比显示在 1160×560 地图框内），5 块大陆分别对应 5 大区域并带可点击名牌（步兵平原 5 章 / 弓手密林 2 章 / 牧师圣殿 2 章 / 术士高塔 2 章 / 咒术师荒原 2 章）；主地图不画路，悬停区域高亮、点击区域或名牌进入区域章节地图（`scenes/route_region.tscn`，区域专属 WoW 风格地图底图 + 章节关卡节点，不画路），再点章节进入章节关卡地图（`scenes/route_scope.tscn`，章节专属 WoW 风格地图，知识点小关卡节点按地图特征手选位置摆放、不画线；编号/标题/星级/锁/选中光环，颜色=掌握等级）。页面底部还保留「自由守卫（全部范围）」按钮，可不走路线、直接按所选语法范围混搭练习（`scenes/grammar_battle.tscn`）。
+  - 13 个语法范围（每区域对应 1–5 个章节）：名词与冠词、代词与数词、形容词与副词、介词与连词、动词与情态动词、时态、被动语态、句子种类、交际用语、宾语从句、定语与状语从句、非谓语动词、特殊结构；每章节拆成 2–9 个知识点关卡（共 48 关）。
+  - 关卡模式：只考当前知识点下的题目，兵种自动锁定为该区域兵种，答对 12 题（不足 12 题按实际题数）即通关，弹窗可选「下一关 / 再刷一次 / 返回路线」。
+- 战场（`scenes/grammar_battle.tscn`）：视野拉高的宏大夜间战场，上方城堡/山坡/明月背景，下方按透视铺开的地面与城门；怪物从上方漫山遍野涌来（grunt 步兵、ghoul 食尸鬼、gargoyle 石像鬼、troll 巨魔、ogre 食人魔、necromancer 亡灵法师）。
+- **解题派兵**：下方一排兵种栏可点击切换出兵兵种；每答对 1 题派出该兵种 1 个（兵种关联不同题型与语法知识范围）：
+  - 步兵（近战 · 词法与动词：名词与冠词 / 代词与数词 / 形容词与副词 / 介词与连词 / 动词与情态动词 · 选择题）
+  - 弓手（远程 · 时态与语态：时态 / 被动语态 · 选择题）
+  - 牧师（治疗 · 句子与交际：句子种类 / 交际用语 · 填空题）
+  - 术士（削弱 · 从句：宾语从句 / 定语与状语从句 · 选择题）
+  - 咒术师（诅咒 · 非谓语与特殊结构：非谓语动词 / 特殊结构 · 填空题）
+- 小兵从下往上走，看到的是**背面**；怪物与小兵互相吸引，走到一起自动对砍，血尽倒地消失（带紫色血泊/飞溅效果）。
+- **答错暂停**：答错弹出语法解析弹窗并暂停战场（可字音朗读），点「已记住 · 继续」恢复；答错不派兵。
+- **过关秘籍**：语法保卫做题界面右上角有「过关秘籍」按钮，点击暂停并弹出当前知识点的语法细节（考点、核心规则、例题与解析），按「记住了 · 继续」关闭。答错题自动写入错题库，之后同一语法范围/题型到期时会优先作为「错题复习」出现；每道题（对/错）都计入对应知识点的掌握度统计。
+- 兵种与语法题的对应关系见 `data/grammar/grammar.json` 与 `scripts/grammar_data.gd`（13 个语法范围 × 3 难度 × 选择题/填空题题库）；每个兵种可出多个语法范围的题（只出勾选范围内的题），没勾选到其范围时该兵种在战斗中置灰不可选。
+- 角色设定图：`data/sprites/grammar/unit_*_{front,side,back}.svg`（全身正/侧/背面），`docs/design/unit_*_sheet.svg`（各兵种设定图），`docs/design/grammar_units_lineup.svg`（兵种站一排参考图）。
+- 参考魔兽争霸兵种搭配思路（近战/远程/治疗/削弱/诅咒），种族入口预留 4 个。
+
+## 语法题库来源
+
+语法保卫题库由两部分组成：自编示例题 60 道 + 从开源项目 [mtvtopcom/k12-question-bank](https://github.com/mtvtopcom/k12-question-bank) 的初中英语题库（CC BY 4.0）中筛选、改编为选择题/填空题的题目，使 13 个语法范围 × 3 个难度的每个题池都有 18 到上千道题，游戏内同一局不会连续重复（抽完后才重置）。转换脚本：`tools/build_grammar_bank.mjs`（输入 `题库/初中/英语.json.gz`）；范围细分脚本：`tools/reclassify_grammar_scopes.py`。原题库许可 CC BY 4.0，署名 k12-question-bank。
 
 ## 打开方式
 
@@ -104,13 +144,31 @@
 ## 目录结构
 
 - `project.godot` — 项目配置（GL Compatibility，1200×760）
-- `scenes/main.tscn` — 游戏类型选择场景
+- `scenes/main.tscn` — 首页（游戏 / 学习入口，`scripts/home.gd`）
+- `scenes/game_select.tscn` — 游戏类型选择场景（`scripts/game_select.gd`）
 - `scenes/book_select.tscn` — 词书与单元选择场景
 - `scenes/battle.tscn` — 异形来袭战斗场景
-- `scripts/game_select.gd` — 可滑动的游戏类型选择窗口 + 玩法详情 + 进入词书选择
+- `scenes/grammar_select.tscn` — 语法保卫入口（游戏设置 / 游戏路线总地图）
+- `scenes/route_region.tscn`、`scenes/route_scope.tscn` — 区域章节路线 / 章节知识点链路场景
+- `scenes/grammar_battle.tscn` — 语法保卫战斗场景
+- `scripts/game_select.gd` — 可滑动的游戏类型选择窗口 + 玩法详情 + 进入词书/语法选择（含返回首页）
+- `scenes/learn_center.tscn`、`scenes/learn_map.tscn`、`scenes/wrong_book.tscn` — 学习中心 / 知识地图 / 错题库场景
+- `scripts/home.gd`、`scripts/learn_center.gd`、`scripts/learn_map.gd`、`scripts/wrong_book.gd` — 首页与学习相关界面
+- `scripts/learn_data.gd` — 学习数据（错题库、复习调度、掌握度统计，存 `user://learn_data.json`）
 - `scripts/book_select.gd` — 词书卡片 + 模块/单元分类 + 题量/出题类型/难度选择 + 开始战斗
 - `scripts/selection.gd` — 跨场景保存所选词书/单元/题量/出题类型/难度
 - `scripts/battle.gd` — 洗牌题池（不重复出题）、错题重练、子弹、妖魔移动/射击、血量、通关/游戏结束
+- `scripts/grammar_select.gd` — 种族/难度选择 + 世界地图路线页
+- `scripts/route_data.gd` — 游戏路线数据（5 区域 / 13 章节 / 48 知识点关卡、解锁与掌握度聚合）
+- `scripts/route_world_map.gd` — 世界地图组件（用户提供的世界地图图片 + 5 区域可点击热区/名牌 + 悬停高亮）
+- `scripts/grammar_notes.gd` — 过关秘籍数据（48 个知识点要点 + 例题聚合）
+- `scripts/route_pin.gd` — 关卡节点控件（圆形徽章 / 星级 / 选中光环 / 锁定态 / 掌握等级配色）
+- `scripts/route_region.gd`、`scripts/route_scope.gd` — 区域章节地图页 / 章节关卡地图页（地图为底 + 关卡节点 + 信息面板）
+- `data/sprites/route/` — 地图素材：`world_map_user.jpg`（用户提供的世界地图，1517×1074）；5 张 `region_<id>.jpg` 与 13 张 `chapter_<scope>.jpg` 为魔兽世界风格区域地图（取自 warcraft.wiki.gg 的 `WorldMap-*.jpg`，仅作个人学习项目视觉参考）；旧的 `region_*.svg` / `chapter_*.svg` 与 `tools/gen_route_maps.py` 保留作备用；`tools/gen_route_art.py` 生成兵种/怪物/种族设定图（`data/sprites/grammar/`、`docs/design/`）
+- `scripts/grammar_battle.gd` — 语法保卫战斗（波次怪物、兵种产出与对抗、语法题答题派兵、错题暂停解析；支持关卡模式：锁定兵种/按知识点出题/答对 12 题通关）
+- `scripts/grammar_data.gd` — 语法题库/兵种/怪物/种族数据与抽题逻辑
+- `scripts/fighter_visual.gd`、`scripts/shot_visual.gd` — 兵种/怪物视觉与投射物
+- `data/grammar/grammar.json` — 语法题库（5821 条覆盖：13 范围 × 3 难度 × 选择/填空；自编 60 题 + 开源初中英语题库改编 + 107 道自编补充题，来源见下方「题库来源」）
 - `scripts/ui_style.gd` — 配色与通用 UI 样式
 - `scripts/sfx.gd` — 音效轮播播放
 - `scripts/monster_visual.gd` — 妖魔序列帧动画（行走 4 帧、攻击 3 帧，靠近防线自动切攻击帧）
@@ -126,7 +184,8 @@
 - `data/words/books/*.json` — 词书（含单元分类）：`core.json` 初中重点词汇 1896 条 + 8 本上海初中词书（shanghai_prep_1a/1b、grade7_1a/1b、grade8_1a/1b、grade9_1a/1b）共 2073 词
 - `data/sfx/*.wav` — 音效
 - `tools/gen_sfx.py` — 音效合成脚本
-- `tests/` — 无头测试（`-s res://tests/test_bank.gd`、`-s res://tests/test_battle.gd`、`-s res://tests/test_word_books.gd`）
+- `tools/gen_grammar_art.py` — 语法保卫种族/兵种/怪物 SVG 与设定图生成脚本
+- `tests/` — 无头测试（`-s res://tests/test_bank.gd`、`-s res://tests/test_battle.gd`、`-s res://tests/test_word_books.gd`、`-s res://tests/test_grammar.gd`、`-s res://tests/test_grammar_select.gd`、`-s res://tests/test_learn_data.gd`、`-s res://tests/test_route.gd`）
 
 
 ## Web 预览与缓存

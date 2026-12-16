@@ -12,6 +12,9 @@ func _init() -> void:
 	_run.call_deferred()
 
 func _run() -> void:
+	var LD = load("res://scripts/learn_data.gd")
+	LD.set_store_path("user://test_learn_battle.json")
+	LD.reset_for_tests()
 	var scene = load("res://scenes/battle.tscn").instantiate()
 	root.add_child(scene)
 	await process_frame
@@ -69,6 +72,7 @@ func _run() -> void:
 	expect(scene.answered, "wrong spell locks question")
 	expect(scene.modal_open, "wrong answer opens memory modal")
 	expect(scene.modal_speaker_btn != null, "wrong modal has speaker button")
+	expect(LD.wrong_count("word") >= 1, "wrong word enters persistent wrong book")
 	expect(scene.q_phonetic.text == "əˈbændən", "phonetic shown after wrong answer")
 	var paused_time: float = scene.game_time
 	await create_timer(0.25).timeout

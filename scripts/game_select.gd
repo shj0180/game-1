@@ -5,6 +5,7 @@ const UIStyle := preload("res://scripts/ui_style.gd")
 const SfxScript := preload("res://scripts/sfx.gd")
 const ALIEN_TEX := preload("res://data/sprites/alien.svg")
 const DEMON_TEX := preload("res://data/sprites/demon.svg")
+const GRAMMAR_TEX := preload("res://data/sprites/grammar/unit_swordsman_front.svg")
 const MENU_BG := preload("res://data/sprites/background_menu.svg")
 
 const WIN_RECT := Rect2(60, 72, 1080, 380)
@@ -20,6 +21,13 @@ const CARDS := [
 		"title": "异形来袭",
 		"tag": "第一关 · 单词防线",
 		"brief": "开局自选每局题量与出题类型 · 看英文选中文 / 看中文拼写",
+		"available": true,
+	},
+	{
+		"id": "grammar",
+		"title": "语法保卫",
+		"tag": "第二关 · 人族守卫",
+		"brief": "开局选难度与语法范围 · 答对语法题派出人族兵种抵挡怪物",
 		"available": true,
 	},
 	{
@@ -143,6 +151,7 @@ func _build_ui() -> void:
 	var dot_box := HBoxContainer.new()
 	dot_box.position = Vector2(0, WIN_RECT.position.y + WIN_RECT.size.y + 12)
 	dot_box.size = Vector2(1200, 28)
+	dot_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	dot_box.alignment = BoxContainer.ALIGNMENT_CENTER
 	dot_box.add_theme_constant_override("separation", 10)
 	add_child(dot_box)
@@ -196,6 +205,14 @@ func _build_ui() -> void:
 
 	var foot := HBoxContainer.new()
 	vb.add_child(foot)
+	var home_btn := Button.new()
+	home_btn.text = "返回首页"
+	home_btn.custom_minimum_size = Vector2(160, 54)
+	home_btn.focus_mode = Control.FOCUS_NONE
+	UIStyle.style_button(home_btn, Color("#1a2a22"), Color("#2c4a3a"), Color("#132019"), UIStyle.COL_TEXT, 20, 10)
+	home_btn.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/main.tscn"))
+	UIStyle.add_button_sfx(home_btn, sfx)
+	foot.add_child(home_btn)
 	confirm_btn = Button.new()
 	confirm_btn.text = "确认进入正式游戏"
 	confirm_btn.custom_minimum_size = Vector2(300, 54)
@@ -257,6 +274,8 @@ func _make_card(data: Dictionary) -> Control:
 	art_tex.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	if String(data.get("id", "")) == "zombie":
 		art_tex.texture = ALIEN_TEX
+	elif String(data.get("id", "")) == "grammar":
+		art_tex.texture = GRAMMAR_TEX
 	else:
 		art_tex.texture = DEMON_TEX
 		art_tex.modulate = Color(1, 1, 1, 0.3)
@@ -277,6 +296,11 @@ func _detail_texts(card_data: Dictionary) -> Dictionary:
 		return {
 			"brief": "开局自选每局题量与出题类型 · 看英文选中文 / 看中文拼写",
 			"extra": "开局选择每局题量（20/30/40/50/全部）与出题类型：看英文选中文（4 选 1）或 看中文拼写（答对均 +1 子弹）\n异形、恶魔、幽灵、骷髅从夜空降下，机枪手自动开火；答对题目囤积子弹消灭妖魔，答完本局题目即通关，100 点生命值归零则失败。",
+		}
+	if String(card_data.get("id", "")) == "grammar":
+		return {
+			"brief": "选难度与语法范围 · 答对语法题派兵抵挡怪物",
+			"extra": "开局选难度（简单/普通/困难）与语法范围，种族暂开放人族，其他 3 个敬请期待。\n答对语法题派出对应兵种（近战/远程/治疗/削弱/诅咒）抵挡怪物，答错暂停并显示语法解析，守住城门 100 点生命即胜。",
 		}
 	return {
 		"brief": "更多玩法开发中",
@@ -383,4 +407,8 @@ func _on_confirm_pressed() -> void:
 	var data: Dictionary = CARDS[index]
 	if not data.get("available", false):
 		return
-	get_tree().change_scene_to_file("res://scenes/book_select.tscn")
+	match String(data.get("id", "")):
+		"zombie":
+			get_tree().change_scene_to_file("res://scenes/book_select.tscn")
+		"grammar":
+			get_tree().change_scene_to_file("res://scenes/grammar_select.tscn")

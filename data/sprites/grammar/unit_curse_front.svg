@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="150" viewBox="0 0 120 150"><defs><linearGradient id="robe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#31564f"/><stop offset="1" stop-color="#122421"/></linearGradient></defs>
+        <path d="M40 54 Q22 94 26 134 L44 128 L50 136 L60 130 L70 136 L76 128 L94 134 Q98 94 80 54 Z" fill="#122421"/>
+        <path d="M42 88 L78 88 L86 132 L56 126 L50 136 L44 128 L34 132 Z" fill="#24443f" stroke="#8fae7a" stroke-width="1.2"/>
+        <path d="M42 56 Q60 47 78 56 L82 92 Q60 100 38 92 Z" fill="#31564f" stroke="#8fae7a" stroke-width="1.2"/>
+        <path d="M52 62 l8 8 l8 -8 M52 74 l8 8 l8 -8" stroke="#6dffb0" stroke-width="1.4" fill="none" opacity="0.8"/>
+        <ellipse cx="33" cy="60" rx="11" ry="9" fill="#24443f" stroke="#8fae7a" stroke-width="1.2"/>
+        <ellipse cx="87" cy="60" rx="11" ry="9" fill="#24443f" stroke="#8fae7a" stroke-width="1.2"/>
+        <rect x="26" y="66" width="10" height="30" rx="4" fill="#24443f"/>
+        <rect x="84" y="66" width="10" height="30" rx="4" fill="#24443f"/>
+        <path d="M44 32 Q38 8 60 4 Q82 8 76 32 Q72 46 60 48 Q48 46 44 32 Z" fill="#122421"/>
+        <ellipse cx="60" cy="32" rx="11" ry="11" fill="#e6ddc4"/>
+        <ellipse cx="60" cy="36" rx="7" ry="5" fill="#cdc3a9"/>
+        <circle cx="55" cy="31" r="3.2" fill="#16241f"/><circle cx="65" cy="31" r="3.2" fill="#16241f"/>
+        <circle cx="55" cy="31" r="1.5" fill="#6dffb0"/><circle cx="65" cy="31" r="1.5" fill="#6dffb0"/>
+        <path d="M56 40 v3 M60 40 v4 M64 40 v3" stroke="#7a725c" stroke-width="1.4"/>
+        <path d="M50 14 Q60 2 70 14" stroke="#e6ddc4" stroke-width="3" fill="none"/>
+        <rect x="90" y="40" width="4" height="72" rx="2" fill="#5a5140"/>
+        <path d="M82 42 h20 l-4 14 h-12 Z" fill="#3a3a2e" stroke="#8fae7a" stroke-width="1.2"/>
+        <circle cx="92" cy="48" r="9" fill="#6dffb0" opacity="0.22"/>
+        <circle cx="92" cy="48" r="5" fill="#6dffb0" opacity="0.9"/><circle cx="92" cy="48" r="2" fill="#eafff2"/>
+        <path d="M64 68 q6 18 0 34 M84 60 q8 26 2 54" stroke="#5a5140" stroke-width="2" fill="none" stroke-dasharray="3 4"/></svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="150" viewBox="0 0 120 150"><defs><linearGradient id="cloak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f6b3a"/><stop offset="1" stop-color="#1c3320"/></linearGradient></defs>
+    <path d="M40 54 Q16 84 20 128 Q32 134 48 126 Q40 92 50 58 Z" fill="#2b4a2f"/>
+    
+    <rect x="44" y="102" width="12" height="32" rx="4" fill="#6b4a2f"/>
+    <rect x="64" y="102" width="12" height="32" rx="4" fill="#6b4a2f"/>
+    <rect x="41" y="128" width="18" height="14" rx="4" fill="#3c2a1c"/>
+    <rect x="61" y="128" width="18" height="14" rx="4" fill="#3c2a1c"/>
+    <path d="M42 86 L78 86 L84 114 L40 114 Z" fill="#3f6b3a" stroke="#8fb06a" stroke-width="1.5"/>
+    <path d="M44 56 Q60 48 74 56 L78 88 Q60 96 42 88 Z" fill="#4f7f45" stroke="#a9c98a" stroke-width="1.2"/>
+    <ellipse cx="60" cy="58" rx="12" ry="9" fill="#4f7f45"/>
+    <rect x="64" y="64" width="10" height="28" rx="4" fill="#3f6b3a"/>
+    <ellipse cx="66" cy="30" rx="13" ry="13" fill="#f0c9a0"/>
+    <path d="M48 30 Q64 6 82 30 L80 42 Q68 34 60 36 Q52 34 44 44 Z" fill="#3f6b3a"/>
+    <circle cx="72" cy="32" r="1.7" fill="#22303a"/>
+    <path d="M66 40 l6 2 l-2 4" stroke="#9c6b4b" stroke-width="1.5" fill="none"/>
+    <path d="M86 40 Q100 84 86 122" stroke="#8a6438" stroke-width="4.5" fill="none"/>
+    <path d="M86 40 L86 122" stroke="#e8e2d0" stroke-width="1"/>
+    <rect x="40" y="50" width="12" height="42" rx="4" fill="#6b4a2f" transform="rotate(18 46 70)"/>
+    <path d="M50 46 l4 -10 M54 50 l4 -10 M58 56 l3 -10" stroke="#c9c1a8" stroke-width="2"/>
+    <path d="M50 46 l4 4 M54 50 l4 4 M58 56 l4 4" stroke="#c8433f" stroke-width="2.5"/></svg>

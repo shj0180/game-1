@@ -560,4 +560,4 @@ func _on_back_pressed() -> void:
 	Selection.question_mode = question_mode
 	Selection.difficulty = difficulty
 	Selection.question_count = question_count
-	get_tree().change_scene_to_file("res://scenes/main.tscn")
+	get_tree().change_scene_to_file("res://scenes/game_select.tscn")

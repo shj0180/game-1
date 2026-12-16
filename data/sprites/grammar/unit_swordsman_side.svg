@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="150" viewBox="0 0 120 150"><defs><linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9d8e6"/><stop offset="0.5" stop-color="#8fa9c4"/><stop offset="1" stop-color="#5a7896"/></linearGradient><linearGradient id="cape" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a33640"/><stop offset="1" stop-color="#5c1c26"/></linearGradient></defs>
+    <path d="M40 54 Q18 84 22 128 Q34 134 48 126 Q40 92 50 58 Z" fill="#7b2733"/>
+    
+    <rect x="44" y="102" width="12" height="32" rx="4" fill="#b9c4cf"/>
+    <rect x="64" y="102" width="12" height="32" rx="4" fill="#b9c4cf"/>
+    <rect x="41" y="128" width="18" height="14" rx="4" fill="#4a3526"/>
+    <rect x="61" y="128" width="18" height="14" rx="4" fill="#4a3526"/><rect x="43" y="106" width="14" height="5" rx="2" fill="#e6c15a"/><rect x="63" y="106" width="14" height="5" rx="2" fill="#e6c15a"/>
+    <path d="M42 88 L78 88 L84 112 L40 112 Z" fill="#2f5a8f" stroke="#e6c15a" stroke-width="2"/>
+    <path d="M42 56 Q58 48 76 56 L80 90 Q60 98 40 90 Z" fill="url(#steel)" stroke="#e6c15a" stroke-width="1.5"/>
+    <ellipse cx="60" cy="58" rx="13" ry="9" fill="#9fb8d0" stroke="#e6c15a" stroke-width="1.5"/>
+    <rect x="66" y="66" width="10" height="28" rx="4" fill="#3d566e"/>
+    <ellipse cx="66" cy="30" rx="13" ry="13" fill="#f0c9a0"/>
+    <path d="M50 28 Q66 8 80 28 L80 36 Q66 42 52 36 Z" fill="#a9c1d8" stroke="#e6c15a" stroke-width="1.2"/>
+    <path d="M68 26 q8 2 7 10 l-6 8 l-4 -8 Z" fill="#8fa9c4"/>
+    <circle cx="72" cy="31" r="1.6" fill="#22303a"/>
+    <path d="M52 14 Q60 4 76 8 Q66 16 60 18 Z" fill="#c8433f"/>
+    <path d="M58 68 Q78 60 92 72 L92 100 Q78 118 58 104 Z" fill="#2f5a8f" stroke="#e6c15a" stroke-width="2.5"/>
+    <circle cx="75" cy="86" r="8" fill="#e6c15a"/><path d="M75 78 v16 M67 86 h16" stroke="#2f5a8f" stroke-width="2.5"/>
+    <path d="M92 64 L98 18 L104 64 Z" fill="#d7e3ef" stroke="#8fa9c4" stroke-width="1"/>
+    <rect x="86" y="62" width="22" height="5" rx="2.5" fill="#e6c15a"/></svg>
