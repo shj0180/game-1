@@ -93,7 +93,7 @@ func _run() -> void:
 	await process_frame
 	await process_frame
 	expect(b.level_mode, "关卡模式启用")
-	expect(b.level_required == 12, "关卡需答对 12 题")
+	expect(b.level_required == 20, "关卡需答对 20 题")
 	expect(b.notes_btn != null, "做题界面有过关秘籍按钮")
 	b._on_notes_pressed()
 	expect(b.notes_overlay.visible and b.paused, "点击过关秘籍弹出并暂停")

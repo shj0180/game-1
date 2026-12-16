@@ -20,6 +20,10 @@ const MONSTER_SPAWN_Y := 72.0
 const MAX_GATE_HP := 100.0
 const SCALE_TOP := 0.72
 const SCALE_BOTTOM := 1.04
+const LEVEL_PASS_REQUIRED := 20
+const ANSWER_TIME_CHOICE := 12.0
+const ANSWER_TIME_FILL := 18.0
+const QUESTION_TIME_DIFF := {"easy": 0.92, "normal": 1.0, "hard": 1.15}
 
 var sfx
 var field_box: Control
@@ -85,7 +89,9 @@ var spawn_queue: Array = []
 var diff_hp := 1.0
 var diff_atk := 1.0
 var diff_speed := 1.0
-var diff_gap := 1.0
+var diff_wave_gap := 1.0
+var diff_spawn_gap := 1.0
+var diff_first_wave := 0.85
 var _tex_cache: Dictionary = {}
 # 关卡模式（从游戏路线 / 知识地图的章节页进入）：只考该知识点下的题目，答对 required 题通关
 var level_mode := false
@@ -93,7 +99,7 @@ var level_scope := ""
 var level_node_id := ""
 var level_node: Dictionary = {}
 var level_topic_filter: Array = []
-var level_required := 12
+var level_required := LEVEL_PASS_REQUIRED
 var level_progress := 0
 var level_overlay: Control
 var notes_btn: Button
@@ -126,13 +132,14 @@ func _ready() -> void:
 			level_mode = false
 		else:
 			level_topic_filter = Array(level_node.get("topics", []))
-			level_required = maxi(1, mini(12, int(level_node.get("count", 12))))
+			level_required = maxi(1, mini(LEVEL_PASS_REQUIRED, int(level_node.get("count", LEVEL_PASS_REQUIRED))))
 			enabled_scopes = [level_scope]
 	_apply_difficulty_mods()
 	_build_ui()
 	var available: Array = GrammarData.units_for_scopes(enabled_scopes)
 	if not available.is_empty():
 		selected_unit = String(available[0]["id"])
+	wave_timer = _answer_time_seconds() * diff_first_wave
 	_update_unit_buttons()
 	_update_hud()
 	_load_question()
@@ -143,17 +150,32 @@ func _apply_difficulty_mods() -> void:
 			diff_hp = 0.85
 			diff_atk = 0.9
 			diff_speed = 0.9
-			diff_gap = 1.08
+			diff_wave_gap = 1.5
+			diff_spawn_gap = 1.6
+			diff_first_wave = 1.2
 		"hard":
 			diff_hp = 1.2
 			diff_atk = 1.15
 			diff_speed = 1.08
-			diff_gap = 0.88
+			diff_wave_gap = 0.68
+			diff_spawn_gap = 0.7
+			diff_first_wave = 0.55
 		_:
 			diff_hp = 1.0
 			diff_atk = 1.0
 			diff_speed = 1.0
-			diff_gap = 1.0
+			diff_wave_gap = 1.0
+			diff_spawn_gap = 1.05
+			diff_first_wave = 0.85
+
+
+## 评估玩家读完并作答当前题型大约需要的时间（秒）。
+func _answer_time_seconds() -> float:
+	var unit: Dictionary = GrammarData.unit_by_id(selected_unit)
+	var is_fill := String(unit.get("qtype", "choice")) == "fill"
+	var base := ANSWER_TIME_FILL if is_fill else ANSWER_TIME_CHOICE
+	var mult: float = float(QUESTION_TIME_DIFF.get(difficulty, 1.0))
+	return base * mult
 
 # ============================================================ UI 构建
 func _build_ui() -> void:
@@ -949,9 +971,9 @@ func _update_waves(delta: float) -> void:
 		if spawn_timer <= 0.0:
 			var cfg: Dictionary = spawn_queue.pop_front()
 			_spawn_enemy(cfg)
-			spawn_timer = 0.9 * diff_gap
+			spawn_timer = diff_spawn_gap
 			if spawn_queue.is_empty():
-				wave_timer = maxf(6.0, 9.0 - 0.3 * float(wave)) * diff_gap
+				wave_timer = maxf(6.0, _answer_time_seconds() * diff_wave_gap)
 		return
 	wave_timer -= delta
 	if wave_timer <= 0.0:

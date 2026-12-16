@@ -374,7 +374,7 @@ func _update_info() -> void:
 func _required_correct(index: int) -> int:
 	if index < 0 or index >= nodes.size():
 		return 12
-	return mini(12, maxi(1, int(nodes[index].get("count", 1))))
+	return mini(20, maxi(1, int(nodes[index].get("count", 1))))
 
 func _smooth(points: PackedVector2Array) -> PackedVector2Array:
 	var out := PackedVector2Array()

@@ -75,6 +75,18 @@ func run() -> void:
 	expect(scene.selected_unit == "swordsman", "默认选择步兵")
 	var old_wave_timer: float = scene.wave_timer
 	expect(old_wave_timer >= 3.0, "开场首波等待 >= 3.0s")
+	# 难度影响出怪节奏：简单更慢、困难更快
+	var old_diff := String(scene.difficulty)
+	scene.difficulty = "easy"
+	scene._apply_difficulty_mods()
+	var easy_gap: float = scene.diff_wave_gap
+	var easy_spawn: float = scene.diff_spawn_gap
+	scene.difficulty = "hard"
+	scene._apply_difficulty_mods()
+	expect(easy_gap > scene.diff_wave_gap, "简单波间隔比困难长")
+	expect(easy_spawn > scene.diff_spawn_gap, "简单出怪间隔比困难长")
+	scene.difficulty = old_diff
+	scene._apply_difficulty_mods()
 	scene.wave = 0
 	scene.spawn_queue.clear()
 	scene._start_wave()
