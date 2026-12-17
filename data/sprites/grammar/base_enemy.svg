@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="250" viewBox="0 0 200 250">
+<defs>
+  <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d4756"/><stop offset="1" stop-color="#2b2733"/></linearGradient>
+  <linearGradient id="darkD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c3646"/><stop offset="1" stop-color="#211d29"/></linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a8323a"/><stop offset="1" stop-color="#52141b"/></linearGradient>
+  <linearGradient id="flag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b43a44"/><stop offset="1" stop-color="#6a1620"/></linearGradient>
+</defs>
+<ellipse cx="100" cy="236" rx="88" ry="14" fill="#030506" opacity="0.6"/>
+<!-- spiked side towers -->
+<rect x="24" y="128" width="46" height="110" fill="url(#darkD)" stroke="#141018" stroke-width="2"/>
+<path d="M20 132 L47 76 L74 132 Z" fill="url(#red)" stroke="#2a0d12" stroke-width="2"/>
+<rect x="130" y="128" width="46" height="110" fill="url(#darkD)" stroke="#141018" stroke-width="2"/>
+<path d="M126 132 L153 76 L180 132 Z" fill="url(#red)" stroke="#2a0d12" stroke-width="2"/>
+<!-- main dark keep -->
+<rect x="58" y="102" width="84" height="136" fill="url(#dark)" stroke="#141018" stroke-width="2"/>
+<g fill="url(#dark)" stroke="#141018" stroke-width="1.6">
+  <rect x="58" y="90" width="12" height="14"/><rect x="76" y="90" width="12" height="14"/>
+  <rect x="94" y="90" width="12" height="14"/><rect x="112" y="90" width="12" height="14"/>
+  <rect x="130" y="90" width="12" height="14"/>
+</g>
+<rect x="76" y="54" width="48" height="60" fill="url(#dark)" stroke="#141018" stroke-width="2"/>
+<path d="M64 58 L100 6 L136 58 Z" fill="url(#red)" stroke="#2a0d12" stroke-width="2"/>
+<path d="M80 20 L74 8 L84 12 M100 6 L104 -4 L112 8 M120 20 L126 8 L116 12" stroke="#1b141c" stroke-width="4" fill="none" stroke-linecap="round"/>
+<!-- gate with bars -->
+<path d="M74 238 L74 188 Q100 164 126 188 L126 238 Z" fill="#120d14" stroke="#050308" stroke-width="2"/>
+<g stroke="#5c4c60" stroke-width="2"><path d="M84 238 V190 M94 238 V182 M106 238 V182 M116 238 V190"/></g>
+<!-- glowing red windows -->
+<g fill="#ff6b5a" stroke="#5a1414" stroke-width="1">
+  <rect x="39" y="158" width="9" height="13"/><rect x="152" y="158" width="9" height="13"/>
+  <rect x="90" y="72" width="12" height="15"/>
+  <rect x="66" y="122" width="10" height="15"/><rect x="124" y="122" width="10" height="15"/>
+</g>
+<!-- red banners with skull -->
+<path d="M36 146 V196 L46 188 L56 196 V146 Z" fill="url(#flag)" stroke="#2a0a0f" stroke-width="1.5"/>
+<path d="M144 146 V196 L154 188 L164 196 V146 Z" fill="url(#flag)" stroke="#2a0a0f" stroke-width="1.5"/>
+<circle cx="100" cy="180" r="11" fill="#e8d9c4" stroke="#2a1d1d" stroke-width="1.5"/>
+<circle cx="96" cy="178" r="2.6" fill="#2a1414"/><circle cx="104" cy="178" r="2.6" fill="#2a1414"/>
+<path d="M95 185 H105 M97 185 V189 M100 185 V190 M103 185 V189" stroke="#2a1414" stroke-width="1.6"/>
+<!-- spikes at ground -->
+<path d="M20 238 l6 -22 l6 22 Z M164 238 l6 -22 l6 22 Z" fill="#2a2430"/>
+</svg>

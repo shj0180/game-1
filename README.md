@@ -58,6 +58,10 @@
 - 路径定义在 `scripts/path_data.gd`（`POINTS` 路点），绘制在 `scripts/path_visual.gd`。
 - 后续计划：根据单词难度升级武器。
 
+## 3D 战场原型
+
+`scenes/grammar_battle_3d.tscn`（从语法保卫界面「3D 预览」进入）是 45° 俯视、轻微斜向上的 3D 战场原型（镜头偏航 -15°、俯仰 45°、距离 29，可拖拽旋转/滚轮缩放）：程序化地面/道路/树石/城堡 + 光照阴影；单位行走有程序化步伐动画（腿/手臂摆动、身体起伏与侧摆、落脚步尘）；兵种默认用程序化低多边形模型（`scripts/lowpoly3d_factory.gd`），我方步兵已替换为用官方 Warcraft Rumble 3D 打印模型（`assets.warcraftrumble.blizzard.com/blueprints/warcraft_rumble_alliance_footmen.zip` 的 STL）在 Blender 中正式绑定导出的 `data/models/footmen_rigged.glb`：约 2.7 万三角面、23 根骨骼（root/hips/spine/chest/neck/head/shoulder/upper_arm/forearm/hand/shield/thigh/shin/foot/toe）、基于骨骼链弧长投影的程序化权重（盾牌/剑/剑鞘刚性绑定，膝盖与脚踝平滑过渡）、5 段动画 Idle（2.04s 循环）/ Walk（1.04s 循环）/ Attack（1.04s）/ Hit（0.54s）/ Death（1.29s），各帧按变形网格最低点自动接地。Godot 中由 AnimationPlayer 播放，脚本把 Idle/Walk 设为循环、其余为单次播放，Walk 随移速调速，左下角按钮（待机/行走/攻击/受击/倒地）可演示 5 段动作。生成脚本：`tools/blender_rig_footman.py`（Blender 4.5 headless，输出 `tools/blender/footman_rigged.blend`，该目录带 `.gdignore` 避免 Godot 导入 .blend；GLB 输出到 `data/models/`）；预览脚本：`tools/blender_preview_footman.py`（环境变量 GLB/OUT/ACTIONS/FRAMES/VIEWS/RES/SAMPLES 控制）；旧静态版本 `data/models/footmen_lowpoly.glb`、旧脚本 `tools/blender_build_footman.py` 与 `tools/convert_stl_to_glb.py` 保留备用。
+
 ## 玩法：语法保卫（第二关 · 人族守卫）
 
 - 入口界面（`scenes/grammar_select.tscn`）分两页：
@@ -65,15 +69,17 @@
   - 第 2 页 **游戏路线**：世界总地图使用用户提供的世界地图图片（`data/sprites/route/world_map_user.jpg`，等比显示在 1160×560 地图框内），5 块大陆分别对应 5 大区域并带可点击名牌（步兵平原 5 章 / 弓手密林 2 章 / 牧师圣殿 2 章 / 术士高塔 2 章 / 咒术师荒原 2 章）；主地图不画路，悬停区域高亮、点击区域或名牌进入区域章节地图（`scenes/route_region.tscn`，区域专属 WoW 风格地图底图 + 章节关卡节点，不画路），再点章节进入章节关卡地图（`scenes/route_scope.tscn`，章节专属 WoW 风格地图，知识点小关卡节点按地图特征手选位置摆放、不画线；编号/标题/星级/锁/选中光环，颜色=掌握等级）。页面底部还保留「自由守卫（全部范围）」按钮，可不走路线、直接按所选语法范围混搭练习（`scenes/grammar_battle.tscn`）。
   - 13 个语法范围（每区域对应 1–5 个章节）：名词与冠词、代词与数词、形容词与副词、介词与连词、动词与情态动词、时态、被动语态、句子种类、交际用语、宾语从句、定语与状语从句、非谓语动词、特殊结构；每章节拆成 2–9 个知识点关卡（共 48 关）。
   - 关卡模式：只考当前知识点下的题目，兵种自动锁定为该区域兵种，答对 20 题（不足 20 题按实际题数）即通关，弹窗可选「下一关 / 再刷一次 / 返回路线」。
-- 战场（`scenes/grammar_battle.tscn`）：视野拉高的宏大夜间战场，上方城堡/山坡/明月背景，下方按透视铺开的地面与城门；怪物从上方漫山遍野涌来（grunt 步兵、ghoul 食尸鬼、gargoyle 石像鬼、troll 巨魔、ogre 食人魔、necromancer 亡灵法师）。
-- **解题派兵**：下方一排兵种栏可点击切换出兵兵种；每答对 1 题派出该兵种 1 个（兵种关联不同题型与语法知识范围）：
+- 战场（`scenes/grammar_battle.tscn`）：**45° 俯视伪 3D** 横版战场——大道从左下延伸到右上；左侧我方大本营（蓝顶等轴城堡）与右侧敌方大本营（红顶要塞）都坐落在道路两端中心，阴影中心对准路面；怪物从敌方大本营涌出向左进攻（grunt 步兵、ghoul 食尸鬼、gargoyle 石像鬼、troll 巨魔、ogre 食人魔、necromancer 亡灵法师），答对题目从我方大本营派出对应兵种沿路向右进攻。双方大本营各 100 点血量（压缩成顶部栏内两条小血条），任何一方血量归零即游戏结束：敌方归零弹出战斗胜利，我方归零弹出我方大本营失守。战场逻辑尺寸 1200×400，整体缩到 0.68（约 816×272）居中显示，人物/城堡在逻辑场内 0.46–0.68 近大远小，单位行军带轻微起伏；3 层横向雾带缓慢漂移营造景深。**下方整块都是题目与学习区**：题目面板全宽 1168×420（题干 24 号字、选项 22 号字、填空输入框 28 号字），答对后 1.6 秒内显示「✔ 正确！解析：…」，底部固定「学习提示」条显示当前知识点、掌握等级与规则要点；**出兵兵种栏移到右上方竖排**（130×50 卡片：图标+名称+近战/远程+选择/填空），左上空白处放简易战况提示；「过关秘籍」为顶部栏右侧金色显眼按钮。
+- **难度与出怪节奏**：目标答题节奏为**简单 12 秒 / 普通 10 秒 / 困难 8 秒一题**（选择题口径；填空题 ×1.25，范围系数：词法 1.0 / 时态 1.06 / 句子与交际 0.95 / 从句 1.12 / 非谓语与特殊结构 1.14，即每题耗时 = 难度目标时长 × 题型系数 × 范围系数）。首波等待 = 耗时 ×（简单 1.35 / 普通 1.0 / 困难 0.85），波间隔 = max(8, 耗时 ×（1.9 / 1.7 / 1.45）)，单只出怪间隔 = 耗时 ×（0.55 / 0.48 / 0.46），每波数量 = clamp((1 + 波次/2，上限 6) ×（0.8 / 0.85 / 0.9), 1, 7)；怪物血量/攻击/速度倍率（0.88/0.88/0.95、0.97/0.97/1.0、1.0/1.0/1.03），我方大本营受伤倍率（0.85 / 1.0 / 1.02）——简单慢而少、困难快而强。
+- **兵种/怪物数值平衡**：我方兵种（血/攻/攻速/射程/移速）：步兵 30/4.0/0.9s/42/62，弓手 16/3.6/0.95s/160/55，牧师 20/2.2/1.6s/185/50（治疗 6/s），术士 16/2.8/1.05s/150/54（减攻 45% 4s），咒术师 15/2.2/1.15s/160/52（诅咒 1.5×4s）；怪物（再次上调约 15%）：步兵 20/3.0/1.15s/38/30，巨魔 15/2.8/1.35s/150/26，食尸鬼 14/2.6/0.8s/34/44，石像鬼 17/2.7/1.0s/36/40，亡灵法师 14/2.4/1.5s/155/22，食人魔 48/4.6/1.5s/44/20。我方出兵无难度倍率，怪物按难度与波次成长（每波 +6% 血量）。
+- **解题派兵**：右上方竖排兵种栏可点击切换出兵兵种；每答对 1 题派出该兵种 1 个（兵种关联不同题型与语法知识范围）：
   - 步兵（近战 · 词法与动词：名词与冠词 / 代词与数词 / 形容词与副词 / 介词与连词 / 动词与情态动词 · 选择题）
   - 弓手（远程 · 时态与语态：时态 / 被动语态 · 选择题）
   - 牧师（治疗 · 句子与交际：句子种类 / 交际用语 · 填空题）
   - 术士（削弱 · 从句：宾语从句 / 定语与状语从句 · 选择题）
   - 咒术师（诅咒 · 非谓语与特殊结构：非谓语动词 / 特殊结构 · 填空题）
-- 小兵从下往上走，看到的是**背面**；怪物与小兵互相吸引，走到一起自动对砍，血尽倒地消失（带紫色血泊/飞溅效果）。
-- **答错暂停**：答错弹出语法解析弹窗并暂停战场（可字音朗读），点「已记住 · 继续」恢复；答错不派兵。
+- 小兵从左侧我方大本营沿路向右行军（侧面朝右），怪物从右侧敌方大本营沿路向左行军，两边走到一起自动对砍，血尽倒地消失（带紫色血泊/飞溅效果）；若路上没有敌人，兵种会继续前进攻击敌方大本营，怪物也会继续前进攻击我方大本营。
+- **答错惩罚**：答错弹出语法解析弹窗并暂停战场（可字音朗读），同时敌方大本营会立刻增援 1 个高级兵种「深渊领主」（血量 68 / 攻击 5.5 / 攻速 1.15s / 射程 48 / 移速 26，体型更大并带红色精英着色，明显强于常规怪物；随难度与波次同样成长）。点「已记住 · 继续」恢复；答错不派兵。
 - **过关秘籍**：语法保卫做题界面右上角有「过关秘籍」按钮，点击暂停并弹出当前知识点的语法细节（考点、核心规则、例题与解析），按「记住了 · 继续」关闭。答错题自动写入错题库，之后同一语法范围/题型到期时会优先作为「错题复习」出现；每道题（对/错）都计入对应知识点的掌握度统计。
 - 兵种与语法题的对应关系见 `data/grammar/grammar.json` 与 `scripts/grammar_data.gd`（13 个语法范围 × 3 难度 × 选择题/填空题题库）；每个兵种可出多个语法范围的题（只出勾选范围内的题），没勾选到其范围时该兵种在战斗中置灰不可选。
 - 角色设定图：`data/sprites/grammar/unit_*_{front,side,back}.svg`（全身正/侧/背面），`docs/design/unit_*_sheet.svg`（各兵种设定图），`docs/design/grammar_units_lineup.svg`（兵种站一排参考图）。
@@ -81,7 +87,7 @@
 
 ## 语法题库来源
 
-语法保卫题库由两部分组成：自编示例题 60 道 + 从开源项目 [mtvtopcom/k12-question-bank](https://github.com/mtvtopcom/k12-question-bank) 的初中英语题库（CC BY 4.0）中筛选、改编为选择题/填空题的题目，使 13 个语法范围 × 3 个难度的每个题池都有 18 到上千道题，游戏内同一局不会连续重复（抽完后才重置）。转换脚本：`tools/build_grammar_bank.mjs`（输入 `题库/初中/英语.json.gz`）；范围细分脚本：`tools/reclassify_grammar_scopes.py`。原题库许可 CC BY 4.0，署名 k12-question-bank。
+语法保卫题库由两部分组成：自编示例题 60 道 + 从开源项目 [mtvtopcom/k12-question-bank](https://github.com/mtvtopcom/k12-question-bank) 的初中英语题库（CC BY 4.0）中筛选、改编为选择题/填空题的题目，使 13 个语法范围 × 3 个难度都拥有独立题池（每池至少 29 题，全部题池互不重复）：原题库「容易/中等」→简单，「较难」→普通，「难」→困难，一道题只归入一个难度，游戏内同一局不会连续重复（抽完后才重置）。转换脚本：`tools/build_grammar_bank.mjs`（输入 `题库/初中/英语.json.gz`）；范围细分脚本：`tools/reclassify_grammar_scopes.py`。原题库许可 CC BY 4.0，署名 k12-question-bank。
 
 ## 打开方式
 
@@ -141,6 +147,10 @@
 - `phonetic`：音标（IPA，如 `əˈbændən`），题面/答错弹窗显示
 - 可选：其余字段保留兼容，当前战斗用 word / meaning / phonetic。
 
+## 3D 战场原型（实验）
+- `scenes/grammar_battle_3d.tscn` + `scripts/grammar_battle_3d.gd`：真 3D 战场——地面/灯光/实时阴影/45° 等距俯视相机/拖拽旋转/滚轮缩放；兵种、怪物、大本营均为 `scripts/lowpoly3d_factory.gd` 程序化拼出的低多边形 3D 模型（真实体积，可随镜头看到侧面/背面），带行走动画（腿/手臂摆动 pivot + 身体起伏 + 落脚步尘），我方步兵为 `data/models/footmen_rigged.glb` 带骨骼动画的真实模型（23 骨骼、Idle/Walk/Attack/Hit/Death 五段动画，Walk 循环并随移速调速）。`tools/blender/footman_rigged.blend` 可在 Blender 中直接打开编辑。战斗界面左侧「3D 预览」按钮进入，左上角「返回战斗」回到 2D 战斗，左下角按钮可切换步兵演示动作。
+- 地面贴图 `data/sprites/grammar/ground_3d.png`（程序生成）；后续可直接把单位/基地的 Sprite3D 换成 FBX/GLB 3D 模型，战斗逻辑与题目面板保持不变。
+
 ## 目录结构
 
 - `project.godot` — 项目配置（GL Compatibility，1200×760）
@@ -151,6 +161,7 @@
 - `scenes/grammar_select.tscn` — 语法保卫入口（游戏设置 / 游戏路线总地图）
 - `scenes/route_region.tscn`、`scenes/route_scope.tscn` — 区域章节路线 / 章节知识点链路场景
 - `scenes/grammar_battle.tscn` — 语法保卫战斗场景
+- `scenes/grammar_battle_3d.tscn` — 3D 战场原型（2.5D 立牌占位，入口为战斗界面「3D 预览」按钮）
 - `scripts/game_select.gd` — 可滑动的游戏类型选择窗口 + 玩法详情 + 进入词书/语法选择（含返回首页）
 - `scenes/learn_center.tscn`、`scenes/learn_map.tscn`、`scenes/wrong_book.tscn` — 学习中心 / 知识地图 / 错题库场景
 - `scripts/home.gd`、`scripts/learn_center.gd`、`scripts/learn_map.gd`、`scripts/wrong_book.gd` — 首页与学习相关界面
@@ -166,9 +177,12 @@
 - `scripts/route_region.gd`、`scripts/route_scope.gd` — 区域章节地图页 / 章节关卡地图页（地图为底 + 关卡节点 + 信息面板）
 - `data/sprites/route/` — 地图素材：`world_map_user.jpg`（用户提供的世界地图，1517×1074）；5 张 `region_<id>.jpg` 与 13 张 `chapter_<scope>.jpg` 为魔兽世界风格区域地图（取自 warcraft.wiki.gg 的 `WorldMap-*.jpg`，仅作个人学习项目视觉参考）；旧的 `region_*.svg` / `chapter_*.svg` 与 `tools/gen_route_maps.py` 保留作备用；`tools/gen_route_art.py` 生成兵种/怪物/种族设定图（`data/sprites/grammar/`、`docs/design/`）
 - `scripts/grammar_battle.gd` — 语法保卫战斗（波次怪物、兵种产出与对抗、语法题答题派兵、错题暂停解析；支持关卡模式：锁定兵种/按知识点出题/答对 20 题通关）
+- `scripts/grammar_battle_3d.gd` — 3D 战场原型（俯视镜头/灯光阴影/低多边形 3D 单位与基地）
+- `scripts/lowpoly3d_factory.gd` — 程序化低多边形 3D 模型工厂（5 兵种/6 怪物/双方基地；腿与手臂为可摆动节点 LegLeft/LegRight/ArmLeft/ArmRight）
+- `tools/blender_build_footman.py` — 步兵模型正式绑定脚本（Blender 4.5 headless：降面 → 12 骨骼骨架与区域权重 → 24 帧 Walk 动画 → 导出 GLB）
 - `scripts/grammar_data.gd` — 语法题库/兵种/怪物/种族数据与抽题逻辑
 - `scripts/fighter_visual.gd`、`scripts/shot_visual.gd` — 兵种/怪物视觉与投射物
-- `data/grammar/grammar.json` — 语法题库（5821 条覆盖：13 范围 × 3 难度 × 选择/填空；自编 60 题 + 开源初中英语题库改编 + 107 道自编补充题，来源见下方「题库来源」）
+- `data/grammar/grammar.json` — 语法题库（3953 条去重后覆盖：13 范围 × 3 独立难度 × 选择/填空；自编 60 题 + 开源初中英语题库改编 + 107 道自编补充题，来源见下方「题库来源」）
 - `scripts/ui_style.gd` — 配色与通用 UI 样式
 - `scripts/sfx.gd` — 音效轮播播放
 - `scripts/monster_visual.gd` — 妖魔序列帧动画（行走 4 帧、攻击 3 帧，靠近防线自动切攻击帧）

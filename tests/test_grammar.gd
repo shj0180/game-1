@@ -90,7 +90,7 @@ func run() -> void:
 	scene.wave = 0
 	scene.spawn_queue.clear()
 	scene._start_wave()
-	expect(scene.spawn_queue.size() == 2, "首波只有 2 只怪物（实际 %d）" % scene.spawn_queue.size())
+	expect(scene.spawn_queue.size() == 1, "首波只有 1 只怪物（实际 %d）" % scene.spawn_queue.size())
 	scene.spawn_queue.clear()
 	scene.wave_timer = 999.0
 	expect(String(scene.current_q.get("type", "")) == "choice", "默认步兵出选择题")
@@ -111,11 +111,12 @@ func run() -> void:
 	expect(scene.selected_unit == "cleric", "可切换至牧师")
 	expect(String(scene.current_q.get("type", "")) == "fill", "牧师出填空题")
 	scene._submit_fill(String(scene.current_q.get("answer", "")))
-	await create_timer(0.5).timeout
+	await create_timer(1.9).timeout
 	expect(scene.allies.size() == 2, "填空答对派出第 2 个兵")
 	expect(String(scene.allies[1]["id"]) == "cleric", "派出牧师")
 	scene.wave_timer = 999.0
 	scene.spawn_queue.clear()
+	var enemies_before: int = scene.enemies.size()
 	var wrong_idx := (int(scene.current_q.get("answer", 0)) + 1) % 4
 	if String(scene.current_q.get("type", "")) == "choice":
 		scene._on_option_pressed(wrong_idx)
@@ -125,6 +126,10 @@ func run() -> void:
 	expect(scene.explaining, "答错进入讲解暂停")
 	expect(scene.wrong_overlay.visible, "答错弹窗显示")
 	expect(scene.wrong_count == 1, "答错计数 +1")
+	expect(scene.enemies.size() == enemies_before + 1, "答错敌方多出 1 个高级兵种")
+	var elite_enemy: Dictionary = scene.enemies[scene.enemies.size() - 1]
+	expect(String(elite_enemy.get("id", "")) == "overlord", "高级兵种是深渊领主")
+	expect(float(elite_enemy.get("max_hp", 0.0)) > 48.0, "高级兵种血量高于常规食人魔")
 	expect(LD.wrong_count("grammar") >= 1, "答错题目进入错题库")
 	var wrong_recs: Array = LD.wrong_records("grammar")
 	expect(not wrong_recs.is_empty() and not String(wrong_recs[0].get("topic", "")) == "", "错题记录带知识点")
@@ -134,6 +139,13 @@ func run() -> void:
 	scene._unhandled_input(enter)
 	await process_frame
 	expect(not scene.explaining, "继续后恢复答题")
+	expect(scene.enemy_hp == 100.0, "敌方大本营初始血量 100")
+	scene.enemy_hp = 1.0
+	scene._attack_enemy_base({"atk": 10.0, "atk_mult": 1.0, "pos": Vector2(985.0, 250.0)})
+	await process_frame
+	expect(scene.battle_over, "敌方大本营血量归零后游戏结束")
+	expect(scene.gameover_overlay.visible, "胜利结算弹窗显示")
+	expect(scene.gameover_title_label.text == "战斗胜利", "胜利标题正确")
 	scene.queue_free()
 	await process_frame
 	if failures == 0:

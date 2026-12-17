@@ -49,11 +49,9 @@ for (const q of data) {
   if (seen.has(key)) continue;
   seen.add(key);
   const rawDiff = item.difficulty;
-  const diffMap = { '容易': ['easy'], '中等': ['easy', 'normal'], '较难': ['normal', 'hard'], '难': ['hard'] };
-  const targets = diffMap[rawDiff] || ['normal'];
-  for (const d of targets) {
-    added.push({ ...item, id: item.id + '_' + d, difficulty: d, raw_difficulty: rawDiff });
-  }
+  const diffMap = { '容易': 'easy', '中等': 'easy', '较难': 'normal', '难': 'hard' };
+  const d = diffMap[rawDiff] || 'normal';
+  added.push({ ...item, id: item.id + '_' + d, difficulty: d, raw_difficulty: rawDiff });
   n++;
 }
 const all = original.concat(added);

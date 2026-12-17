@@ -21,7 +21,7 @@ const UNITS := [
 		"scope": "lexical", "qtype": "choice", "hint": "词法与动词 · 选择题",
 		"back": "res://data/sprites/grammar/unit_swordsman_back.svg",
 		"tex": "res://data/sprites/grammar/unit_swordsman_back.svg",
-		"hp": 30.0, "atk": 4.0, "range": 42.0, "interval": 0.9, "speed": 52.0,
+		"hp": 30.0, "atk": 4.0, "range": 42.0, "interval": 0.9, "speed": 62.0,
 	},
 	{
 		"id": "archer", "name": "弓手", "role": "远程", "role_key": "ranged",
@@ -29,7 +29,7 @@ const UNITS := [
 		"scope": "tense", "qtype": "choice", "hint": "时态与语态 · 选择题",
 		"back": "res://data/sprites/grammar/unit_archer_back.svg",
 		"tex": "res://data/sprites/grammar/unit_archer_back.svg",
-		"hp": 16.0, "atk": 3.6, "range": 160.0, "interval": 0.95, "speed": 46.0,
+		"hp": 16.0, "atk": 3.6, "range": 160.0, "interval": 0.95, "speed": 55.0,
 	},
 	{
 		"id": "cleric", "name": "牧师", "role": "治疗", "role_key": "healer",
@@ -37,7 +37,7 @@ const UNITS := [
 		"scope": "sentence", "qtype": "fill", "hint": "句子与交际 · 填空题",
 		"back": "res://data/sprites/grammar/unit_cleric_back.svg",
 		"tex": "res://data/sprites/grammar/unit_cleric_back.svg",
-		"hp": 20.0, "atk": 2.2, "range": 185.0, "interval": 1.6, "speed": 40.0,
+		"hp": 20.0, "atk": 2.2, "range": 185.0, "interval": 1.6, "speed": 50.0,
 		"heal": 6.0,
 	},
 	{
@@ -46,7 +46,7 @@ const UNITS := [
 		"scope": "clause", "qtype": "choice", "hint": "从句 · 选择题",
 		"back": "res://data/sprites/grammar/unit_warlock_back.svg",
 		"tex": "res://data/sprites/grammar/unit_warlock_back.svg",
-		"hp": 16.0, "atk": 2.8, "range": 150.0, "interval": 1.05, "speed": 44.0,
+		"hp": 16.0, "atk": 2.8, "range": 150.0, "interval": 1.05, "speed": 54.0,
 		"debuff_mult": 0.55, "debuff_time": 4.0,
 	},
 	{
@@ -55,7 +55,7 @@ const UNITS := [
 		"scope": "special", "qtype": "fill", "hint": "非谓语与特殊结构 · 填空题",
 		"back": "res://data/sprites/grammar/unit_curse_back.svg",
 		"tex": "res://data/sprites/grammar/unit_curse_back.svg",
-		"hp": 15.0, "atk": 2.2, "range": 160.0, "interval": 1.15, "speed": 42.0,
+		"hp": 15.0, "atk": 2.2, "range": 160.0, "interval": 1.15, "speed": 52.0,
 		"dot_dps": 1.5, "dot_time": 4.0,
 	},
 ]
@@ -64,32 +64,37 @@ const MONSTERS := [
 	{
 		"id": "grunt", "name": "兽人步兵", "role": "melee",
 		"tex": "res://data/sprites/grammar/mon_grunt.svg", "shot": "none",
-		"hp": 12.0, "atk": 3.0, "range": 38.0, "interval": 1.15, "speed": 30.0,
+		"hp": 20.0, "atk": 3.0, "range": 38.0, "interval": 1.15, "speed": 30.0,
 	},
 	{
 		"id": "troll", "name": "巨魔投矛手", "role": "ranged",
 		"tex": "res://data/sprites/grammar/mon_troll.svg", "shot": "spear",
-		"hp": 8.0, "atk": 2.6, "range": 150.0, "interval": 1.35, "speed": 26.0,
+		"hp": 15.0, "atk": 2.8, "range": 150.0, "interval": 1.35, "speed": 26.0,
 	},
 	{
 		"id": "ghoul", "name": "食尸鬼", "role": "melee",
 		"tex": "res://data/sprites/grammar/mon_ghoul.svg", "shot": "none",
-		"hp": 7.0, "atk": 2.2, "range": 34.0, "interval": 0.8, "speed": 44.0,
+		"hp": 14.0, "atk": 2.6, "range": 34.0, "interval": 0.8, "speed": 44.0,
 	},
 	{
 		"id": "gargoyle", "name": "石像鬼", "role": "melee",
 		"tex": "res://data/sprites/grammar/mon_gargoyle.svg", "shot": "none",
-		"hp": 9.0, "atk": 2.6, "range": 36.0, "interval": 1.0, "speed": 40.0, "fly": true,
+		"hp": 17.0, "atk": 2.7, "range": 36.0, "interval": 1.0, "speed": 40.0, "fly": true,
 	},
 	{
 		"id": "necromancer", "name": "亡灵巫师", "role": "ranged",
 		"tex": "res://data/sprites/grammar/mon_necromancer.svg", "shot": "orb",
-		"hp": 7.0, "atk": 2.4, "range": 155.0, "interval": 1.5, "speed": 22.0,
+		"hp": 14.0, "atk": 2.4, "range": 155.0, "interval": 1.5, "speed": 22.0,
 	},
 	{
 		"id": "ogre", "name": "食人魔", "role": "elite",
 		"tex": "res://data/sprites/grammar/mon_ogre.svg", "shot": "none",
-		"hp": 32.0, "atk": 5.0, "range": 44.0, "interval": 1.5, "speed": 20.0,
+		"hp": 48.0, "atk": 4.6, "range": 44.0, "interval": 1.5, "speed": 20.0,
+	},
+	{
+		"id": "overlord", "name": "深渊领主", "role": "elite",
+		"tex": "res://data/sprites/grammar/mon_ogre.svg", "shot": "none",
+		"hp": 68.0, "atk": 5.5, "range": 48.0, "interval": 1.15, "speed": 26.0,
 	},
 ]
 

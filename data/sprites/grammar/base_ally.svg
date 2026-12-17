@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="250" viewBox="0 0 200 250">
+<defs>
+  <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#aab6c4"/><stop offset="1" stop-color="#5f6c7c"/></linearGradient>
+  <linearGradient id="stoneD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a97a8"/><stop offset="1" stop-color="#4a5666"/></linearGradient>
+  <linearGradient id="roof" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4c7fc4"/><stop offset="1" stop-color="#1f3f72"/></linearGradient>
+  <linearGradient id="banner" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f74c9"/><stop offset="1" stop-color="#1d3d75"/></linearGradient>
+</defs>
+<ellipse cx="100" cy="236" rx="86" ry="14" fill="#05090e" opacity="0.55"/>
+<!-- side towers -->
+<rect x="28" y="132" width="42" height="106" fill="url(#stoneD)" stroke="#2e3744" stroke-width="2"/>
+<path d="M20 136 L49 86 L78 136 Z" fill="url(#roof)" stroke="#162744" stroke-width="2"/>
+<rect x="130" y="132" width="42" height="106" fill="url(#stoneD)" stroke="#2e3744" stroke-width="2"/>
+<path d="M122 136 L151 86 L180 136 Z" fill="url(#roof)" stroke="#162744" stroke-width="2"/>
+<!-- central keep -->
+<rect x="62" y="104" width="76" height="134" fill="url(#stone)" stroke="#2e3744" stroke-width="2"/>
+<g fill="url(#stone)" stroke="#2e3744" stroke-width="1.6">
+  <rect x="62" y="94" width="12" height="14"/><rect x="80" y="94" width="12" height="14"/>
+  <rect x="98" y="94" width="12" height="14"/><rect x="116" y="94" width="12" height="14"/>
+</g>
+<rect x="78" y="58" width="44" height="58" fill="url(#stone)" stroke="#2e3744" stroke-width="2"/>
+<path d="M68 62 L100 12 L132 62 Z" fill="url(#roof)" stroke="#162744" stroke-width="2"/>
+<path d="M100 12 L100 2 L124 7 L100 13 Z" fill="#6fa8ff" stroke="#1b366a" stroke-width="1"/>
+<!-- gate -->
+<path d="M82 238 L82 196 Q100 174 118 196 L118 238 Z" fill="#2a1e16" stroke="#1a120d" stroke-width="2"/>
+<path d="M82 210 H118 M100 190 V238" stroke="#4e3a28" stroke-width="2" opacity="0.7"/>
+<!-- windows -->
+<g fill="#ffd27a" stroke="#5a421e" stroke-width="1">
+  <rect x="43" y="164" width="8" height="12"/><rect x="147" y="164" width="8" height="12"/>
+  <rect x="94" y="78" width="10" height="13"/>
+  <rect x="70" y="126" width="9" height="14"/><rect x="121" y="126" width="9" height="14"/>
+</g>
+<!-- banners -->
+<path d="M40 150 V196 L50 188 L60 196 V150 Z" fill="url(#banner)" stroke="#132a52" stroke-width="1.5"/>
+<path d="M140 150 V196 L150 188 L160 196 V150 Z" fill="url(#banner)" stroke="#132a52" stroke-width="1.5"/>
+<path d="M100 176 L104 186 L115 186 L106 192 L109 202 L100 196 L91 202 L94 192 L85 186 L96 186 Z" fill="#ffd76a" opacity="0.9"/>
+</svg>

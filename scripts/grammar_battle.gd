@@ -11,19 +11,36 @@ const ShotVisual := preload("res://scripts/shot_visual.gd")
 const BloodVisual := preload("res://scripts/blood_visual.gd")
 const LearnData := preload("res://scripts/learn_data.gd")
 const RouteData := preload("res://scripts/route_data.gd")
-const BG_TEX := preload("res://data/sprites/grammar/grammar_bg.svg")
+const BG_TEX := preload("res://data/sprites/grammar/grammar_bg_iso.svg")
+const ALLY_BASE_TEX := preload("res://data/sprites/grammar/base_ally_iso.svg")
+const ENEMY_BASE_TEX := preload("res://data/sprites/grammar/base_enemy_iso.svg")
 
-const FIELD_RECT := Rect2(0, 50, 1200, 510)
-const GATE_Y := 452.0
-const ALLY_SPAWN_Y := 444.0
-const MONSTER_SPAWN_Y := 72.0
+const FIELD_RECT := Rect2(192, 52, 816, 272)   # 可见战场（逻辑 1200×400 缩放 0.68）
+const FIELD_LOGICAL := Vector2(1200, 400)
+const FIELD_SCALE := 0.68
+const GATE_Y := 300.0
+const ALLY_SPAWN_Y := 300.0
+const MONSTER_SPAWN_Y := 170.0
 const MAX_GATE_HP := 100.0
-const SCALE_TOP := 0.72
-const SCALE_BOTTOM := 1.04
+const MAX_ENEMY_HP := 100.0
+const SCALE_TOP := 0.46
+const SCALE_BOTTOM := 0.68
+const ALLY_FRONT_X := 148.0
+const ENEMY_FRONT_X := 1052.0
+const LANE_Y_MIN := 140.0
+const LANE_Y_MAX := 352.0
+const ALLY_BASE_CENTER := Vector2(70, 316)
+const ENEMY_BASE_CENTER := Vector2(1130, 154)
+const ROAD_PTS := [Vector2(0, 330.0), Vector2(50, 320.4), Vector2(100, 310.9), Vector2(150, 301.8), Vector2(200, 293.0), Vector2(250, 284.5), Vector2(300, 276.2), Vector2(350, 268.3), Vector2(400, 260.6), Vector2(450, 253.3), Vector2(500, 246.2), Vector2(550, 239.3), Vector2(600, 232.6), Vector2(650, 225.8), Vector2(700, 218.7), Vector2(750, 211.6), Vector2(800, 204.3), Vector2(850, 196.8), Vector2(900, 189.3), Vector2(950, 181.6), Vector2(1000, 174.0), Vector2(1050, 166.2), Vector2(1100, 158.4), Vector2(1150, 150.6), Vector2(1200, 142.7)]
 const LEVEL_PASS_REQUIRED := 20
-const ANSWER_TIME_CHOICE := 12.0
-const ANSWER_TIME_FILL := 18.0
-const QUESTION_TIME_DIFF := {"easy": 0.92, "normal": 1.0, "hard": 1.15}
+## 目标答题节奏：简单 12 秒 / 普通 10 秒 / 困难 8 秒一题（选择题口径）
+const ANSWER_TIME_BASE := {"easy": 12.0, "normal": 10.0, "hard": 8.0}
+const ANSWER_TIME_FILL_FACTOR := 1.25
+# 各语法范围答题耗时系数（从句/非谓语更费时，交际用语更快）
+const SCOPE_TIME_FACTOR := {
+	"lexical": 1.0, "tense": 1.06, "sentence": 0.95,
+	"clause": 1.12, "special": 1.14,
+}
 
 var sfx
 var field_box: Control
@@ -37,6 +54,11 @@ var kills_label: Label
 var correct_label: Label
 var gate_hp_label: Label
 var gate_bar_fill: Panel
+var ally_base_hp_label: Label
+var ally_base_hp_fill: Panel
+var enemy_base_hp_label: Label
+var enemy_base_hp_fill: Panel
+var gameover_title_label: Label
 var back_btn: Button
 
 # 单位栏
@@ -53,6 +75,8 @@ var fill_input: LineEdit
 var fill_submit: Button
 var option_buttons: Array = []
 var q_feedback_label: Label
+var q_learning_label: Label
+var _answer_seq := 0
 
 # 弹窗
 var wrong_overlay: Control
@@ -78,6 +102,7 @@ var battle_over := false
 var allies: Array = []
 var enemies: Array = []
 var gate_hp := MAX_GATE_HP
+var enemy_hp := MAX_ENEMY_HP
 var wave := 0
 var kills := 0
 var correct_count := 0
@@ -92,7 +117,11 @@ var diff_speed := 1.0
 var diff_wave_gap := 1.0
 var diff_spawn_gap := 1.0
 var diff_first_wave := 0.85
+var diff_count_scale := 1.0
+var diff_gate_dmg := 1.0
 var _tex_cache: Dictionary = {}
+var _fog_layers: Array = []
+var _fx_time := 0.0
 # 关卡模式（从游戏路线 / 知识地图的章节页进入）：只考该知识点下的题目，答对 required 题通关
 var level_mode := false
 var level_scope := ""
@@ -147,41 +176,60 @@ func _ready() -> void:
 func _apply_difficulty_mods() -> void:
 	match difficulty:
 		"easy":
-			diff_hp = 0.85
-			diff_atk = 0.9
-			diff_speed = 0.9
-			diff_wave_gap = 1.5
-			diff_spawn_gap = 1.6
-			diff_first_wave = 1.2
+			diff_hp = 0.88
+			diff_atk = 0.88
+			diff_speed = 0.95
+			diff_wave_gap = 1.9
+			diff_spawn_gap = 0.55
+			diff_first_wave = 1.35
+			diff_count_scale = 0.8
+			diff_gate_dmg = 0.85
 		"hard":
-			diff_hp = 1.2
-			diff_atk = 1.15
-			diff_speed = 1.08
-			diff_wave_gap = 0.68
-			diff_spawn_gap = 0.7
-			diff_first_wave = 0.55
-		_:
 			diff_hp = 1.0
 			diff_atk = 1.0
-			diff_speed = 1.0
-			diff_wave_gap = 1.0
-			diff_spawn_gap = 1.05
+			diff_speed = 1.03
+			diff_wave_gap = 1.45
+			diff_spawn_gap = 0.46
 			diff_first_wave = 0.85
+			diff_count_scale = 0.9
+			diff_gate_dmg = 1.02
+		_:
+			diff_hp = 0.97
+			diff_atk = 0.97
+			diff_speed = 1.0
+			diff_wave_gap = 1.7
+			diff_spawn_gap = 0.48
+			diff_first_wave = 1.0
+			diff_count_scale = 0.85
+			diff_gate_dmg = 1.0
 
 
 ## 评估玩家读完并作答当前题型大约需要的时间（秒）。
 func _answer_time_seconds() -> float:
 	var unit: Dictionary = GrammarData.unit_by_id(selected_unit)
 	var is_fill := String(unit.get("qtype", "choice")) == "fill"
-	var base := ANSWER_TIME_FILL if is_fill else ANSWER_TIME_CHOICE
-	var mult: float = float(QUESTION_TIME_DIFF.get(difficulty, 1.0))
-	return base * mult
+	var base: float = float(ANSWER_TIME_BASE.get(difficulty, 10.0))
+	if is_fill:
+		base *= ANSWER_TIME_FILL_FACTOR
+	var scope_factor := 1.0
+	var unit_scope := String(unit.get("scope", ""))
+	if SCOPE_TIME_FACTOR.has(unit_scope):
+		scope_factor = float(SCOPE_TIME_FACTOR[unit_scope])
+	return base * scope_factor
 
 # ============================================================ UI 构建
 func _build_ui() -> void:
+	var backdrop := Panel.new()
+	backdrop.position = Vector2(0, 46)
+	backdrop.size = Vector2(1200, 278)
+	backdrop.add_theme_stylebox_override("panel", UIStyle.flat(Color("#0a1410"), 0, UIStyle.COL_BORDER, 0))
+	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(backdrop)
+
 	field_box = Control.new()
 	field_box.position = FIELD_RECT.position
-	field_box.size = FIELD_RECT.size
+	field_box.size = FIELD_LOGICAL
+	field_box.scale = Vector2(FIELD_SCALE, FIELD_SCALE)
 	field_box.clip_contents = true
 	field_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(field_box)
@@ -190,12 +238,33 @@ func _build_ui() -> void:
 	bg.texture = BG_TEX
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.stretch_mode = TextureRect.STRETCH_SCALE
-	bg.size = FIELD_RECT.size
+	bg.size = FIELD_LOGICAL
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	field_box.add_child(bg)
 
+	var base_size := Vector2(124, 96)
+	var ally_base := TextureRect.new()
+	ally_base.texture = ALLY_BASE_TEX
+	ally_base.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	ally_base.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	ally_base.position = ALLY_BASE_CENTER - Vector2(base_size.x * 0.5, base_size.y * 142.0 / 170.0)
+	ally_base.size = base_size
+	ally_base.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	field_box.add_child(ally_base)
+
+	var enemy_base := TextureRect.new()
+	enemy_base.texture = ENEMY_BASE_TEX
+	enemy_base.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	enemy_base.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	enemy_base.position = ENEMY_BASE_CENTER - Vector2(base_size.x * 0.5, base_size.y * 142.0 / 170.0)
+	enemy_base.size = base_size
+	enemy_base.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	field_box.add_child(enemy_base)
+
 	stage = Node2D.new()
 	field_box.add_child(stage)
+	_make_fog_layers()
+	_make_base_hp_ui()
 
 	_build_hud()
 	_build_bottom()
@@ -207,82 +276,164 @@ func _build_ui() -> void:
 func _build_hud() -> void:
 	var bar := Panel.new()
 	bar.position = Vector2(0, 0)
-	bar.size = Vector2(1200, 50)
+	bar.size = Vector2(1200, 46)
 	bar.add_theme_stylebox_override("panel", UIStyle.flat(Color("#0a1410"), 0, UIStyle.COL_BORDER, 0))
 	add_child(bar)
 
-	hud_title = Label.new()
-	hud_title.text = "语法保卫"
-	hud_title.position = Vector2(20, 9)
-	hud_title.add_theme_font_size_override("font_size", 22)
-	hud_title.add_theme_color_override("font_color", UIStyle.COL_ACCENT)
-	bar.add_child(hud_title)
-
-	hud_info = Label.new()
-	hud_info.position = Vector2(136, 14)
-	hud_info.add_theme_font_size_override("font_size", 14)
-	hud_info.add_theme_color_override("font_color", UIStyle.COL_MUTED)
-	bar.add_child(hud_info)
-
-	wave_label = Label.new()
-	wave_label.position = Vector2(300, 14)
-	wave_label.add_theme_font_size_override("font_size", 15)
-	wave_label.add_theme_color_override("font_color", UIStyle.COL_TEXT)
-	bar.add_child(wave_label)
-
-	kills_label = Label.new()
-	kills_label.position = Vector2(392, 14)
-	kills_label.add_theme_font_size_override("font_size", 15)
-	kills_label.add_theme_color_override("font_color", UIStyle.COL_TEXT)
-	bar.add_child(kills_label)
-
-	correct_label = Label.new()
-	correct_label.position = Vector2(486, 14)
-	correct_label.add_theme_font_size_override("font_size", 15)
-	correct_label.add_theme_color_override("font_color", UIStyle.COL_TEXT)
-	bar.add_child(correct_label)
-
-	var gate_tag := Label.new()
-	gate_tag.text = "城门"
-	gate_tag.position = Vector2(604, 14)
-	gate_tag.add_theme_font_size_override("font_size", 14)
-	gate_tag.add_theme_color_override("font_color", UIStyle.COL_MUTED)
-	bar.add_child(gate_tag)
-
-	var gate_bar_bg := Panel.new()
-	gate_bar_bg.position = Vector2(646, 16)
-	gate_bar_bg.size = Vector2(190, 16)
-	gate_bar_bg.add_theme_stylebox_override("panel", UIStyle.flat(Color("#1c2a22"), 8, UIStyle.COL_BORDER, 1))
-	bar.add_child(gate_bar_bg)
-
-	gate_bar_fill = Panel.new()
-	gate_bar_fill.position = Vector2(648, 18)
-	gate_bar_fill.size = Vector2(186, 12)
-	var fill_sb := UIStyle.flat(UIStyle.COL_ACCENT, 6)
-	gate_bar_fill.add_theme_stylebox_override("panel", fill_sb)
-	gate_bar_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	bar.add_child(gate_bar_fill)
-
-	gate_hp_label = Label.new()
-	gate_hp_label.position = Vector2(846, 13)
-	gate_hp_label.add_theme_font_size_override("font_size", 14)
-	gate_hp_label.add_theme_color_override("font_color", UIStyle.COL_TEXT)
-	bar.add_child(gate_hp_label)
-
 	back_btn = Button.new()
 	back_btn.text = "返回选择"
-	back_btn.position = Vector2(14, 520)
-	back_btn.size = Vector2(100, 30)
+	back_btn.position = Vector2(10, 7)
+	back_btn.size = Vector2(92, 32)
 	back_btn.focus_mode = Control.FOCUS_NONE
-	UIStyle.style_button(back_btn, UIStyle.COL_PANEL_LIGHT, Color("#2b4c3c"), Color("#132019"), UIStyle.COL_TEXT, 13, 5)
+	UIStyle.style_button(back_btn, UIStyle.COL_PANEL_LIGHT, Color("#2b4c3c"), Color("#132019"), UIStyle.COL_TEXT, 13, 6)
 	back_btn.pressed.connect(_on_back_pressed)
 	UIStyle.add_button_sfx(back_btn, sfx)
 	bar.add_child(back_btn)
 
+	hud_title = Label.new()
+	hud_title.text = "语法保卫"
+	hud_title.position = Vector2(112, 8)
+	hud_title.add_theme_font_size_override("font_size", 20)
+	hud_title.add_theme_color_override("font_color", UIStyle.COL_ACCENT)
+	bar.add_child(hud_title)
+
+	hud_info = Label.new()
+	hud_info.position = Vector2(212, 12)
+	hud_info.add_theme_font_size_override("font_size", 13)
+	hud_info.add_theme_color_override("font_color", UIStyle.COL_MUTED)
+	bar.add_child(hud_info)
+
+	wave_label = Label.new()
+	wave_label.position = Vector2(330, 12)
+	wave_label.add_theme_font_size_override("font_size", 14)
+	wave_label.add_theme_color_override("font_color", UIStyle.COL_TEXT)
+	bar.add_child(wave_label)
+
+	kills_label = Label.new()
+	kills_label.position = Vector2(398, 12)
+	kills_label.add_theme_font_size_override("font_size", 14)
+	kills_label.add_theme_color_override("font_color", UIStyle.COL_TEXT)
+	bar.add_child(kills_label)
+
+	correct_label = Label.new()
+	correct_label.position = Vector2(470, 12)
+	correct_label.add_theme_font_size_override("font_size", 14)
+	correct_label.add_theme_color_override("font_color", UIStyle.COL_TEXT)
+	bar.add_child(correct_label)
+
+	notes_btn = Button.new()
+	notes_btn.text = "过关秘籍"
+	notes_btn.position = Vector2(1028, 5)
+	notes_btn.size = Vector2(160, 36)
+	notes_btn.focus_mode = Control.FOCUS_NONE
+	notes_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	UIStyle.style_button(notes_btn, Color("#e7c46a"), Color("#f3d98a"), Color("#c7a550"), Color("#201a10"), 17, 9)
+	UIStyle.add_button_sfx(notes_btn, sfx)
+	notes_btn.pressed.connect(_on_notes_pressed)
+	bar.add_child(notes_btn)
+
+func _make_fog_layers() -> void:
+	var specs := [
+		{"y": 86, "h": 84, "alpha": 0.30, "speed": 0.22, "amp": 70.0, "phase": 0.0},
+		{"y": 236, "h": 96, "alpha": 0.24, "speed": 0.16, "amp": 90.0, "phase": 1.7},
+		{"y": 320, "h": 70, "alpha": 0.20, "speed": 0.28, "amp": 60.0, "phase": 3.1},
+	]
+	for sp in specs:
+		var grad := Gradient.new()
+		grad.offsets = PackedFloat32Array([0.0, 0.5, 1.0])
+		grad.colors = PackedColorArray([Color(0.75, 0.9, 0.82, 0.0), Color(0.75, 0.9, 0.82, 1.0), Color(0.75, 0.9, 0.82, 0.0)])
+		var gtex := GradientTexture2D.new()
+		gtex.gradient = grad
+		gtex.width = 256
+		gtex.height = 8
+		gtex.fill_from = Vector2(0, 0)
+		gtex.fill_to = Vector2(1, 0)
+		var band := TextureRect.new()
+		band.texture = gtex
+		band.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		band.stretch_mode = TextureRect.STRETCH_SCALE
+		band.position = Vector2(-120, float(sp["y"]))
+		band.size = Vector2(1440, float(sp["h"]))
+		band.modulate = Color(1, 1, 1, float(sp["alpha"]))
+		band.z_index = 3500
+		band.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		field_box.add_child(band)
+		_fog_layers.append({"node": band, "base": -120.0, "amp": float(sp["amp"]), "speed": float(sp["speed"]), "phase": float(sp["phase"])})
+
+func _make_base_hp_ui() -> void:
+	# 我方大本营血条（左上）
+	var ally_bg := Panel.new()
+	ally_bg.position = Vector2(536, 6)
+	ally_bg.size = Vector2(196, 34)
+	ally_bg.z_index = 3600
+	ally_bg.add_theme_stylebox_override("panel", UIStyle.flat(Color(0.04, 0.07, 0.06, 0.75), 8, UIStyle.COL_BORDER, 1))
+	ally_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(ally_bg)
+
+	ally_base_hp_label = Label.new()
+	ally_base_hp_label.position = Vector2(544, 11)
+	ally_base_hp_label.size = Vector2(108, 22)
+	ally_base_hp_label.add_theme_font_size_override("font_size", 12)
+	ally_base_hp_label.add_theme_color_override("font_color", UIStyle.COL_TEXT)
+	ally_base_hp_label.z_index = 3601
+	ally_base_hp_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(ally_base_hp_label)
+
+	var ally_bar_bg := Panel.new()
+	ally_bar_bg.position = Vector2(652, 18)
+	ally_bar_bg.size = Vector2(70, 12)
+	ally_bar_bg.z_index = 3601
+	ally_bar_bg.add_theme_stylebox_override("panel", UIStyle.flat(Color("#1c2a22"), 7, UIStyle.COL_BORDER, 1))
+	ally_bar_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(ally_bar_bg)
+
+	ally_base_hp_fill = Panel.new()
+	ally_base_hp_fill.position = Vector2(654, 20)
+	ally_base_hp_fill.size = Vector2(66, 8)
+	ally_base_hp_fill.z_index = 3602
+	ally_base_hp_fill.add_theme_stylebox_override("panel", UIStyle.flat(UIStyle.COL_ACCENT, 5))
+	ally_base_hp_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(ally_base_hp_fill)
+
+	# 敌方大本营血条（右上）
+	var enemy_bg := Panel.new()
+	enemy_bg.position = Vector2(742, 6)
+	enemy_bg.size = Vector2(196, 34)
+	enemy_bg.z_index = 3600
+	enemy_bg.add_theme_stylebox_override("panel", UIStyle.flat(Color(0.04, 0.07, 0.06, 0.75), 8, UIStyle.COL_BORDER, 1))
+	enemy_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(enemy_bg)
+
+	enemy_base_hp_label = Label.new()
+	enemy_base_hp_label.position = Vector2(750, 11)
+	enemy_base_hp_label.size = Vector2(108, 22)
+	enemy_base_hp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	enemy_base_hp_label.add_theme_font_size_override("font_size", 12)
+	enemy_base_hp_label.add_theme_color_override("font_color", UIStyle.COL_TEXT)
+	enemy_base_hp_label.z_index = 3601
+	enemy_base_hp_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(enemy_base_hp_label)
+
+	var enemy_bar_bg := Panel.new()
+	enemy_bar_bg.position = Vector2(860, 18)
+	enemy_bar_bg.size = Vector2(70, 12)
+	enemy_bar_bg.z_index = 3601
+	enemy_bar_bg.add_theme_stylebox_override("panel", UIStyle.flat(Color("#2a1717"), 7, UIStyle.COL_BORDER, 1))
+	enemy_bar_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(enemy_bar_bg)
+
+	enemy_base_hp_fill = Panel.new()
+	enemy_base_hp_fill.position = Vector2(862, 20)
+	enemy_base_hp_fill.size = Vector2(66, 8)
+	enemy_base_hp_fill.z_index = 3602
+	enemy_base_hp_fill.add_theme_stylebox_override("panel", UIStyle.flat(Color("#ff6b5a"), 5))
+	enemy_base_hp_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(enemy_base_hp_fill)
+
 func _build_bottom() -> void:
 	var bg_strip := Panel.new()
-	bg_strip.position = Vector2(0, 560)
-	bg_strip.size = Vector2(1200, 200)
+	bg_strip.position = Vector2(0, 330)
+	bg_strip.size = Vector2(1200, 430)
 	bg_strip.add_theme_stylebox_override("panel", UIStyle.flat(Color("#0b1511"), 0, UIStyle.COL_BORDER, 0))
 	bg_strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg_strip)
@@ -292,10 +443,32 @@ func _build_bottom() -> void:
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(panel)
 
+	var tip := Label.new()
+	tip.text = "答对一题\n派出 1 个\n兵种进攻\n答错 1 题\n敌方精英+1\n\n大本营血量\n先归零者败"
+	tip.position = Vector2(14, 70)
+	tip.size = Vector2(96, 190)
+	tip.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	tip.add_theme_font_size_override("font_size", 12)
+	tip.add_theme_color_override("font_color", UIStyle.COL_MUTED)
+	panel.add_child(tip)
+
+	var preview_btn := Button.new()
+	preview_btn.text = "3D 预览"
+	preview_btn.position = Vector2(14, 272)
+	preview_btn.size = Vector2(96, 30)
+	UIStyle.style_button(preview_btn, Color("#3f3a22"), Color("#5a5230"), Color("#2a2716"), Color("#f0d58a"), 13, 8)
+	UIStyle.add_button_anim(preview_btn)
+	UIStyle.add_button_sfx(preview_btn, sfx, "click")
+	preview_btn.pressed.connect(_on_preview_3d_pressed)
+	preview_btn.tooltip_text = "打开 3D 战场原型（45° 俯视 / 实时阴影 / 2.5D 立牌占位）"
+	panel.add_child(preview_btn)
+
 	unit_bar_title = Label.new()
-	unit_bar_title.text = ("关卡模式：兵种已锁定 · 在本知识点答对 %d 题通关" % level_required) if level_mode else "出兵兵种（点击切换 · 答对一题派出 1 个）"
-	unit_bar_title.position = Vector2(16, 568)
-	unit_bar_title.add_theme_font_size_override("font_size", 13)
+	unit_bar_title.text = ("兵种锁定" if level_mode else "出兵兵种")
+	unit_bar_title.position = Vector2(1054, 48)
+	unit_bar_title.size = Vector2(130, 16)
+	unit_bar_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	unit_bar_title.add_theme_font_size_override("font_size", 11)
 	unit_bar_title.add_theme_color_override("font_color", UIStyle.COL_MUTED)
 	panel.add_child(unit_bar_title)
 
@@ -303,112 +476,117 @@ func _build_bottom() -> void:
 	for u in GrammarData.UNITS:
 		var uid := String(u["id"])
 		var btn := Button.new()
-		btn.position = Vector2(16 + idx * 116, 590)
-		btn.size = Vector2(110, 152)
-		btn.custom_minimum_size = Vector2(110, 152)
+		btn.position = Vector2(1054, 64 + idx * 52)
+		btn.size = Vector2(130, 50)
+		btn.custom_minimum_size = Vector2(130, 50)
 		btn.focus_mode = Control.FOCUS_NONE
 		btn.text = ""
-		UIStyle.style_button(btn, Color("#1a2a22"), Color("#2c4a3a"), Color("#122018"), UIStyle.COL_TEXT, 15, 12)
+		UIStyle.style_button(btn, Color("#1a2a22"), Color("#2c4a3a"), Color("#122018"), UIStyle.COL_TEXT, 13, 8)
 		btn.pressed.connect(_on_unit_pressed.bind(uid))
 		UIStyle.add_button_sfx(btn, sfx)
 		panel.add_child(btn)
 		unit_buttons[uid] = btn
 
-		var vb := VBoxContainer.new()
-		vb.position = Vector2(5, 5)
-		vb.size = Vector2(100, 142)
-		vb.add_theme_constant_override("separation", 2)
-		vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		btn.add_child(vb)
-
 		var icon := TextureRect.new()
 		icon.texture = _get_tex(String(u["back"]))
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		icon.custom_minimum_size = Vector2(0, 60)
+		icon.position = Vector2(4, 5)
+		icon.size = Vector2(32, 38)
 		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		vb.add_child(icon)
+		btn.add_child(icon)
 
 		var nm := Label.new()
 		nm.text = String(u["name"])
-		nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		nm.add_theme_font_size_override("font_size", 16)
+		nm.position = Vector2(40, 4)
+		nm.size = Vector2(86, 20)
+		nm.add_theme_font_size_override("font_size", 13)
 		nm.add_theme_color_override("font_color", UIStyle.COL_TEXT)
 		nm.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		vb.add_child(nm)
+		btn.add_child(nm)
 
 		var role := Label.new()
-		role.text = "%s · %s" % [String(u["role"]), "选择" if String(u["qtype"]) == "choice" else "填空"]
-		role.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		role.add_theme_font_size_override("font_size", 11)
+		role.text = "%s·%s" % [String(u["role"]), "选" if String(u["qtype"]) == "choice" else "填"]
+		role.position = Vector2(40, 25)
+		role.size = Vector2(86, 18)
+		role.add_theme_font_size_override("font_size", 9)
 		role.add_theme_color_override("font_color", UIStyle.COL_ACCENT)
 		role.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		vb.add_child(role)
+		btn.add_child(role)
 
-		var hint := Label.new()
-		hint.text = String(u["hint"])
-		hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		hint.add_theme_font_size_override("font_size", 10)
-		hint.add_theme_color_override("font_color", UIStyle.COL_MUTED)
-		hint.custom_minimum_size = Vector2(0, 28)
-		hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		vb.add_child(hint)
+		btn.tooltip_text = String(u["hint"])
 		idx += 1
 
 	q_panel = Panel.new()
-	q_panel.position = Vector2(602, 530)
-	q_panel.size = Vector2(582, 220)
+	q_panel.position = Vector2(16, 334)
+	q_panel.size = Vector2(1168, 420)
 	q_panel.add_theme_stylebox_override("panel", UIStyle.flat(UIStyle.COL_PANEL, 14, UIStyle.COL_BORDER, 1))
 	panel.add_child(q_panel)
 
 	q_topic_label = Label.new()
-	q_topic_label.position = Vector2(16, 8)
-	q_topic_label.add_theme_font_size_override("font_size", 14)
+	q_topic_label.position = Vector2(22, 10)
+	q_topic_label.size = Vector2(660, 26)
+	q_topic_label.add_theme_font_size_override("font_size", 18)
 	q_topic_label.add_theme_color_override("font_color", UIStyle.COL_ACCENT)
 	q_panel.add_child(q_topic_label)
 
 	q_meta_label = Label.new()
-	q_meta_label.position = Vector2(300, 9)
-	q_meta_label.size = Vector2(156, 20)
+	q_meta_label.position = Vector2(680, 12)
+	q_meta_label.size = Vector2(464, 22)
 	q_meta_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	q_meta_label.add_theme_font_size_override("font_size", 12)
 	q_meta_label.add_theme_color_override("font_color", UIStyle.COL_MUTED)
 	q_panel.add_child(q_meta_label)
-	notes_btn = Button.new()
-	notes_btn.text = "过关秘籍"
-	notes_btn.position = Vector2(464, 5)
-	notes_btn.size = Vector2(106, 28)
-	notes_btn.focus_mode = Control.FOCUS_NONE
-	notes_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	UIStyle.style_button(notes_btn, Color("#243a30"), Color("#335345"), Color("#18271f"), UIStyle.COL_ACCENT, 13, 8)
-	UIStyle.add_button_sfx(notes_btn, sfx)
-	notes_btn.pressed.connect(_on_notes_pressed)
-	q_panel.add_child(notes_btn)
 
 	q_stem_label = Label.new()
-	q_stem_label.position = Vector2(16, 32)
-	q_stem_label.size = Vector2(550, 54)
+	q_stem_label.position = Vector2(22, 46)
+	q_stem_label.size = Vector2(1124, 92)
 	q_stem_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	q_stem_label.add_theme_font_size_override("font_size", 17)
+	q_stem_label.add_theme_font_size_override("font_size", 24)
 	q_stem_label.add_theme_color_override("font_color", UIStyle.COL_TEXT)
 	q_stem_label.clip_text = true
 	q_panel.add_child(q_stem_label)
 
 	answer_area = Control.new()
-	answer_area.position = Vector2(16, 90)
-	answer_area.size = Vector2(550, 118)
+	answer_area.position = Vector2(22, 142)
+	answer_area.size = Vector2(1124, 164)
 	answer_area.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	q_panel.add_child(answer_area)
 
 	q_feedback_label = Label.new()
-	q_feedback_label.position = Vector2(16, 8)
-	q_feedback_label.size = Vector2(550, 22)
-	q_feedback_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	q_feedback_label.add_theme_font_size_override("font_size", 14)
+	q_feedback_label.position = Vector2(22, 308)
+	q_feedback_label.size = Vector2(1124, 30)
+	q_feedback_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	q_feedback_label.add_theme_font_size_override("font_size", 16)
 	q_feedback_label.add_theme_color_override("font_color", UIStyle.COL_ACCENT)
+	q_feedback_label.clip_text = true
 	q_feedback_label.modulate = Color(1, 1, 1, 0)
 	q_panel.add_child(q_feedback_label)
+
+	var learn_box := Panel.new()
+	learn_box.position = Vector2(12, 348)
+	learn_box.size = Vector2(1144, 62)
+	learn_box.add_theme_stylebox_override("panel", UIStyle.flat(Color("#0e1a15"), 10, UIStyle.COL_BORDER, 1))
+	learn_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	q_panel.add_child(learn_box)
+
+	var learn_tag := Label.new()
+	learn_tag.text = "学习提示"
+	learn_tag.position = Vector2(14, 8)
+	learn_tag.size = Vector2(72, 18)
+	learn_tag.add_theme_font_size_override("font_size", 12)
+	learn_tag.add_theme_color_override("font_color", UIStyle.COL_GOLD)
+	learn_box.add_child(learn_tag)
+
+	q_learning_label = Label.new()
+	q_learning_label.position = Vector2(90, 4)
+	q_learning_label.size = Vector2(1040, 52)
+	q_learning_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	q_learning_label.clip_text = true
+	q_learning_label.add_theme_font_size_override("font_size", 13)
+	q_learning_label.add_theme_color_override("font_color", UIStyle.COL_MUTED)
+	q_learning_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	learn_box.add_child(q_learning_label)
 
 func _build_wrong_modal() -> void:
 	wrong_overlay = Control.new()
@@ -486,6 +664,7 @@ func _build_gameover_modal() -> void:
 	gameover_overlay.add_child(panel)
 
 	var title := Label.new()
+	gameover_title_label = title
 	title.text = "防线失守"
 	title.position = Vector2(30, 26)
 	title.size = Vector2(540, 44)
@@ -653,6 +832,9 @@ func _refresh_notes(q: Dictionary) -> void:
 	else:
 		notes_data = {}
 
+func _on_preview_3d_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/grammar_battle_3d.tscn")
+
 func _on_notes_pressed() -> void:
 	if notes_overlay.visible or notes_data.is_empty():
 		return
@@ -686,11 +868,18 @@ func _update_hud() -> void:
 	wave_label.text = "第 %d 波" % wave
 	kills_label.text = "击杀 %d" % kills
 	correct_label.text = "答对 %d" % correct_count
-	gate_hp_label.text = "%d / %d" % [int(ceil(gate_hp)), int(MAX_GATE_HP)]
-	var ratio := clampf(gate_hp / MAX_GATE_HP, 0.0, 1.0)
-	gate_bar_fill.size.x = maxf(0.0, 186.0 * ratio)
-	var col := UIStyle.COL_ACCENT if ratio > 0.5 else (UIStyle.COL_GOLD if ratio > 0.25 else UIStyle.COL_DANGER)
-	gate_bar_fill.add_theme_stylebox_override("panel", UIStyle.flat(col, 6))
+	if ally_base_hp_fill != null:
+		var ratio := clampf(gate_hp / MAX_GATE_HP, 0.0, 1.0)
+		ally_base_hp_fill.size.x = maxf(0.0, 66.0 * ratio)
+		var acol := UIStyle.COL_ACCENT if ratio > 0.5 else (UIStyle.COL_GOLD if ratio > 0.25 else UIStyle.COL_DANGER)
+		ally_base_hp_fill.add_theme_stylebox_override("panel", UIStyle.flat(acol, 5))
+		ally_base_hp_label.text = "我方 %d/%d" % [int(ceil(gate_hp)), int(MAX_GATE_HP)]
+	if enemy_base_hp_fill != null:
+		var eratio := clampf(enemy_hp / MAX_ENEMY_HP, 0.0, 1.0)
+		enemy_base_hp_fill.size.x = maxf(0.0, 66.0 * eratio)
+		var ecol := Color("#ff6b5a") if eratio > 0.3 else UIStyle.COL_DANGER
+		enemy_base_hp_fill.add_theme_stylebox_override("panel", UIStyle.flat(ecol, 5))
+		enemy_base_hp_label.text = "敌方 %d/%d" % [int(ceil(enemy_hp)), int(MAX_ENEMY_HP)]
 
 func _update_unit_buttons() -> void:
 	for u in GrammarData.UNITS:
@@ -720,7 +909,10 @@ func _update_unit_buttons() -> void:
 func _load_question() -> void:
 	if battle_over:
 		return
+	_answer_seq += 1
 	q_answered = false
+	if q_feedback_label != null:
+		q_feedback_label.modulate = Color(1, 1, 1, 0)
 	var unit := GrammarData.unit_by_id(selected_unit)
 	if unit.is_empty():
 		return
@@ -747,6 +939,7 @@ func _load_question() -> void:
 		q_meta_label.text = "%s · %s派出%s" % ["选择题" if String(unit["qtype"]) == "choice" else "填空题", ("错题复习 · " if is_review else ""), String(unit["name"])]
 	q_stem_label.text = String(q.get("stem", ""))
 	_refresh_notes(q)
+	_update_learning_strip(q)
 	for c in answer_area.get_children():
 		c.queue_free()
 	option_buttons.clear()
@@ -761,19 +954,21 @@ func _build_choice_area(q: Dictionary) -> void:
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.position = Vector2.ZERO
-	grid.size = Vector2(550, 88)
-	grid.add_theme_constant_override("h_separation", 8)
-	grid.add_theme_constant_override("v_separation", 6)
+	grid.size = Vector2(1124, 150)
+	grid.add_theme_constant_override("h_separation", 12)
+	grid.add_theme_constant_override("v_separation", 10)
 	answer_area.add_child(grid)
 	var opts: Array = q.get("options", [])
 	for i in opts.size():
+		var opt_text := String(opts[i])
+		var long_opt := opt_text.length() > 18
 		var btn := Button.new()
-		btn.text = "%s. %s" % [String.chr(65 + i), String(opts[i])]
-		btn.custom_minimum_size = Vector2(270, 39)
+		btn.text = "%s. %s" % [String.chr(65 + i), opt_text]
+		btn.custom_minimum_size = Vector2(554, 68 if not long_opt else 56)
 		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		btn.focus_mode = Control.FOCUS_NONE
 		btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		UIStyle.style_button(btn, Color("#1f3a2d"), Color("#2c5541"), Color("#152820"), UIStyle.COL_TEXT, 14, 8)
+		UIStyle.style_button(btn, Color("#1f3a2d"), Color("#2c5541"), Color("#152820"), UIStyle.COL_TEXT, 22 if not long_opt else 18, 10)
 		btn.pressed.connect(_on_option_pressed.bind(i))
 		UIStyle.add_button_sfx(btn, sfx)
 		grid.add_child(btn)
@@ -781,15 +976,15 @@ func _build_choice_area(q: Dictionary) -> void:
 
 func _build_fill_area() -> void:
 	var hb := HBoxContainer.new()
-	hb.position = Vector2(0, 12)
-	hb.size = Vector2(550, 46)
-	hb.add_theme_constant_override("separation", 10)
+	hb.position = Vector2(0, 26)
+	hb.size = Vector2(1124, 72)
+	hb.add_theme_constant_override("separation", 12)
 	answer_area.add_child(hb)
 	fill_input = LineEdit.new()
 	fill_input.placeholder_text = "输入答案，回车提交"
-	fill_input.custom_minimum_size = Vector2(0, 44)
+	fill_input.custom_minimum_size = Vector2(0, 72)
 	fill_input.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	fill_input.add_theme_font_size_override("font_size", 18)
+	fill_input.add_theme_font_size_override("font_size", 28)
 	fill_input.add_theme_stylebox_override("normal", UIStyle.flat(Color("#0e1a15"), 10, UIStyle.COL_BORDER, 1))
 	fill_input.add_theme_stylebox_override("focus", UIStyle.flat(Color("#0e1a15"), 10, UIStyle.COL_ACCENT, 2))
 	fill_input.add_theme_color_override("font_color", UIStyle.COL_TEXT)
@@ -798,9 +993,9 @@ func _build_fill_area() -> void:
 	hb.add_child(fill_input)
 	fill_submit = Button.new()
 	fill_submit.text = "提交"
-	fill_submit.custom_minimum_size = Vector2(96, 44)
+	fill_submit.custom_minimum_size = Vector2(140, 72)
 	fill_submit.focus_mode = Control.FOCUS_NONE
-	UIStyle.style_button(fill_submit, UIStyle.COL_ACCENT, Color("#b4f27d"), Color("#7cc24c"), Color("#10231b"), 18, 9)
+	UIStyle.style_button(fill_submit, UIStyle.COL_ACCENT, Color("#b4f27d"), Color("#7cc24c"), Color("#10231b"), 22, 10)
 	fill_submit.pressed.connect(_on_fill_submit_pressed)
 	UIStyle.add_button_sfx(fill_submit, sfx)
 	hb.add_child(fill_submit)
@@ -833,6 +1028,33 @@ func _submit_fill(text: String) -> void:
 	var ok := GrammarData.is_answer_correct(current_q, text)
 	_handle_answer(ok)
 
+func _show_feedback(text: String) -> void:
+	if q_feedback_label == null:
+		return
+	q_feedback_label.text = text
+	q_feedback_label.modulate = Color(1, 1, 1, 1)
+
+func _update_learning_strip(q: Dictionary) -> void:
+	if q_learning_label == null:
+		return
+	var title := String(notes_data.get("title", ""))
+	if title == "":
+		title = GrammarData.scope_title(String(q.get("scope", "")))
+	var tip := String(notes_data.get("tip", ""))
+	var mastery := {}
+	if level_mode and not level_topic_filter.is_empty():
+		mastery = LearnData.grammar_mastery_topics(level_topic_filter)
+	else:
+		mastery = LearnData.grammar_mastery(String(q.get("topic", "")))
+	var head := "%s · 掌握：%s（%d%%）" % [title, String(mastery.get("level_label", "未接触")), int(mastery.get("score", 0))]
+	if tip != "":
+		tip = tip.replace("\n", " ")
+		if tip.length() > 86:
+			tip = tip.substr(0, 86) + "…"
+		q_learning_label.text = "%s\n%s" % [head, tip]
+	else:
+		q_learning_label.text = head
+
 func _handle_answer(ok: bool) -> void:
 	LearnData.record_grammar(current_q, ok)
 	if ok:
@@ -840,6 +1062,7 @@ func _handle_answer(ok: bool) -> void:
 		_update_hud()
 		sfx.play("correct", 0.04)
 		_spawn_ally(selected_unit)
+		_show_feedback("✔ 正确！解析：%s" % String(current_q.get("explain", "")))
 		UIStyle.pulse(q_panel, 1.012, 0.16)
 		if level_mode:
 			level_progress += 1
@@ -850,11 +1073,21 @@ func _handle_answer(ok: bool) -> void:
 	else:
 		wrong_count += 1
 		sfx.play("wrong", 0.04)
+		_spawn_wrong_elite()
 		_show_wrong_modal()
 
+func _spawn_wrong_elite() -> void:
+	var sx := ENEMY_FRONT_X + randf_range(8.0, 20.0)
+	var cfg := {"id": "overlord", "x": sx, "y": _road_y(sx) + randf_range(-12.0, 12.0)}
+	_spawn_enemy(cfg)
+	_spawn_fx(Vector2(sx, float(cfg["y"])), "spawn", Color("#ff7b6b"), 0.55)
+	_popup_text("敌方精英：深渊领主！", Vector2(sx - 90.0, float(cfg["y"]) - 52.0), Color("#ff8a72"))
+	sfx.play("spawn", 0.08)
+
 func _after_correct() -> void:
-	await get_tree().create_timer(0.22).timeout
-	if battle_over or explaining:
+	var seq := _answer_seq
+	await get_tree().create_timer(1.6).timeout
+	if battle_over or explaining or seq != _answer_seq:
 		return
 	_load_question()
 
@@ -893,8 +1126,16 @@ func _on_unit_pressed(uid: String) -> void:
 	_load_question()
 
 # ============================================================ 单位生成与战斗
+func _road_y(x: float) -> float:
+	var cx := clampf(x, 0.0, 1200.0)
+	var fi := cx / 50.0
+	var i := int(fi)
+	if i >= ROAD_PTS.size() - 1:
+		return ROAD_PTS[ROAD_PTS.size() - 1].y
+	return lerpf(ROAD_PTS[i].y, ROAD_PTS[i + 1].y, fi - float(i))
+
 func _depth_scale(y: float) -> float:
-	var t := clampf((y - 70.0) / (GATE_Y - 70.0), 0.0, 1.0)
+	var t := clampf((y - LANE_Y_MIN) / (LANE_Y_MAX - LANE_Y_MIN), 0.0, 1.0)
 	return lerpf(SCALE_TOP, SCALE_BOTTOM, t)
 
 func _make_visual(tex_path: String, body_size: Vector2, is_ally: bool, hp: float, flying: bool) -> Node2D:
@@ -917,11 +1158,15 @@ func _make_ally(unit_id: String) -> Dictionary:
 		"hp": hp, "max_hp": hp, "atk": float(u.get("atk", 0.0)), "range": float(u.get("range", 42.0)),
 		"interval": float(u.get("interval", 1.0)), "speed": float(u.get("speed", 44.0)),
 		"shot": "", "cooldown": randf_range(0.15, 0.6), "skill": u, "dying": false,
-		"pos": Vector2(randf_range(340.0, 860.0), ALLY_SPAWN_Y + randf_range(-8.0, 4.0)),
+		"pos": Vector2(ALLY_FRONT_X - randf_range(0.0, 16.0), _road_y(ALLY_FRONT_X) + randf_range(-16.0, 16.0)),
+		"lane": randf_range(-16.0, 16.0),
 		"atk_mult": 1.0, "debuff_t": 0.0, "dot_t": 0.0, "dot_dps": 0.0,
 		"body": Vector2(54, 68), "flying": false, "node": null, "seed": randf() * TAU,
 	}
-	e["node"] = _make_visual(String(u.get("tex", u.get("back", ""))), e["body"], true, hp, false)
+	var ally_tex := String(u.get("tex", u.get("back", ""))).replace("_back", "_side")
+	if not ResourceLoader.exists(ally_tex):
+		ally_tex = String(u.get("tex", u.get("back", "")))
+	e["node"] = _make_visual(ally_tex, e["body"], true, hp, false)
 	return e
 
 func _make_enemy(cfg: Dictionary) -> Dictionary:
@@ -934,6 +1179,7 @@ func _make_enemy(cfg: Dictionary) -> Dictionary:
 	if base.is_empty():
 		base = GrammarData.MONSTERS[0]
 	var hp := float(base.get("hp", 8.0)) * diff_hp * (1.0 + 0.06 * float(max(0, wave - 1)))
+	var is_elite := mid == "overlord"
 	var e := {
 		"side": "enemy", "id": mid, "name": String(base.get("name", mid)),
 		"role": String(base.get("role", "melee")), "role_key": String(base.get("role", "melee")),
@@ -941,15 +1187,17 @@ func _make_enemy(cfg: Dictionary) -> Dictionary:
 		"range": float(base.get("range", 38.0)), "interval": float(base.get("interval", 1.1)),
 		"speed": float(base.get("speed", 28.0)) * diff_speed, "shot": String(base.get("shot", "none")),
 		"cooldown": randf_range(0.2, 0.9), "skill": base, "dying": false,
-		"pos": Vector2(float(cfg.get("x", 600.0)), float(cfg.get("y", MONSTER_SPAWN_Y))),
+		"pos": Vector2(float(cfg.get("x", ENEMY_FRONT_X + 14.0)), float(cfg.get("y", _road_y(float(cfg.get("x", ENEMY_FRONT_X + 14.0))) + randf_range(-16.0, 16.0)))),
+		"lane": randf_range(-16.0, 16.0),
 		"atk_mult": 1.0, "debuff_t": 0.0, "dot_t": 0.0, "dot_dps": 0.0,
-		"body": Vector2(70, 70) if mid == "ogre" else Vector2(58, 58),
+		"body": Vector2(84, 84) if is_elite else (Vector2(70, 70) if mid == "ogre" else Vector2(58, 58)),
 		"flying": bool(base.get("fly", false)), "node": null, "seed": randf() * TAU,
 	}
 	e["node"] = _make_visual(String(base.get("tex", "")), e["body"], false, hp, e["flying"])
 	e["node"].modulate = Color(1, 1, 1, 0)
+	var target_mod := Color(1.0, 0.80, 0.68) if is_elite else Color.WHITE
 	var tw := create_tween()
-	tw.tween_property(e["node"], "modulate", Color.WHITE, 0.25)
+	tw.tween_property(e["node"], "modulate", target_mod, 0.25)
 	return e
 
 func _spawn_ally(unit_id: String) -> void:
@@ -971,9 +1219,9 @@ func _update_waves(delta: float) -> void:
 		if spawn_timer <= 0.0:
 			var cfg: Dictionary = spawn_queue.pop_front()
 			_spawn_enemy(cfg)
-			spawn_timer = diff_spawn_gap
+			spawn_timer = _answer_time_seconds() * diff_spawn_gap
 			if spawn_queue.is_empty():
-				wave_timer = maxf(6.0, _answer_time_seconds() * diff_wave_gap)
+				wave_timer = maxf(8.0, _answer_time_seconds() * diff_wave_gap)
 		return
 	wave_timer -= delta
 	if wave_timer <= 0.0:
@@ -982,9 +1230,10 @@ func _update_waves(delta: float) -> void:
 func _start_wave() -> void:
 	wave += 1
 	_update_hud()
-	var count := 2 + int(float(wave) * 0.5)
+	var base_count := mini(6, 1 + int(float(wave) / 2.0))
+	var count := clampi(int(round(float(base_count) * diff_count_scale)), 1, 7)
 	if wave % 3 == 0:
-		count += 1
+		count = mini(7, count + 1)
 	var kinds := ["grunt", "grunt", "troll", "ghoul", "ghoul", "gargoyle", "necromancer"]
 	spawn_queue.clear()
 	for i in count:
@@ -993,15 +1242,20 @@ func _start_wave() -> void:
 			mid = "ogre"
 		elif wave >= 5 and randf() < 0.08:
 			mid = "ogre"
-		var x := 70.0 + 1060.0 * (float(i) + randf_range(0.15, 0.85)) / float(count)
+		var sx := ENEMY_FRONT_X + randf_range(6.0, 22.0)
 		spawn_queue.append({
 			"id": mid,
-			"x": clampf(x + randf_range(-30.0, 30.0), 50.0, 1150.0),
-			"y": randf_range(58.0, 108.0),
+			"x": sx,
+			"y": _road_y(sx) + randf_range(-14.0, 14.0),
 		})
-	spawn_timer = 0.25
+	spawn_timer = 0.35
 
 func _process(delta: float) -> void:
+	_fx_time += delta
+	for f in _fog_layers:
+		var fn: TextureRect = f["node"]
+		if is_instance_valid(fn):
+			fn.position.x = float(f["base"]) + sin(_fx_time * float(f["speed"]) + float(f["phase"])) * float(f["amp"])
 	if battle_over:
 		return
 	if paused or explaining:
@@ -1082,7 +1336,9 @@ func _move_toward(e: Dictionary, target_pos: Vector2, speed_mult: float, delta: 
 		return
 	var step := float(e["speed"]) * speed_mult * delta
 	e["pos"] = e["pos"] + dir / dist * minf(step, dist)
-	e["pos"] = Vector2(clampf(e["pos"].x, 36.0, 1164.0), clampf(e["pos"].y, 56.0, GATE_Y))
+	var nx := clampf(float(e["pos"].x), ALLY_FRONT_X - 24.0, ENEMY_FRONT_X + 24.0)
+	var ry := _road_y(nx)
+	e["pos"] = Vector2(nx, clampf(float(e["pos"].y), ry - 26.0, ry + 26.0))
 
 func _update_ally(e: Dictionary, delta: float) -> void:
 	e["cooldown"] = maxf(0.0, float(e["cooldown"]) - delta)
@@ -1095,23 +1351,29 @@ func _update_ally(e: Dictionary, delta: float) -> void:
 		elif not enemy.is_empty() and float(e["cooldown"]) <= 0.0 and e["pos"].distance_to(enemy["pos"]) <= float(e["range"]) * 0.85:
 			_ally_attack(e, enemy)
 			e["cooldown"] = float(e["interval"])
-		if not enemy.is_empty():
-			var d: float = e["pos"].distance_to(enemy["pos"])
-			if d > float(e["range"]) * 0.85:
-				_move_toward(e, enemy["pos"], 0.85, delta)
-			elif not hurt.is_empty():
+		if not hurt.is_empty():
+			if e["pos"].distance_to(hurt["pos"]) > float(e["range"]) * 0.6:
 				_move_toward(e, hurt["pos"], 0.8, delta)
-		elif e["pos"].y > 190.0:
-			e["pos"] = e["pos"] + Vector2(0, -float(e["speed"]) * 0.55 * delta)
+		elif not enemy.is_empty():
+			if e["pos"].distance_to(enemy["pos"]) > float(e["range"]) * 0.85:
+				_move_toward(e, enemy["pos"], 0.85, delta)
+		elif e["pos"].x < ENEMY_FRONT_X:
+			_move_toward(e, Vector2(ENEMY_FRONT_X, _road_y(ENEMY_FRONT_X) + float(e.get("lane", 0.0))), 0.85, delta)
+		elif float(e["cooldown"]) <= 0.0:
+			_attack_enemy_base(e)
+			e["cooldown"] = float(e["interval"])
 		return
 	var enemy := _nearest_enemy(e["pos"])
 	if enemy.is_empty():
-		if e["pos"].y > 170.0:
-			e["pos"] = e["pos"] + Vector2(0, -float(e["speed"]) * 0.6 * delta)
+		if e["pos"].x < ENEMY_FRONT_X:
+			_move_toward(e, Vector2(ENEMY_FRONT_X, _road_y(ENEMY_FRONT_X) + float(e.get("lane", 0.0))), 1.0, delta)
+		elif float(e["cooldown"]) <= 0.0:
+			_attack_enemy_base(e)
+			e["cooldown"] = float(e["interval"])
 		return
 	var d: float = e["pos"].distance_to(enemy["pos"])
 	if d > float(e["range"]):
-		var bias := Vector2(sin(float(e["seed"]) * 2.1), cos(float(e["seed"]) * 1.7)) * 14.0
+		var bias := Vector2(sin(float(e["seed"]) * 2.1), cos(float(e["seed"]) * 1.7)) * 12.0
 		_move_toward(e, enemy["pos"] + bias, 1.0, delta)
 	elif float(e["cooldown"]) <= 0.0:
 		_ally_attack(e, enemy)
@@ -1129,8 +1391,8 @@ func _update_enemy(e: Dictionary, delta: float) -> void:
 			_enemy_attack(e, ally)
 			e["cooldown"] = float(e["interval"])
 		return
-	if e["pos"].y < GATE_Y:
-		e["pos"] = e["pos"] + Vector2(0, float(e["speed"]) * delta)
+	if e["pos"].x > ALLY_FRONT_X:
+		_move_toward(e, Vector2(ALLY_FRONT_X, _road_y(ALLY_FRONT_X) + float(e.get("lane", 0.0))), 1.0, delta)
 	elif float(e["cooldown"]) <= 0.0:
 		_attack_gate(e)
 		e["cooldown"] = float(e["interval"]) * 1.25
@@ -1151,8 +1413,10 @@ func _resolve_overlap() -> void:
 				var min_d := 34.0
 				if d < min_d and d > 0.01:
 					var push: Vector2 = diff / d * (min_d - d) * 0.5
-					group[i]["pos"] = Vector2(clampf(a.x - push.x, 36.0, 1164.0), clampf(a.y - push.y, 56.0, GATE_Y))
-					group[j]["pos"] = Vector2(clampf(b.x + push.x, 36.0, 1164.0), clampf(b.y + push.y, 56.0, GATE_Y))
+					var ax := clampf(a.x - push.x, ALLY_FRONT_X - 24.0, ENEMY_FRONT_X + 24.0)
+					var bx := clampf(b.x + push.x, ALLY_FRONT_X - 24.0, ENEMY_FRONT_X + 24.0)
+					group[i]["pos"] = Vector2(ax, clampf(a.y - push.y, _road_y(ax) - 26.0, _road_y(ax) + 26.0))
+					group[j]["pos"] = Vector2(bx, clampf(b.y + push.y, _road_y(bx) - 26.0, _road_y(bx) + 26.0))
 
 func _ally_attack(e: Dictionary, target: Dictionary) -> void:
 	var dmg := float(e["atk"]) * float(e["atk_mult"])
@@ -1278,14 +1542,31 @@ func _popup_text(text: String, pos: Vector2, color: Color) -> void:
 	tw.tween_callback(l.queue_free)
 
 func _attack_gate(e: Dictionary) -> void:
-	var dmg := float(e["atk"]) * float(e["atk_mult"]) * 0.65
+	# 敌方单位攻击我方大本营
+	var dmg := float(e["atk"]) * float(e["atk_mult"]) * 0.65 * diff_gate_dmg
 	gate_hp = maxf(0.0, gate_hp - dmg)
 	_update_hud()
 	sfx.play("hurt", 0.1)
-	_popup_text("-%d" % int(round(dmg)), Vector2(e["pos"].x, GATE_Y - 34.0), UIStyle.COL_DANGER)
-	UIStyle.flash_color(gate_bar_fill, Color(1.0, 0.5, 0.45, 1.0), 0.18)
+	_popup_text("-%d" % int(round(dmg)), Vector2(ALLY_FRONT_X - 16.0, clampf(e["pos"].y, LANE_Y_MIN, LANE_Y_MAX) - 30.0), UIStyle.COL_DANGER)
+	if ally_base_hp_fill != null:
+		UIStyle.flash_color(ally_base_hp_fill, Color(1.0, 0.5, 0.45, 1.0), 0.18)
 	if gate_hp <= 0.0 and not battle_over:
-		_game_over()
+		_game_over(false)
+
+func _attack_enemy_base(e: Dictionary) -> void:
+	# 我方单位攻击敌方大本营
+	var dmg := float(e["atk"]) * float(e["atk_mult"]) * 0.5
+	enemy_hp = maxf(0.0, enemy_hp - dmg)
+	_update_hud()
+	sfx.play("hurt", 0.1)
+	_popup_text("-%d" % int(round(dmg)), Vector2(ENEMY_FRONT_X + 16.0, clampf(e["pos"].y, LANE_Y_MIN, LANE_Y_MAX) - 30.0), Color("#ffe08a"))
+	if enemy_base_hp_fill != null:
+		UIStyle.flash_color(enemy_base_hp_fill, Color(1.0, 0.6, 0.5, 1.0), 0.18)
+	if enemy_hp <= 0.0 and not battle_over:
+		if level_mode:
+			_on_level_cleared()
+		else:
+			_game_over(true)
 
 func _kill_entity(e: Dictionary) -> void:
 	if e["dying"]:
@@ -1345,8 +1626,11 @@ func _update_entity_visual(e: Dictionary) -> void:
 		return
 	var p: Vector2 = e["pos"]
 	var s := _depth_scale(p.y)
-	node.position = p
-	node.scale = Vector2(s, s)
+	var bob := 0.0
+	if not e["dying"]:
+		bob = sin(_fx_time * 5.2 + float(e["seed"])) * 1.3
+	node.position = p + Vector2(0, bob)
+	node.scale = Vector2(-s if String(e["side"]) == "enemy" else s, s)
 	node.z_index = int(p.y)
 	node.hp = float(e["hp"])
 	node.max_hp = float(e["max_hp"])
@@ -1399,11 +1683,15 @@ func _on_back_pressed() -> void:
 func _on_again_pressed() -> void:
 	get_tree().reload_current_scene()
 
-func _game_over() -> void:
+func _game_over(win: bool = false) -> void:
 	battle_over = true
 	paused = true
-	sfx.play("gameover")
-	gameover_stats_label.text = "撑到第 %d 波\n击杀 %d 只怪物 · 答对 %d 题 · 答错 %d 题" % [wave, kills, correct_count, wrong_count]
+	sfx.play("levelup" if win else "gameover")
+	if gameover_title_label != null:
+		gameover_title_label.text = "战斗胜利" if win else "我方大本营失守"
+		gameover_title_label.add_theme_color_override("font_color", UIStyle.COL_ACCENT if win else UIStyle.COL_DANGER)
+	var line1 := "攻破敌方大本营！" if win else "撑到第 %d 波" % wave
+	gameover_stats_label.text = "%s\n击杀 %d 只怪物 · 答对 %d 题 · 答错 %d 题" % [line1, kills, correct_count, wrong_count]
 	gameover_overlay.visible = true
 
 
