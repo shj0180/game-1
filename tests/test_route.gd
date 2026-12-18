@@ -67,11 +67,10 @@ func _run() -> void:
 	var nodes: Array = RouteData.nodes_for_scope(sc)
 	expect(nodes.size() == 2, "名词与冠词 2 个知识点")
 	expect(RouteData.node_unlocked(sc, 0), "第 1 关默认解锁")
-	expect(not RouteData.node_unlocked(sc, 1), "第 2 关初始未解锁")
+	expect(RouteData.node_unlocked(sc, 1), "第 2 关也可自由选择")
 	expect(not LearnData.level_cleared(RouteData.node_key(sc, "nouns")), "未通关时 level_cleared=false")
 	LearnData.record_level_clear(RouteData.node_key(sc, "nouns"))
 	expect(LearnData.level_cleared(RouteData.node_key(sc, "nouns")), "通关记录生效")
-	expect(RouteData.node_unlocked(sc, 1), "通关上一关后解锁下一关")
 	expect(RouteData.scope_cleared_count(sc) == 1, "章节已通关计数")
 	expect(RouteData.region_cleared_count("infantry") == 1, "区域已通关计数")
 
@@ -86,14 +85,24 @@ func _run() -> void:
 	Selection.grammar_route_region = "infantry"
 	Selection.grammar_route_scope = sc
 	Selection.grammar_route_level = level_node_id
-	Selection.grammar_difficulty = "normal"
 	Selection.grammar_scopes = [sc]
 	var b = load("res://scenes/grammar_battle.tscn").instantiate()
 	root.add_child(b)
 	await process_frame
 	await process_frame
 	expect(b.level_mode, "关卡模式启用")
-	expect(b.level_required == 20, "关卡需答对 20 题")
+	var all_q: Array = RouteData.node_questions(sc, level_node_id)
+	var level_key: String = RouteData.node_key(sc, level_node_id)
+	expect(b.level_required == all_q.size(), "关卡题数=本关全部题目数")
+	expect(b.level_required > 0, "关卡有题目")
+	expect(b.level_progress == 0, "初始已掌握 0 题")
+	expect(b.level_progress_bar.visible, "关卡显示进度条")
+	expect(b.level_progress_bar.states.size() == all_q.size(), "进度条每道题一格")
+	var init_all_empty := true
+	for st0 in b.level_progress_bar.states:
+		if String(st0) != "empty":
+			init_all_empty = false
+	expect(init_all_empty, "初始进度条全部为空")
 	expect(b.notes_btn != null, "做题界面有过关秘籍按钮")
 	b._on_notes_pressed()
 	expect(b.notes_overlay.visible and b.paused, "点击过关秘籍弹出并暂停")
@@ -104,15 +113,91 @@ func _run() -> void:
 	expect(b.unit_buttons[b.selected_unit].disabled, "关卡模式锁定兵种按钮")
 	expect(not b.current_q.is_empty(), "关卡有题目")
 	expect(Array(b.level_node["topics"]).has(String(b.current_q.get("topic", ""))), "关卡题目属于该知识点")
-	for i in b.level_required:
-		b.level_progress = i
-		b._handle_answer(true)
-		await process_frame
-	expect(b.battle_over, "答对 required 题后关卡结束")
+	# 击破敌方大本营不算通关（只由答对触发的冲锋造成伤害）
+	b.enemy_hp = 1.0
+	b.allies.append(b._make_ally("swordsman"))
+	b._charge_on_correct()
+	expect(not b.battle_over, "击破敌方基地不算通关")
+	expect(b.enemy_hp == b.MAX_ENEMY_HP, "击破基地后回满血量继续做题")
+	expect(not b.level_overlay.visible, "击破基地不弹通关")
+	# 单题状态：错→红，连对 1..5→黄，连续答对 6 次→绿
+	var q0_id := String(all_q[0].get("id", ""))
+	var q1_id := String(all_q[1].get("id", ""))
+	var q2_id := String(all_q[2].get("id", ""))
+	LearnData.record_level_answer(level_key, all_q[0], false)
+	LearnData.record_level_answer(level_key, all_q[1], false)
+	LearnData.record_level_answer(level_key, all_q[2], true)
+	b._update_level_progress_ui()
+	expect(LearnData.level_question_state(level_key, q0_id) == "red", "答错标红")
+	expect(LearnData.level_question_state(level_key, q2_id) == "yellow", "答对 1 次为黄色")
+	expect(b.level_progress_bar.states[0] == "red", "进度条有红色格")
+	expect(b.level_progress_bar.states[2] == "yellow", "进度条有黄色格")
+	expect(b.level_progress == 0, "未满 6 次不计入已掌握")
+	for i in 5:
+		LearnData.record_level_answer(level_key, all_q[0], true)
+		expect(LearnData.level_question_state(level_key, q0_id) == "yellow", "连对 %d 次为黄色" % (i + 1))
+		expect(LearnData.level_question_state(level_key, q0_id) != "green", "未满 6 次不变绿")
+	LearnData.record_level_answer(level_key, all_q[0], true)
+	expect(LearnData.level_question_state(level_key, q0_id) == "green", "连续答对 6 次变绿")
+	b._update_level_progress_ui()
+	expect(b.level_progress == 1, "变绿计入已掌握")
+	expect(b.level_progress_bar.states[0] == "green", "进度条绿色格")
+	# 抽题概率：绿题也会出现，但概率低于红/黄；空题最多（权重 5:25:25:30）
+	var counts := {"green": 0, "red": 0, "yellow": 0, "empty": 0}
+	seed(42)
+	for i in 8000:
+		var pq: Dictionary = b._pick_level_question()
+		var pid := String(pq.get("id", ""))
+		if pid == q0_id:
+			counts["green"] += 1
+		elif pid == q1_id:
+			counts["red"] += 1
+		elif pid == q2_id:
+			counts["yellow"] += 1
+		else:
+			counts["empty"] += 1
+	expect(counts["green"] > 0, "绿题也会被抽到")
+	expect(counts["red"] > 0 and counts["yellow"] > 0 and counts["empty"] > 0, "各状态桶都可能被抽到")
+	expect(counts["empty"] > 2500, "空题占比最高（权重归一化后约 35%%；empty=%d）" % counts["empty"])
+	expect(counts["green"] < counts["red"], "绿题概率低于红题 (green=%d red=%d)" % [counts["green"], counts["red"]])
+	expect(counts["red"] > counts["green"] * 3, "红题概率明显高于绿题 (green=%d red=%d)" % [counts["green"], counts["red"]])
+	# 除最后一题外全部变绿，只差最后一题
+	var last_q: Dictionary = all_q[all_q.size() - 1]
+	var last_id := String(last_q.get("id", ""))
+	for i in all_q.size() - 1:
+		for j in 6:
+			LearnData.record_level_answer(level_key, all_q[i], true)
+	# 随机抽到最后一题就答对，累积到 6 次变绿才通关
+	var guard := 0
+	while not b.battle_over and guard < 8000:
+		guard += 1
+		if String(b.current_q.get("id", "")) == last_id:
+			b._handle_answer(true)
+			if b.battle_over:
+				break
+		b._load_question()
+	expect(b.battle_over, "全部题目变绿才通关")
 	expect(b.level_overlay.visible, "显示关卡通过弹窗")
-	expect(LearnData.level_cleared(RouteData.node_key(sc, level_node_id)), "关卡通关写入")
+	var end_all_green := true
+	for st1 in b.level_progress_bar.states:
+		if String(st1) != "green":
+			end_all_green = false
+	expect(end_all_green, "通关时进度条全部绿色")
+	expect(RouteData.node_progress(sc, level_node_id).cleared, "本关进度全部变绿")
+	expect(LearnData.level_cleared(level_key), "关卡通关写入")
 	expect(b.level_next_btn.disabled, "本章最后一关没有下一关按钮")
 	b.queue_free()
+	await process_frame
+	# 已通关关卡「再刷一次」：不自动弹通关，仍会抽到绿题
+	var b_replay = load("res://scenes/grammar_battle.tscn").instantiate()
+	root.add_child(b_replay)
+	await process_frame
+	await process_frame
+	expect(not b_replay.battle_over, "已通关关卡再刷不自动结束")
+	expect(not b_replay.level_overlay.visible, "已通关关卡再刷不弹通关弹窗")
+	expect(not b_replay.current_q.is_empty(), "再刷仍能抽到题目")
+	expect(LearnData.level_question_state(level_key, String(b_replay.current_q.get("id", ""))) == "green", "再刷时仍会出现绿题")
+	b_replay.queue_free()
 	await process_frame
 	# 区域地图点击章节关卡应进入章节地图（回归测试信号参数匹配）
 	var rr = load("res://scenes/route_region.tscn").instantiate()

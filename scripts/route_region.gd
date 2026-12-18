@@ -58,7 +58,7 @@ func _build_ui() -> void:
 	_add_scrim(Rect2(0, 620, 1200, 140), Color(0.015, 0.035, 0.03, 0.66), false)
 
 	var crumb := Label.new()
-	crumb.text = "%s / %s" % ["知识地图" if origin == "learn" else "游戏路线", String(region["name"])]
+	crumb.text = "%s / %s" % ["知识地图" if origin == "learn" else "游戏路线", RouteData.region_title(region)]
 	crumb.position = Vector2(60, 14)
 	crumb.add_theme_font_size_override("font_size", 13)
 	crumb.add_theme_color_override("font_color", Color("#cfe0d0"))
@@ -67,7 +67,7 @@ func _build_ui() -> void:
 	add_child(crumb)
 
 	var title := Label.new()
-	title.text = "%s · 章节地图" % String(region["name"])
+	title.text = "%s · 章节地图" % RouteData.region_title(region)
 	title.position = Vector2(60, 34)
 	title.add_theme_font_size_override("font_size", 32)
 	title.add_theme_color_override("font_color", Color("#f6f4e8"))
@@ -104,12 +104,14 @@ func _build_ui() -> void:
 		var m := RouteData.scope_mastery(sid)
 		var level := String(m.get("level", "new"))
 		var col := LearnData.level_color(level)
+		var prog := RouteData.scope_progress(sid)
 		var pin: Control = RoutePin.new()
 		pin.configure({
 			"index": i, "number": i + 1, "title": String(sdata.get("title", sid)),
-			"stars": _stars(int(m.get("score", 0))), "locked": false,
+			"states": prog.get("states", []), "locked": false,
 			"compact": false, "level_color": col,
 		})
+		pin.tooltip_text = "已掌握 %d/%d 题" % [int(prog.get("green", 0)), int(prog.get("total", 0))]
 		add_child(pin)
 		var c: Vector2 = positions[i]
 		pin.position = c - pin.center_point()
@@ -166,7 +168,7 @@ func _build_ui() -> void:
 		lb.add_theme_color_override("font_color", UIStyle.COL_TEXT)
 		legend.add_child(lb)
 	var tip := Label.new()
-	tip.text = "点击章节关卡 → 进入该语法板块的知识点地图，逐关挑战；每章通关后解锁下一关。"
+	tip.text = "点击章节关卡 → 进入章节知识点地图；每关全部题目连续答对 6 次变绿才通关，所有关卡都可自由选择。"
 	tip.position = Vector2(24, 42)
 	tip.add_theme_font_size_override("font_size", 13)
 	tip.add_theme_color_override("font_color", UIStyle.COL_MUTED)
@@ -194,15 +196,6 @@ func _add_scrim(rect: Rect2, col: Color, from_top: bool) -> void:
 			bar.color.a = col.a * (1.0 - t) * 0.55
 		bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(bar)
-
-func _stars(score: int) -> int:
-	if score >= 75:
-		return 3
-	if score >= 50:
-		return 2
-	if score >= 25:
-		return 1
-	return 0
 
 func _smooth(points: PackedVector2Array) -> PackedVector2Array:
 	var out := PackedVector2Array()

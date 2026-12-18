@@ -66,7 +66,6 @@ func run() -> void:
 
 	var Selection = load("res://scripts/selection.gd")
 	Selection.grammar_race = "human"
-	Selection.grammar_difficulty = "normal"
 	Selection.grammar_scopes = []
 	var scene = load("res://scenes/grammar_battle.tscn").instantiate()
 	root.add_child(scene)
@@ -75,18 +74,6 @@ func run() -> void:
 	expect(scene.selected_unit == "swordsman", "默认选择步兵")
 	var old_wave_timer: float = scene.wave_timer
 	expect(old_wave_timer >= 3.0, "开场首波等待 >= 3.0s")
-	# 难度影响出怪节奏：简单更慢、困难更快
-	var old_diff := String(scene.difficulty)
-	scene.difficulty = "easy"
-	scene._apply_difficulty_mods()
-	var easy_gap: float = scene.diff_wave_gap
-	var easy_spawn: float = scene.diff_spawn_gap
-	scene.difficulty = "hard"
-	scene._apply_difficulty_mods()
-	expect(easy_gap > scene.diff_wave_gap, "简单波间隔比困难长")
-	expect(easy_spawn > scene.diff_spawn_gap, "简单出怪间隔比困难长")
-	scene.difficulty = old_diff
-	scene._apply_difficulty_mods()
 	scene.wave = 0
 	scene.spawn_queue.clear()
 	scene._start_wave()
@@ -97,11 +84,26 @@ func run() -> void:
 	var answered_topic := String(scene.current_q.get("topic", ""))
 	scene.wave_timer = 999.0
 	scene.spawn_queue.clear()
+	var hp_before_charge: float = scene.enemy_hp
 	scene._on_option_pressed(int(scene.current_q.get("answer", -1)))
-	await create_timer(0.5).timeout
+	await create_timer(0.3).timeout
 	expect(scene.correct_count == 1, "答对计数 +1")
 	expect(scene.allies.size() == 1, "答对派出 1 个小兵")
 	expect(String(scene.allies[0]["id"]) == "swordsman", "派出步兵")
+	expect(scene.enemy_hp < hp_before_charge, "答对触发冲锋并削减敌方大本营")
+	expect(scene.paused, "答对后暂停等待手动确认下一题")
+	expect(scene.next_q_btn.visible, "答对后显示下一题按钮")
+	var hp_in_pause: float = scene.enemy_hp
+	await create_timer(1.8).timeout
+	expect(scene.enemy_hp == hp_in_pause, "停顿等待期间不会自动推进/自动攻击大本营")
+	expect(scene.q_answered, "未确认前保持当前题已答状态")
+	var enter := InputEventKey.new()
+	enter.keycode = KEY_ENTER
+	enter.pressed = true
+	scene._unhandled_input(enter)
+	await process_frame
+	expect(not scene.paused and not scene.q_answered, "按 Enter 进入下一题")
+	expect(not scene.next_q_btn.visible, "进入下一题后隐藏下一题按钮")
 	expect(int(LD.grammar_mastery(answered_topic).get("attempts", 0)) >= 1, "答对计入知识点统计")
 	expect(int(LD.grammar_mastery(answered_topic).get("correct", 0)) >= 1, "答对计入知识点正确数")
 	scene.wave_timer = 999.0
@@ -111,9 +113,12 @@ func run() -> void:
 	expect(scene.selected_unit == "cleric", "可切换至牧师")
 	expect(String(scene.current_q.get("type", "")) == "fill", "牧师出填空题")
 	scene._submit_fill(String(scene.current_q.get("answer", "")))
-	await create_timer(1.9).timeout
+	await create_timer(0.3).timeout
 	expect(scene.allies.size() == 2, "填空答对派出第 2 个兵")
 	expect(String(scene.allies[1]["id"]) == "cleric", "派出牧师")
+	expect(scene.next_q_btn.visible, "填空答对后可手动进入下一题")
+	scene._on_next_question_pressed()
+	await process_frame
 	scene.wave_timer = 999.0
 	scene.spawn_queue.clear()
 	var enemies_before: int = scene.enemies.size()
@@ -133,15 +138,39 @@ func run() -> void:
 	expect(LD.wrong_count("grammar") >= 1, "答错题目进入错题库")
 	var wrong_recs: Array = LD.wrong_records("grammar")
 	expect(not wrong_recs.is_empty() and not String(wrong_recs[0].get("topic", "")) == "", "错题记录带知识点")
-	var enter := InputEventKey.new()
+	enter = InputEventKey.new()
 	enter.keycode = KEY_ENTER
 	enter.pressed = true
 	scene._unhandled_input(enter)
 	await process_frame
 	expect(not scene.explaining, "继续后恢复答题")
-	expect(scene.enemy_hp == 100.0, "敌方大本营初始血量 100")
+	expect(scene.enemy_hp < 100.0, "敌方大本营会被冲锋削减")
+	# 不答题时部队不会自动攻击敌方大本营
+	scene.allies.clear()
+	scene.enemies.clear()
+	scene.gate_hp = 100.0
+	var fake_ally: Dictionary = scene._make_ally("swordsman")
+	fake_ally["pos"] = Vector2(1052.0, scene._road_y(1052.0))
+	fake_ally["cooldown"] = 0.0
+	scene.allies.append(fake_ally)
+	var hp_idle: float = scene.enemy_hp
+	for i in 20:
+		scene._update_ally(fake_ally, 0.2)
+	expect(scene.enemy_hp == hp_idle, "不答题时部队只防守，不会自动攻击敌方大本营")
+	# 答错反扑：没有友军时直接攻击我方大本营
+	scene.allies.clear()
+	var elite: Dictionary = scene._make_enemy({"id": "overlord", "x": 900.0})
+	scene.enemies.append(elite)
+	var gate_before: float = scene.gate_hp
+	scene._enemy_counterattack()
+	expect(scene.gate_hp < gate_before, "答错反扑在无友军时攻击我方大本营")
+	scene.gate_hp = 100.0
+	# 冲锋削血至 0：自由模式胜利
+	scene.allies.clear()
+	scene.enemies.clear()
 	scene.enemy_hp = 1.0
-	scene._attack_enemy_base({"atk": 10.0, "atk_mult": 1.0, "pos": Vector2(985.0, 250.0)})
+	scene.allies.append(scene._make_ally("swordsman"))
+	scene._charge_on_correct()
 	await process_frame
 	expect(scene.battle_over, "敌方大本营血量归零后游戏结束")
 	expect(scene.gameover_overlay.visible, "胜利结算弹窗显示")

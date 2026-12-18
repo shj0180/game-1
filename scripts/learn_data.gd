@@ -9,6 +9,10 @@ const LEVEL_LABELS := {"new": "未接触", "intro": "初步了解", "familiar": 
 ## 错误次数 1..7 对应的下次复习间隔（分钟）：10 分钟 → 1 小时 → 4 小时 → 1 天 → 2 天 → 4 天 → 7 天
 const BASE_STEPS_MIN := [10, 60, 240, 1440, 2880, 5760, 10080]
 
+## 关卡通关规则：每道题需连续答对 6 次才变绿，本关全部题目变绿才算真正通关。
+const LEVEL_GREEN_STREAK := 6
+const DATA_VERSION := 2
+
 static var _path := STORE_DEFAULT
 static var _data: Dictionary = {}
 static var _loaded := false
@@ -31,7 +35,7 @@ static func _ensure() -> void:
 	if _loaded:
 		return
 	_loaded = true
-	var d := {"version": 1, "wrong": {}, "stats": {"grammar": {}, "words": {}}, "levels": {}}
+	var d := _fresh_data()
 	if FileAccess.file_exists(_path):
 		var f := FileAccess.open(_path, FileAccess.READ)
 		if f != null:
@@ -48,8 +52,24 @@ static func _ensure() -> void:
 		d["stats"]["words"] = {}
 	if typeof(d.get("levels")) != TYPE_DICTIONARY:
 		d["levels"] = {}
+	if typeof(d.get("level_progress")) != TYPE_DICTIONARY:
+		d["level_progress"] = {}
+	if int(d.get("version", 1)) < DATA_VERSION:
+		# 旧规则（答满 12/20 题即通关）作废：通关状态重算，逐题进度从零开始。
+		d["levels"] = {}
+		if int(d.get("version", 1)) < 2:
+			d["level_progress"] = {}
+		d["version"] = DATA_VERSION
+		_data = d
+		_save()
+		_migrate_legacy_scopes()
+		return
+	d["version"] = DATA_VERSION
 	_data = d
 	_migrate_legacy_scopes()
+
+static func _fresh_data() -> Dictionary:
+	return {"version": DATA_VERSION, "wrong": {}, "stats": {"grammar": {}, "words": {}}, "levels": {}, "level_progress": {}}
 
 static func _migrate_legacy_scopes() -> void:
 	var legacy := ["lexical", "tense", "sentence", "clause", "special"]
@@ -81,7 +101,7 @@ static func _save() -> void:
 		f.store_string(JSON.stringify(_data, "\t"))
 
 static func reset_for_tests() -> void:
-	_data = {"version": 1, "wrong": {}, "stats": {"grammar": {}, "words": {}}, "levels": {}}
+	_data = _fresh_data()
 	_loaded = true
 	_now_override = -1.0
 	_save()
@@ -384,6 +404,93 @@ static func record_level_clear(key: String) -> void:
 		_data["levels"] = {}
 	_data["levels"][key] = true
 	_save()
+
+## 关卡逐题状态：green（连续答对 6 次）/ red（最近一次做错）/ yellow（答对过但未满 6 连）/ empty（未作答）。
+static func _state_from_record(rec: Dictionary) -> String:
+	if int(rec.get("streak", 0)) >= LEVEL_GREEN_STREAK:
+		return "green"
+	if bool(rec.get("wrong", false)):
+		return "red"
+	if int(rec.get("streak", 0)) > 0:
+		return "yellow"
+	return "empty"
+
+static func level_question_state(node_key: String, qid: String) -> String:
+	_ensure()
+	var by_node = _data.get("level_progress", {}).get(node_key, {})
+	if typeof(by_node) != TYPE_DICTIONARY:
+		return "empty"
+	var rec = by_node.get(qid, {})
+	if typeof(rec) != TYPE_DICTIONARY:
+		return "empty"
+	return _state_from_record(rec)
+
+static func level_question_streak(node_key: String, qid: String) -> int:
+	_ensure()
+	var by_node = _data.get("level_progress", {}).get(node_key, {})
+	if typeof(by_node) != TYPE_DICTIONARY:
+		return 0
+	var rec = by_node.get(qid, {})
+	if typeof(rec) != TYPE_DICTIONARY:
+		return 0
+	return int(rec.get("streak", 0))
+
+## 记录一道关卡题目的作答，返回这道题的最新状态。
+static func record_level_answer(node_key: String, question: Dictionary, correct: bool) -> String:
+	if node_key == "" or question.is_empty():
+		return "empty"
+	var qid := String(question.get("id", ""))
+	if qid == "":
+		return "empty"
+	_ensure()
+	if not _data.has("level_progress") or typeof(_data["level_progress"]) != TYPE_DICTIONARY:
+		_data["level_progress"] = {}
+	if typeof(_data["level_progress"].get(node_key, null)) != TYPE_DICTIONARY:
+		_data["level_progress"][node_key] = {}
+	var by_node: Dictionary = _data["level_progress"][node_key]
+	var rec = by_node.get(qid, {})
+	if typeof(rec) != TYPE_DICTIONARY:
+		rec = {"streak": 0, "wrong": false}
+	if correct:
+		rec["streak"] = int(rec.get("streak", 0)) + 1
+		rec["wrong"] = false
+	else:
+		rec["streak"] = 0
+		rec["wrong"] = true
+	by_node[qid] = rec
+	_save()
+	return _state_from_record(rec)
+
+## 汇总某关全部题目的状态。question_ids 为该关题库的题目 id 列表（顺序即时进度条顺序）。
+static func level_progress_summary(node_key: String, question_ids: Array) -> Dictionary:
+	_ensure()
+	var states: Array = []
+	var green := 0
+	var red := 0
+	var yellow := 0
+	var empty := 0
+	for qid in question_ids:
+		var st := level_question_state(node_key, String(qid))
+		states.append(st)
+		match st:
+			"green":
+				green += 1
+			"red":
+				red += 1
+			"yellow":
+				yellow += 1
+			_:
+				empty += 1
+	var total := question_ids.size()
+	return {
+		"total": total,
+		"green": green,
+		"red": red,
+		"yellow": yellow,
+		"empty": empty,
+		"states": states,
+		"cleared": total > 0 and green == total,
+	}
 
 static func level_color(level: String) -> Color:
 	match level:

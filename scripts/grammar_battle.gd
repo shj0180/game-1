@@ -11,6 +11,7 @@ const ShotVisual := preload("res://scripts/shot_visual.gd")
 const BloodVisual := preload("res://scripts/blood_visual.gd")
 const LearnData := preload("res://scripts/learn_data.gd")
 const RouteData := preload("res://scripts/route_data.gd")
+const LevelProgressBar := preload("res://scripts/level_progress_bar.gd")
 const BG_TEX := preload("res://data/sprites/grammar/grammar_bg_iso.svg")
 const ALLY_BASE_TEX := preload("res://data/sprites/grammar/base_ally_iso.svg")
 const ENEMY_BASE_TEX := preload("res://data/sprites/grammar/base_enemy_iso.svg")
@@ -32,9 +33,11 @@ const LANE_Y_MAX := 352.0
 const ALLY_BASE_CENTER := Vector2(70, 316)
 const ENEMY_BASE_CENTER := Vector2(1130, 154)
 const ROAD_PTS := [Vector2(0, 330.0), Vector2(50, 320.4), Vector2(100, 310.9), Vector2(150, 301.8), Vector2(200, 293.0), Vector2(250, 284.5), Vector2(300, 276.2), Vector2(350, 268.3), Vector2(400, 260.6), Vector2(450, 253.3), Vector2(500, 246.2), Vector2(550, 239.3), Vector2(600, 232.6), Vector2(650, 225.8), Vector2(700, 218.7), Vector2(750, 211.6), Vector2(800, 204.3), Vector2(850, 196.8), Vector2(900, 189.3), Vector2(950, 181.6), Vector2(1000, 174.0), Vector2(1050, 166.2), Vector2(1100, 158.4), Vector2(1150, 150.6), Vector2(1200, 142.7)]
-const LEVEL_PASS_REQUIRED := 20
+## 关卡抽题权重（按题目当前状态分桶；只对仍有题目的桶按相对权重随机，自动归一化）
+## 绿=连续答对≥6次，红=最近答错，黄=答对未满6次，空=未做过
+const LEVEL_PICK_WEIGHTS := {"green": 5.0, "red": 25.0, "yellow": 25.0, "empty": 30.0}
 ## 目标答题节奏：简单 12 秒 / 普通 10 秒 / 困难 8 秒一题（选择题口径）
-const ANSWER_TIME_BASE := {"easy": 12.0, "normal": 10.0, "hard": 8.0}
+const ANSWER_TIME_BASE := 10.0
 const ANSWER_TIME_FILL_FACTOR := 1.25
 # 各语法范围答题耗时系数（从句/非谓语更费时，交际用语更快）
 const SCOPE_TIME_FACTOR := {
@@ -70,24 +73,25 @@ var q_panel: Panel
 var q_topic_label: Label
 var q_meta_label: Label
 var q_stem_label: Label
+var level_progress_bar: Control
 var answer_area: Control
 var fill_input: LineEdit
 var fill_submit: Button
 var option_buttons: Array = []
 var q_feedback_label: Label
+var next_q_btn: Button
 var q_learning_label: Label
 var _answer_seq := 0
 
 # 弹窗
 var wrong_overlay: Control
 var wrong_answer_label: Label
-var wrong_explain_label: Label
+var wrong_explain_label: RichTextLabel
 var wrong_continue_btn: Button
 var gameover_overlay: Control
 var gameover_stats_label: Label
 
 # 状态
-var difficulty := "normal"
 var enabled_scopes: Array = []
 var selected_unit := "swordsman"
 var used_question_ids: Array = []
@@ -122,15 +126,17 @@ var diff_gate_dmg := 1.0
 var _tex_cache: Dictionary = {}
 var _fog_layers: Array = []
 var _fx_time := 0.0
-# 关卡模式（从游戏路线 / 知识地图的章节页进入）：只考该知识点下的题目，答对 required 题通关
+# 关卡模式（从游戏路线 / 知识地图的章节页进入）：只考该知识点下的题目，全部题目连续答对 6 次变绿才通关
 var level_mode := false
 var level_scope := ""
 var level_node_id := ""
 var level_node: Dictionary = {}
 var level_topic_filter: Array = []
-var level_required := LEVEL_PASS_REQUIRED
+var level_required := 0
 var level_progress := 0
+var level_already_cleared := false
 var level_overlay: Control
+var level_modal_bar: Control
 var notes_btn: Button
 var notes_overlay: Control
 var notes_title: Label
@@ -143,9 +149,6 @@ func _ready() -> void:
 	theme = UIStyle.make_theme()
 	sfx = SfxScript.new()
 	add_child(sfx)
-	difficulty = String(Selection.grammar_difficulty)
-	if not difficulty in ["easy", "normal", "hard"]:
-		difficulty = "normal"
 	if Selection.grammar_scopes is Array and not Selection.grammar_scopes.is_empty():
 		enabled_scopes = Selection.grammar_scopes.duplicate()
 	else:
@@ -161,7 +164,11 @@ func _ready() -> void:
 			level_mode = false
 		else:
 			level_topic_filter = Array(level_node.get("topics", []))
-			level_required = maxi(1, mini(LEVEL_PASS_REQUIRED, int(level_node.get("count", LEVEL_PASS_REQUIRED))))
+			level_required = int(level_node.get("count", 0))
+			var prog0 := RouteData.node_progress(level_scope, level_node_id)
+			level_required = int(prog0.get("total", level_required))
+			level_progress = int(prog0.get("green", 0))
+			level_already_cleared = LearnData.level_cleared(RouteData.node_key(level_scope, level_node_id))
 			enabled_scopes = [level_scope]
 	_apply_difficulty_mods()
 	_build_ui()
@@ -174,41 +181,22 @@ func _ready() -> void:
 	_load_question()
 
 func _apply_difficulty_mods() -> void:
-	match difficulty:
-		"easy":
-			diff_hp = 0.88
-			diff_atk = 0.88
-			diff_speed = 0.95
-			diff_wave_gap = 1.9
-			diff_spawn_gap = 0.55
-			diff_first_wave = 1.35
-			diff_count_scale = 0.8
-			diff_gate_dmg = 0.85
-		"hard":
-			diff_hp = 1.0
-			diff_atk = 1.0
-			diff_speed = 1.03
-			diff_wave_gap = 1.45
-			diff_spawn_gap = 0.46
-			diff_first_wave = 0.85
-			diff_count_scale = 0.9
-			diff_gate_dmg = 1.02
-		_:
-			diff_hp = 0.97
-			diff_atk = 0.97
-			diff_speed = 1.0
-			diff_wave_gap = 1.7
-			diff_spawn_gap = 0.48
-			diff_first_wave = 1.0
-			diff_count_scale = 0.85
-			diff_gate_dmg = 1.0
+	# 语法保卫不再设难度档：统一使用原「普通」基准参数
+	diff_hp = 0.97
+	diff_atk = 0.97
+	diff_speed = 1.0
+	diff_wave_gap = 1.7
+	diff_spawn_gap = 0.48
+	diff_first_wave = 1.0
+	diff_count_scale = 0.85
+	diff_gate_dmg = 1.0
 
 
 ## 评估玩家读完并作答当前题型大约需要的时间（秒）。
 func _answer_time_seconds() -> float:
 	var unit: Dictionary = GrammarData.unit_by_id(selected_unit)
 	var is_fill := String(unit.get("qtype", "choice")) == "fill"
-	var base: float = float(ANSWER_TIME_BASE.get(difficulty, 10.0))
+	var base: float = ANSWER_TIME_BASE
 	if is_fill:
 		base *= ANSWER_TIME_FILL_FACTOR
 	var scope_factor := 1.0
@@ -538,9 +526,15 @@ func _build_bottom() -> void:
 	q_meta_label.add_theme_color_override("font_color", UIStyle.COL_MUTED)
 	q_panel.add_child(q_meta_label)
 
+	level_progress_bar = LevelProgressBar.new()
+	level_progress_bar.position = Vector2(22, 38)
+	level_progress_bar.size = Vector2(1124, 8)
+	level_progress_bar.visible = level_mode
+	q_panel.add_child(level_progress_bar)
+
 	q_stem_label = Label.new()
-	q_stem_label.position = Vector2(22, 46)
-	q_stem_label.size = Vector2(1124, 92)
+	q_stem_label.position = Vector2(22, 50)
+	q_stem_label.size = Vector2(1124, 88)
 	q_stem_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	q_stem_label.add_theme_font_size_override("font_size", 24)
 	q_stem_label.add_theme_color_override("font_color", UIStyle.COL_TEXT)
@@ -549,19 +543,31 @@ func _build_bottom() -> void:
 
 	answer_area = Control.new()
 	answer_area.position = Vector2(22, 142)
-	answer_area.size = Vector2(1124, 164)
+	answer_area.size = Vector2(1124, 130)
 	answer_area.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	q_panel.add_child(answer_area)
 
 	q_feedback_label = Label.new()
-	q_feedback_label.position = Vector2(22, 308)
-	q_feedback_label.size = Vector2(1124, 30)
+	q_feedback_label.position = Vector2(22, 278)
+	q_feedback_label.size = Vector2(930, 62)
 	q_feedback_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	q_feedback_label.add_theme_font_size_override("font_size", 16)
+	q_feedback_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	q_feedback_label.add_theme_font_size_override("font_size", 20)
 	q_feedback_label.add_theme_color_override("font_color", UIStyle.COL_ACCENT)
 	q_feedback_label.clip_text = true
 	q_feedback_label.modulate = Color(1, 1, 1, 0)
 	q_panel.add_child(q_feedback_label)
+
+	next_q_btn = Button.new()
+	next_q_btn.position = Vector2(966, 282)
+	next_q_btn.size = Vector2(150, 44)
+	next_q_btn.text = "下一题（Enter）"
+	next_q_btn.focus_mode = Control.FOCUS_NONE
+	next_q_btn.visible = false
+	UIStyle.style_button(next_q_btn, UIStyle.COL_ACCENT, Color("#b4f27d"), Color("#7cc24c"), Color("#10231b"), 17, 8)
+	next_q_btn.pressed.connect(_on_next_question_pressed)
+	UIStyle.add_button_sfx(next_q_btn, sfx)
+	q_panel.add_child(next_q_btn)
 
 	var learn_box := Panel.new()
 	learn_box.position = Vector2(12, 348)
@@ -603,40 +609,48 @@ func _build_wrong_modal() -> void:
 	wrong_overlay.add_child(dim)
 
 	var panel := Panel.new()
-	panel.position = Vector2(260, 180)
-	panel.size = Vector2(680, 400)
+	panel.position = Vector2(170, 110)
+	panel.size = Vector2(860, 540)
 	panel.add_theme_stylebox_override("panel", UIStyle.flat(UIStyle.COL_PANEL, 16, UIStyle.COL_GOLD, 2))
 	wrong_overlay.add_child(panel)
 
 	var title := Label.new()
 	title.text = "答错了 · 先记住这个语法点"
-	title.position = Vector2(30, 22)
-	title.size = Vector2(620, 34)
+	title.position = Vector2(30, 20)
+	title.size = Vector2(800, 38)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 24)
+	title.add_theme_font_size_override("font_size", 28)
 	title.add_theme_color_override("font_color", UIStyle.COL_DANGER)
 	panel.add_child(title)
 
 	wrong_answer_label = Label.new()
 	wrong_answer_label.position = Vector2(30, 66)
-	wrong_answer_label.size = Vector2(620, 40)
+	wrong_answer_label.size = Vector2(800, 46)
 	wrong_answer_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	wrong_answer_label.add_theme_font_size_override("font_size", 24)
+	wrong_answer_label.add_theme_font_size_override("font_size", 28)
 	wrong_answer_label.add_theme_color_override("font_color", UIStyle.COL_ACCENT)
 	panel.add_child(wrong_answer_label)
 
-	wrong_explain_label = Label.new()
-	wrong_explain_label.position = Vector2(40, 112)
-	wrong_explain_label.size = Vector2(600, 200)
-	wrong_explain_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	wrong_explain_label.add_theme_font_size_override("font_size", 16)
-	wrong_explain_label.add_theme_color_override("font_color", UIStyle.COL_TEXT)
-	panel.add_child(wrong_explain_label)
+	var explain_box := Panel.new()
+	explain_box.position = Vector2(36, 124)
+	explain_box.size = Vector2(788, 330)
+	explain_box.add_theme_stylebox_override("panel", UIStyle.flat(Color("#0e1a15"), 12, UIStyle.COL_GOLD, 1))
+	panel.add_child(explain_box)
+
+	wrong_explain_label = RichTextLabel.new()
+	wrong_explain_label.position = Vector2(20, 14)
+	wrong_explain_label.size = Vector2(748, 302)
+	wrong_explain_label.bbcode_enabled = true
+	wrong_explain_label.scroll_active = false
+	wrong_explain_label.add_theme_font_size_override("normal_font_size", 21)
+	wrong_explain_label.add_theme_font_size_override("bold_font_size", 21)
+	wrong_explain_label.add_theme_color_override("default_color", UIStyle.COL_TEXT)
+	explain_box.add_child(wrong_explain_label)
 
 	wrong_continue_btn = Button.new()
 	wrong_continue_btn.text = "记住了 · 继续"
-	wrong_continue_btn.position = Vector2(250, 330)
-	wrong_continue_btn.size = Vector2(180, 46)
+	wrong_continue_btn.position = Vector2(340, 472)
+	wrong_continue_btn.size = Vector2(180, 50)
 	wrong_continue_btn.focus_mode = Control.FOCUS_NONE
 	UIStyle.style_button(wrong_continue_btn, UIStyle.COL_ACCENT, Color("#b4f27d"), Color("#7cc24c"), Color("#10231b"), 20, 10)
 	wrong_continue_btn.pressed.connect(_on_wrong_continue)
@@ -717,41 +731,55 @@ func _build_level_modal() -> void:
 	level_overlay.add_child(dim)
 
 	var panel := Panel.new()
-	panel.position = Vector2(270, 180)
-	panel.size = Vector2(660, 390)
+	panel.position = Vector2(270, 140)
+	panel.size = Vector2(660, 460)
 	panel.add_theme_stylebox_override("panel", UIStyle.flat(UIStyle.COL_PANEL, 16, UIStyle.COL_ACCENT, 2))
 	level_overlay.add_child(panel)
 
 	var title := Label.new()
 	title.text = "关卡通过"
-	title.position = Vector2(30, 26)
-	title.size = Vector2(600, 48)
+	title.position = Vector2(30, 22)
+	title.size = Vector2(600, 44)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 34)
+	title.add_theme_font_size_override("font_size", 32)
 	title.add_theme_color_override("font_color", UIStyle.COL_ACCENT)
 	panel.add_child(title)
 
 	var sub := Label.new()
 	sub.text = "已点亮知识图鉴 · 该知识点的掌握度已更新"
-	sub.position = Vector2(30, 80)
-	sub.size = Vector2(600, 24)
+	sub.position = Vector2(30, 70)
+	sub.size = Vector2(600, 22)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	sub.add_theme_font_size_override("font_size", 14)
 	sub.add_theme_color_override("font_color", UIStyle.COL_MUTED)
 	panel.add_child(sub)
 
 	level_stats_label = Label.new()
-	level_stats_label.position = Vector2(40, 122)
-	level_stats_label.size = Vector2(580, 120)
+	level_stats_label.position = Vector2(40, 102)
+	level_stats_label.size = Vector2(580, 86)
 	level_stats_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	level_stats_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	level_stats_label.add_theme_font_size_override("font_size", 18)
+	level_stats_label.add_theme_font_size_override("font_size", 16)
 	level_stats_label.add_theme_color_override("font_color", UIStyle.COL_TEXT)
 	panel.add_child(level_stats_label)
 
+	level_modal_bar = LevelProgressBar.new()
+	level_modal_bar.position = Vector2(40, 196)
+	level_modal_bar.size = Vector2(580, 18)
+	panel.add_child(level_modal_bar)
+
+	var legend := Label.new()
+	legend.text = LevelProgressBar.LEGEND_TEXT
+	legend.position = Vector2(40, 220)
+	legend.size = Vector2(580, 22)
+	legend.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	legend.add_theme_font_size_override("font_size", 12)
+	legend.add_theme_color_override("font_color", UIStyle.COL_MUTED)
+	panel.add_child(legend)
+
 	var back := Button.new()
 	back.text = "返回路线"
-	back.position = Vector2(52, 296)
+	back.position = Vector2(52, 380)
 	back.size = Vector2(170, 52)
 	back.focus_mode = Control.FOCUS_NONE
 	UIStyle.style_button(back, Color("#1f3a2d"), Color("#2c5541"), Color("#152820"), UIStyle.COL_TEXT, 18, 10)
@@ -761,7 +789,7 @@ func _build_level_modal() -> void:
 
 	var again := Button.new()
 	again.text = "再刷一次"
-	again.position = Vector2(245, 296)
+	again.position = Vector2(245, 380)
 	again.size = Vector2(170, 52)
 	again.focus_mode = Control.FOCUS_NONE
 	UIStyle.style_button(again, Color("#1f3a2d"), Color("#2c5541"), Color("#152820"), UIStyle.COL_TEXT, 18, 10)
@@ -771,7 +799,7 @@ func _build_level_modal() -> void:
 
 	level_next_btn = Button.new()
 	level_next_btn.text = "下一关"
-	level_next_btn.position = Vector2(438, 296)
+	level_next_btn.position = Vector2(438, 380)
 	level_next_btn.size = Vector2(170, 52)
 	level_next_btn.focus_mode = Control.FOCUS_NONE
 	UIStyle.style_button(level_next_btn, UIStyle.COL_ACCENT, Color("#b4f27d"), Color("#7cc24c"), Color("#10231b"), 18, 10)
@@ -864,7 +892,7 @@ func _get_tex(path: String) -> Texture2D:
 	return _tex_cache[path]
 
 func _update_hud() -> void:
-	hud_info.text = "人族 · %s%s" % [String(GrammarData.DIFFICULTY_LABELS.get(difficulty, difficulty)), " · 关卡" if level_mode else ""]
+	hud_info.text = "人族%s" % [" · 关卡" if level_mode else ""]
 	wave_label.text = "第 %d 波" % wave
 	kills_label.text = "击杀 %d" % kills
 	correct_label.text = "答对 %d" % correct_count
@@ -911,6 +939,8 @@ func _load_question() -> void:
 		return
 	_answer_seq += 1
 	q_answered = false
+	if next_q_btn != null:
+		next_q_btn.visible = false
 	if q_feedback_label != null:
 		q_feedback_label.modulate = Color(1, 1, 1, 0)
 	var unit := GrammarData.unit_by_id(selected_unit)
@@ -918,12 +948,28 @@ func _load_question() -> void:
 		return
 	var unit_scopes: Array = GrammarData.scopes_for_unit(selected_unit, enabled_scopes)
 	var topic_filter: Array = level_topic_filter if level_mode else []
-	var q := LearnData.take_due_grammar(unit_scopes, String(unit["qtype"]), used_question_ids, topic_filter)
-	var is_review := not q.is_empty()
-	if is_review:
-		used_question_ids.append(String(q.get("id", "")))
+	var q := {}
+	var is_review := false
+	if level_mode:
+		_update_level_progress_ui()
+		var summary := RouteData.node_progress(level_scope, level_node_id)
+		# 本关第一次全部变绿时弹通关；已通关后再刷不再自动弹窗
+		if bool(summary.get("cleared", false)) and not level_already_cleared:
+			_on_level_cleared()
+			return
+		q = _pick_level_question()
+		if q.is_empty():
+			q_topic_label.text = "题库为空"
+			q_meta_label.text = ""
+			q_stem_label.text = "当前关卡没有可用题目，请返回选择其他关卡。"
+			return
 	else:
-		q = GrammarData.pick_question(unit_scopes, String(unit["qtype"]), difficulty, used_question_ids, topic_filter)
+		q = LearnData.take_due_grammar(unit_scopes, String(unit["qtype"]), used_question_ids, topic_filter)
+		is_review = not q.is_empty()
+		if is_review:
+			used_question_ids.append(String(q.get("id", "")))
+		else:
+			q = GrammarData.pick_question(unit_scopes, String(unit["qtype"]), "normal", used_question_ids, topic_filter)
 	current_q = q
 	question_no += 1
 	if q.is_empty():
@@ -933,7 +979,7 @@ func _load_question() -> void:
 		return
 	if level_mode:
 		q_topic_label.text = "关卡 · %s · 第 %d 题" % [String(level_node.get("title", "")), question_no]
-		q_meta_label.text = "已答对 %d/%d · %s派出%s" % [level_progress, level_required, ("错题复习 · " if is_review else ""), String(unit["name"])]
+		q_meta_label.text = "已掌握 %d/%d · 连对 6 次变绿 · %s派出%s" % [level_progress, level_required, String(unit["name"]), "（答错重来）" if LearnData.level_question_state(RouteData.node_key(level_scope, level_node_id), String(q.get("id", ""))) == "red" else ""]
 	else:
 		q_topic_label.text = "%s · 第 %d 题" % [GrammarData.scope_title(String(q.get("scope", ""))), question_no]
 		q_meta_label.text = "%s · %s派出%s" % ["选择题" if String(unit["qtype"]) == "choice" else "填空题", ("错题复习 · " if is_review else ""), String(unit["name"])]
@@ -954,9 +1000,9 @@ func _build_choice_area(q: Dictionary) -> void:
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.position = Vector2.ZERO
-	grid.size = Vector2(1124, 150)
+	grid.size = Vector2(1124, 130)
 	grid.add_theme_constant_override("h_separation", 12)
-	grid.add_theme_constant_override("v_separation", 10)
+	grid.add_theme_constant_override("v_separation", 8)
 	answer_area.add_child(grid)
 	var opts: Array = q.get("options", [])
 	for i in opts.size():
@@ -964,11 +1010,11 @@ func _build_choice_area(q: Dictionary) -> void:
 		var long_opt := opt_text.length() > 18
 		var btn := Button.new()
 		btn.text = "%s. %s" % [String.chr(65 + i), opt_text]
-		btn.custom_minimum_size = Vector2(554, 68 if not long_opt else 56)
+		btn.custom_minimum_size = Vector2(554, 58 if not long_opt else 48)
 		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		btn.focus_mode = Control.FOCUS_NONE
 		btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		UIStyle.style_button(btn, Color("#1f3a2d"), Color("#2c5541"), Color("#152820"), UIStyle.COL_TEXT, 22 if not long_opt else 18, 10)
+		UIStyle.style_button(btn, Color("#1f3a2d"), Color("#2c5541"), Color("#152820"), UIStyle.COL_TEXT, 20 if not long_opt else 17, 10)
 		btn.pressed.connect(_on_option_pressed.bind(i))
 		UIStyle.add_button_sfx(btn, sfx)
 		grid.add_child(btn)
@@ -1057,24 +1103,126 @@ func _update_learning_strip(q: Dictionary) -> void:
 
 func _handle_answer(ok: bool) -> void:
 	LearnData.record_grammar(current_q, ok)
+	if level_mode:
+		LearnData.record_level_answer(RouteData.node_key(level_scope, level_node_id), current_q, ok)
 	if ok:
 		correct_count += 1
 		_update_hud()
 		sfx.play("correct", 0.04)
 		_spawn_ally(selected_unit)
+		_charge_on_correct()
 		_show_feedback("✔ 正确！解析：%s" % String(current_q.get("explain", "")))
 		UIStyle.pulse(q_panel, 1.012, 0.16)
 		if level_mode:
-			level_progress += 1
-			if level_progress >= level_required:
+			_update_level_progress_ui()
+			if _update_level_meta_label(""):
+				pass
+			var summary := RouteData.node_progress(level_scope, level_node_id)
+			if bool(summary.get("cleared", false)) and not level_already_cleared:
 				_on_level_cleared()
 				return
-		_after_correct()
+		if battle_over:
+			return
+		# 不再自动停顿：暂停战场等玩家看完解析后手动进入下一题
+		paused = true
+		if next_q_btn != null:
+			next_q_btn.visible = true
 	else:
 		wrong_count += 1
 		sfx.play("wrong", 0.04)
 		_spawn_wrong_elite()
+		_enemy_counterattack()
+		if level_mode:
+			_update_level_progress_ui()
+			_update_level_meta_label("（答错重来）")
 		_show_wrong_modal()
+
+## 答对触发全军冲锋：只有这次冲锋能削减敌方大本营，避免剩余兵力自动推平。
+func _charge_on_correct() -> void:
+	var total := 0.0
+	for a in allies:
+		if a["dying"]:
+			continue
+		total += float(a["atk"]) * float(a["atk_mult"]) * 0.5
+		_spawn_fx(a["pos"], "slash", Color("#ffe08a"), 0.18, Vector2.RIGHT)
+	if total <= 0.0:
+		return
+	_damage_enemy_base(total)
+
+## 答错触发敌方反扑：全体存活敌军立刻对本方单位或大本营发动一次攻击。
+func _enemy_counterattack() -> void:
+	for e in enemies.duplicate():
+		if battle_over:
+			break
+		if e["dying"]:
+			continue
+		var ally := _nearest_ally(e["pos"])
+		if not ally.is_empty():
+			_enemy_attack(e, ally)
+		else:
+			_attack_gate(e)
+
+func _on_next_question_pressed() -> void:
+	if battle_over or explaining or not q_answered or next_q_btn == null or not next_q_btn.visible:
+		return
+	next_q_btn.visible = false
+	paused = false
+	_load_question()
+
+## 关卡模式抽题：按题目状态分桶加权随机。绿题也会出现，只是概率更低；只对非空桶归一化权重。
+func _pick_level_question() -> Dictionary:
+	var all_q := RouteData.node_questions(level_scope, level_node_id)
+	var key := RouteData.node_key(level_scope, level_node_id)
+	var buckets := {"green": [], "red": [], "yellow": [], "empty": []}
+	for q in all_q:
+		var st := LearnData.level_question_state(key, String(q.get("id", "")))
+		if not buckets.has(st):
+			st = "empty"
+		buckets[st].append(q)
+	var total_weight := 0.0
+	for st in ["green", "red", "yellow", "empty"]:
+		if not buckets[st].is_empty():
+			total_weight += float(LEVEL_PICK_WEIGHTS.get(st, 0.0))
+	if total_weight <= 0.0:
+		return {}
+	var r := randf() * total_weight
+	var chosen := ""
+	for st in ["green", "red", "yellow", "empty"]:
+		if buckets[st].is_empty():
+			continue
+		r -= float(LEVEL_PICK_WEIGHTS.get(st, 0.0))
+		if r <= 0.0:
+			chosen = st
+			break
+	if chosen == "":
+		for st in ["green", "red", "yellow", "empty"]:
+			if not buckets[st].is_empty():
+				chosen = st
+	if chosen == "":
+		return {}
+	var arr: Array = buckets[chosen]
+	var q: Dictionary = arr[randi() % arr.size()]
+	used_question_ids.append(String(q.get("id", "")))
+	return q
+
+func _update_level_progress_ui() -> void:
+	if not level_mode:
+		return
+	var prog := RouteData.node_progress(level_scope, level_node_id)
+	level_required = int(prog.get("total", level_required))
+	level_progress = int(prog.get("green", 0))
+	if level_progress_bar != null:
+		level_progress_bar.configure(prog.get("states", []))
+	if level_modal_bar != null:
+		level_modal_bar.configure(prog.get("states", []))
+
+## 更新关卡题目的右上角状态文字，返回是否成功更新。extra 为附加提示（如“（答错重来）”）。
+func _update_level_meta_label(extra: String) -> bool:
+	if not level_mode or q_meta_label == null or current_q.is_empty():
+		return false
+	var unit := GrammarData.unit_by_id(selected_unit)
+	q_meta_label.text = "已掌握 %d/%d · 连对 6 次变绿 · %s派出%s%s" % [level_progress, level_required, String(unit.get("name", "")), (" · 错题复习" if bool(current_q.get("review", false)) else ""), extra]
+	return true
 
 func _spawn_wrong_elite() -> void:
 	var sx := ENEMY_FRONT_X + randf_range(8.0, 20.0)
@@ -1083,13 +1231,6 @@ func _spawn_wrong_elite() -> void:
 	_spawn_fx(Vector2(sx, float(cfg["y"])), "spawn", Color("#ff7b6b"), 0.55)
 	_popup_text("敌方精英：深渊领主！", Vector2(sx - 90.0, float(cfg["y"]) - 52.0), Color("#ff8a72"))
 	sfx.play("spawn", 0.08)
-
-func _after_correct() -> void:
-	var seq := _answer_seq
-	await get_tree().create_timer(1.6).timeout
-	if battle_over or explaining or seq != _answer_seq:
-		return
-	_load_question()
 
 func _show_wrong_modal() -> void:
 	explaining = true
@@ -1104,7 +1245,9 @@ func _show_wrong_modal() -> void:
 	else:
 		ans_text = String(q.get("answer", ""))
 	wrong_answer_label.text = "正确答案：%s" % ans_text
-	wrong_explain_label.text = "题目：%s\n\n解析：%s" % [String(q.get("stem", "")).replace("\n", " "), String(q.get("explain", ""))]
+	var stem_bb := String(q.get("stem", "")).replace("\n", " ").replace("[", "[lb]")
+	var explain_bb := String(q.get("explain", "")).replace("[", "[lb]")
+	wrong_explain_label.text = "[color=#9fb3a8]题目：[/color]%s\n\n[color=#ffe08a][b][font_size=23]解析：[/font_size][/b][/color][color=#f5e6b8][b]%s[/b][/color]" % [stem_bb, explain_bb]
 	wrong_overlay.visible = true
 
 func _on_wrong_continue() -> void:
@@ -1115,7 +1258,7 @@ func _on_wrong_continue() -> void:
 	_load_question()
 
 func _on_unit_pressed(uid: String) -> void:
-	if battle_over or explaining or level_mode:
+	if battle_over or explaining or paused or level_mode:
 		return
 	if not GrammarData.unit_enabled(uid, enabled_scopes):
 		return
@@ -1359,17 +1502,13 @@ func _update_ally(e: Dictionary, delta: float) -> void:
 				_move_toward(e, enemy["pos"], 0.85, delta)
 		elif e["pos"].x < ENEMY_FRONT_X:
 			_move_toward(e, Vector2(ENEMY_FRONT_X, _road_y(ENEMY_FRONT_X) + float(e.get("lane", 0.0))), 0.85, delta)
-		elif float(e["cooldown"]) <= 0.0:
-			_attack_enemy_base(e)
-			e["cooldown"] = float(e["interval"])
+		# 不自动攻击敌方大本营：只有答对触发的冲锋才能削减敌方大本营
 		return
 	var enemy := _nearest_enemy(e["pos"])
 	if enemy.is_empty():
 		if e["pos"].x < ENEMY_FRONT_X:
 			_move_toward(e, Vector2(ENEMY_FRONT_X, _road_y(ENEMY_FRONT_X) + float(e.get("lane", 0.0))), 1.0, delta)
-		elif float(e["cooldown"]) <= 0.0:
-			_attack_enemy_base(e)
-			e["cooldown"] = float(e["interval"])
+		# 不自动攻击敌方大本营：只有答对触发的冲锋才能削减敌方大本营
 		return
 	var d: float = e["pos"].distance_to(enemy["pos"])
 	if d > float(e["range"]):
@@ -1553,18 +1692,20 @@ func _attack_gate(e: Dictionary) -> void:
 	if gate_hp <= 0.0 and not battle_over:
 		_game_over(false)
 
-func _attack_enemy_base(e: Dictionary) -> void:
-	# 我方单位攻击敌方大本营
-	var dmg := float(e["atk"]) * float(e["atk_mult"]) * 0.5
+func _damage_enemy_base(dmg: float) -> void:
+	# 仅在答对触发冲锋时调用：攻击敌方大本营
 	enemy_hp = maxf(0.0, enemy_hp - dmg)
 	_update_hud()
 	sfx.play("hurt", 0.1)
-	_popup_text("-%d" % int(round(dmg)), Vector2(ENEMY_FRONT_X + 16.0, clampf(e["pos"].y, LANE_Y_MIN, LANE_Y_MAX) - 30.0), Color("#ffe08a"))
+	_popup_text("冲锋 -%d" % int(round(dmg)), Vector2(ENEMY_FRONT_X + 16.0, clampf(_road_y(ENEMY_FRONT_X), LANE_Y_MIN, LANE_Y_MAX) - 30.0), Color("#ffe08a"))
 	if enemy_base_hp_fill != null:
 		UIStyle.flash_color(enemy_base_hp_fill, Color(1.0, 0.6, 0.5, 1.0), 0.18)
 	if enemy_hp <= 0.0 and not battle_over:
 		if level_mode:
-			_on_level_cleared()
+			# 关卡模式：击破敌方大本营不算通关，必须本关全部题目连续答对 6 次变绿。
+			enemy_hp = MAX_ENEMY_HP
+			_update_hud()
+			_popup_text("全部题目变绿才能通关！", Vector2(ENEMY_FRONT_X - 120.0, 200.0), Color("#ffe08a"))
 		else:
 			_game_over(true)
 
@@ -1639,12 +1780,15 @@ func _update_entity_visual(e: Dictionary) -> void:
 func _on_level_cleared() -> void:
 	battle_over = true
 	paused = true
+	_update_level_progress_ui()
+	if level_modal_bar != null:
+		level_modal_bar.configure(RouteData.node_progress(level_scope, level_node_id).get("states", []))
 	LearnData.record_level_clear(RouteData.node_key(level_scope, level_node_id))
 	sfx.play("levelup", 0.0)
 	if level_overlay != null:
 		level_overlay.visible = true
-	var msg := "知识点：%s\n答对 %d 题（通关需 %d） · 答错 %d 题 · 击杀 %d 只怪物" % [
-		String(level_node.get("title", "")), correct_count, level_required, wrong_count, kills]
+	var msg := "知识点：%s\n本关 %d 道题全部连续答对 6 次\n累计答对 %d 题 · 答错 %d 题 · 击杀 %d 只怪物" % [
+		String(level_node.get("title", "")), level_required, correct_count, wrong_count, kills]
 	level_stats_label.text = msg
 	var nodes := RouteData.nodes_for_scope(level_scope)
 	var idx := -1
@@ -1715,4 +1859,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	elif gameover_overlay != null and gameover_overlay.visible:
 		_on_again_pressed()
+		get_viewport().set_input_as_handled()
+	elif next_q_btn != null and next_q_btn.visible:
+		_on_next_question_pressed()
 		get_viewport().set_input_as_handled()

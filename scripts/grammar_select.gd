@@ -1,5 +1,5 @@
 extends Control
-## 语法保卫入口（两页）：第 1 页游戏设置（种族/难度），第 2 页游戏路线（世界地图）。
+## 语法保卫入口（两页）：第 1 页游戏设置（种族），第 2 页游戏路线（世界地图）。
 
 const UIStyle := preload("res://scripts/ui_style.gd")
 const SfxScript := preload("res://scripts/sfx.gd")
@@ -10,21 +10,12 @@ const RouteWorldMap := preload("res://scripts/route_world_map.gd")
 const LearnData := preload("res://scripts/learn_data.gd")
 const MENU_BG := preload("res://data/sprites/background_menu.svg")
 
-const DIFFS := [
-	{"id": "easy", "label": "简单", "desc": "题目较易 · 怪物较弱"},
-	{"id": "normal", "label": "普通", "desc": "标准题目 · 标准怪物"},
-	{"id": "hard", "label": "困难", "desc": "题目较难 · 怪物更强"},
-]
-
 var sfx
 var page := 0
 var page_game: Control
 var page_route: Control
 var title_label: Label
 var subtitle_label: Label
-var difficulty := "normal"
-var difficulty_buttons: Dictionary = {}
-var diff_desc_label: Label
 var summary_game: Label
 var map_view: Control
 var route_hint_label: Label
@@ -35,9 +26,6 @@ func _ready() -> void:
 	theme = UIStyle.make_theme()
 	sfx = SfxScript.new()
 	add_child(sfx)
-	difficulty = String(Selection.grammar_difficulty)
-	if not difficulty in ["easy", "normal", "hard"]:
-		difficulty = "normal"
 	_build_ui()
 	var start_page := 1 if int(Selection.grammar_select_page) == 1 else 0
 	_set_page(start_page, false)
@@ -137,27 +125,9 @@ func _build_game_page() -> void:
 		desc.add_theme_color_override("font_color", UIStyle.COL_MUTED)
 		card.add_child(desc)
 
-	_add_section_label(page_game, "难度", 296)
-	for i in DIFFS.size():
-		var d: Dictionary = DIFFS[i]
-		var btn := Button.new()
-		btn.position = Vector2(140 + i * 120, 288)
-		btn.size = Vector2(110, 48)
-		btn.focus_mode = Control.FOCUS_NONE
-		btn.text = String(d["label"])
-		btn.pressed.connect(_on_diff_pressed.bind(String(d["id"])))
-		UIStyle.add_button_sfx(btn, sfx)
-		page_game.add_child(btn)
-		difficulty_buttons[String(d["id"])] = btn
-	diff_desc_label = Label.new()
-	diff_desc_label.position = Vector2(540, 300)
-	diff_desc_label.add_theme_font_size_override("font_size", 15)
-	diff_desc_label.add_theme_color_override("font_color", UIStyle.COL_MUTED)
-	page_game.add_child(diff_desc_label)
-
 	var info := Panel.new()
-	info.position = Vector2(60, 376)
-	info.size = Vector2(1080, 180)
+	info.position = Vector2(60, 300)
+	info.size = Vector2(1080, 220)
 	info.add_theme_stylebox_override("panel", UIStyle.flat(UIStyle.COL_PANEL, 14, UIStyle.COL_BORDER, 1))
 	page_game.add_child(info)
 
@@ -168,15 +138,15 @@ func _build_game_page() -> void:
 	info_title.add_theme_color_override("font_color", UIStyle.COL_ACCENT)
 	info.add_child(info_title)
 	var info_text := Label.new()
-	info_text.text = "· 种族：目前开放人族，兽族 / 亡灵 / 暗夜精灵后续开放\n· 难度：简单 / 普通 / 困难，决定题目难度与怪物强度\n· 选好后点「下一步：游戏路线」，在总地图上选择区域，沿章节和知识点关卡一级级闯关"
-	info_text.position = Vector2(30, 62)
-	info_text.size = Vector2(1020, 100)
+	info_text.text = "· 种族：目前开放人族，兽族 / 亡灵 / 暗夜精灵后续开放\n· 题目按知识点固定，每道题都要做一遍：答对才能派兵并触发冲锋推进战线\n· 不答题时部队只防守，敌方波次仍会持续到来并变强\n· 选好后点「下一步：游戏路线」，在总地图上选择区域，沿章节和知识点关卡闯关"
+	info_text.position = Vector2(30, 58)
+	info_text.size = Vector2(1020, 140)
 	info_text.add_theme_font_size_override("font_size", 16)
 	info_text.add_theme_color_override("font_color", UIStyle.COL_TEXT)
 	info.add_child(info_text)
 
 	summary_game = Label.new()
-	summary_game.position = Vector2(60, 580)
+	summary_game.position = Vector2(60, 548)
 	summary_game.size = Vector2(1080, 30)
 	summary_game.add_theme_font_size_override("font_size", 15)
 	summary_game.add_theme_color_override("font_color", UIStyle.COL_TEXT)
@@ -273,43 +243,24 @@ func _set_page(p: int, animate: bool = true) -> void:
 	page_route.visible = page == 1
 	if page == 0:
 		title_label.text = "语法保卫 · 游戏设置"
-		subtitle_label.text = "第 1 / 2 步：选择种族与难度 · 种族目前开放人族，其他 3 个敬请期待"
+		subtitle_label.text = "第 1 / 2 步：选择种族 · 种族目前开放人族，其他 3 个敬请期待"
 		next_btn.text = "下一步：游戏路线"
 	else:
 		title_label.text = "语法保卫 · 游戏路线"
 		var total_areas := 0
 		for r in RouteData.regions():
 			total_areas += RouteData.region_node_count(String(r["id"]))
-		subtitle_label.text = "第 2 / 2 步：游戏路线 · 总地图（%d 大区域 · %d 章节 · %d 个知识点关卡 · 每关答对 20 题通关）" % [RouteData.regions().size(), GrammarData.scopes().size(), total_areas]
+		subtitle_label.text = "第 2 / 2 步：游戏路线 · 总地图（%d 大区域 · %d 章节 · %d 个知识点关卡 · 全部题目连续答对 6 次变绿通关）" % [RouteData.regions().size(), GrammarData.scopes().size(), total_areas]
 	_refresh()
 
 func _save_selection() -> void:
 	Selection.grammar_race = "human"
-	Selection.grammar_difficulty = difficulty
 
 func _refresh() -> void:
-	for id in difficulty_buttons:
-		var btn: Button = difficulty_buttons[id]
-		var on: bool = String(id) == difficulty
-		UIStyle.style_button(btn, UIStyle.COL_ACCENT if on else Color("#1a2a22"), Color("#b4f27d") if on else Color("#2c4a3a"), Color("#7cc24c") if on else Color("#122018"), Color("#10231b") if on else UIStyle.COL_TEXT, 17, 9)
-		btn.disabled = false
-	for d in DIFFS:
-		if String(d["id"]) == difficulty:
-			diff_desc_label.text = String(d["desc"])
-	var diff_label := String(GrammarData.DIFFICULTY_LABELS.get(difficulty, difficulty))
-	var diff_desc := ""
-	for d in DIFFS:
-		if String(d["id"]) == difficulty:
-			diff_desc = String(d["desc"])
 	if summary_game != null:
-		summary_game.text = "当前游戏设置：种族 人族 · 难度 %s（%s）" % [diff_label, diff_desc]
+		summary_game.text = "当前游戏设置：种族 人族 · 答对题目触发冲锋推进，答错敌方反扑"
 	if map_view != null and map_view.has_method("refresh"):
 		map_view.refresh()
-
-func _on_diff_pressed(id: String) -> void:
-	difficulty = id
-	_save_selection()
-	_refresh()
 
 func _on_region_chosen(rid: String) -> void:
 	_save_selection()

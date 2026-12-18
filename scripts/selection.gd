@@ -9,9 +9,8 @@ static var question_mode := "choice"
 static var difficulty := "normal"
 ## 每局题量：0=全部，或 20 / 30 / 40 / 50
 static var question_count := 0
-## 语法保卫：种族（当前仅 "human"）、难度、语法范围（可多选，空 = 全部）
+## 语法保卫：种族（当前仅 "human"）、语法范围（可多选，空 = 全部）
 static var grammar_race := "human"
-static var grammar_difficulty := "normal"
 static var grammar_scopes: Array = []
 
 ## 语法保卫 · 游戏路线：来源（game / learn）、当前区域、章节（scope）、知识点关卡（node id）

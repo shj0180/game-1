@@ -10,7 +10,7 @@ const MAP_SIZE := Vector2(1160, 560)
 const USER_MAP_TEX := preload("res://data/sprites/route/world_map_user.jpg")
 const IMG_W := 1517.0
 const IMG_H := 1074.0
-const RIBBON_SIZE := Vector2(200, 38)
+const RIBBON_SIZE := Vector2(250, 38)
 
 # 5 个游戏区域映射到图片上的 5 块大陆（归一化 rect：x, y, w, h）
 const HOTSPOTS := {
@@ -106,7 +106,7 @@ func _build() -> void:
 		btn.add_theme_stylebox_override("hover", StyleBoxEmpty.new())
 		btn.add_theme_stylebox_override("pressed", StyleBoxEmpty.new())
 		btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-		btn.tooltip_text = String(r.get("name", ""))
+		btn.tooltip_text = RouteData.region_tooltip(r)
 		btn.pressed.connect(_on_zone_pressed.bind(rid))
 		btn.mouse_entered.connect(_set_hover.bind(rid))
 		btn.mouse_exited.connect(_set_hover.bind(""))
@@ -143,7 +143,8 @@ func _update_texts() -> void:
 		var rb: Button = _ribbon_buttons[rid]
 		var m := RouteData.region_mastery(rid)
 		var scopes := RouteData.scopes_in_region(rid)
-		rb.text = "%s · %d章 · 掌握 %d%%" % [String(r.get("name", rid)), scopes.size(), int(m.get("score", 0))]
+		rb.text = "%s · %d章 · 掌握 %d%%" % [RouteData.region_title(r), scopes.size(), int(m.get("score", 0))]
+		rb.tooltip_text = RouteData.region_tooltip(r)
 
 func _on_zone_pressed(rid: String) -> void:
 	if _cb.is_valid():

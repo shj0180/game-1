@@ -125,6 +125,8 @@ const NODE_DEFS := {
 static var _built := false
 static var _nodes: Dictionary = {}
 static var _topic_to_node: Dictionary = {}
+static var _node_qids: Dictionary = {}
+static var _q_by_id: Dictionary = {}
 
 static func _build() -> void:
 	if _built:
@@ -132,6 +134,8 @@ static func _build() -> void:
 	_built = true
 	_nodes = {}
 	_topic_to_node = {}
+	_node_qids = {}
+	_q_by_id = {}
 	var by_scope: Dictionary = {}
 	for q in GrammarData.questions():
 		var sid := String(q.get("scope", ""))
@@ -182,6 +186,16 @@ static func _build() -> void:
 			for tp in rest:
 				_topic_to_node[String(tp)] = sid + "/other"
 		_nodes[sid] = list
+	# 建立知识点 → 题目 id/题目对象 的索引（供关卡抽题与进度条使用）
+	for q in GrammarData.questions():
+		var qid := String(q.get("id", ""))
+		_q_by_id[qid] = q
+		var nk := String(_topic_to_node.get(String(q.get("topic", "")), ""))
+		if nk == "":
+			continue
+		if not _node_qids.has(nk):
+			_node_qids[nk] = []
+		_node_qids[nk].append(qid)
 
 static func chapter_bg(sid: String) -> String:
 	return "res://data/sprites/route/chapter_%s.jpg" % sid
@@ -194,6 +208,23 @@ static func region_by_id(rid: String) -> Dictionary:
 		if String(r["id"]) == rid:
 			return r
 	return {}
+
+## 界面展示用区域标题：显示该板块的语法内容（如「词法与动词」），不显示游戏地名。
+static func region_title(r: Dictionary) -> String:
+	var sub := String(r.get("subtitle", ""))
+	return sub if sub != "" else String(r.get("name", ""))
+
+## 区域语法内容概览：标题 + 下辖章节名，用于悬浮提示。
+static func region_tooltip(r: Dictionary) -> String:
+	var names: Array = []
+	for sid in r.get("scopes", []):
+		var sc := GrammarData.scope_by_id(String(sid))
+		if not sc.is_empty():
+			names.append(String(sc.get("title", sid)))
+	var head := region_title(r)
+	if names.is_empty():
+		return head
+	return "%s：%s" % [head, "、".join(names)]
 
 static func scopes_in_region(rid: String) -> Array:
 	var r := region_by_id(rid)
@@ -272,24 +303,78 @@ static func region_cleared_count(rid: String) -> int:
 		c += scope_cleared_count(String(sid))
 	return c
 
+## 不是真游戏关卡，所有知识点关卡都可自由选择，不再有解锁门槛。
 static func node_unlocked(sid: String, index: int) -> bool:
 	var nodes := nodes_for_scope(sid)
-	if index < 0 or index >= nodes.size():
-		return false
-	if index == 0:
-		return true
-	var prev: Dictionary = nodes[index - 1]
-	if LearnData.level_cleared(node_key(sid, String(prev["id"]))):
-		return true
-	var m := node_mastery(sid, String(prev["id"]))
-	return String(m.get("level", "new")) != "new"
+	return index >= 0 and index < nodes.size()
 
+static func node_question_ids(sid: String, nid: String) -> Array:
+	_build()
+	var ids: Array = _node_qids.get(node_key(sid, nid), [])
+	return ids.duplicate()
+
+static func node_questions(sid: String, nid: String) -> Array:
+	_build()
+	var out: Array = []
+	for qid in _node_qids.get(node_key(sid, nid), []):
+		var q = _q_by_id.get(String(qid), {})
+		if typeof(q) == TYPE_DICTIONARY and not q.is_empty():
+			out.append(q)
+	return out
+
+static func node_progress(sid: String, nid: String) -> Dictionary:
+	var ids := node_question_ids(sid, nid)
+	return LearnData.level_progress_summary(node_key(sid, nid), ids)
+
+static func node_question_states(sid: String, nid: String) -> Array:
+	return node_progress(sid, nid).get("states", [])
+
+static func _summarize_states(states: Array) -> Dictionary:
+	var green := 0
+	var red := 0
+	var yellow := 0
+	var empty := 0
+	for st in states:
+		match String(st):
+			"green":
+				green += 1
+			"red":
+				red += 1
+			"yellow":
+				yellow += 1
+			_:
+				empty += 1
+	var total := states.size()
+	return {
+		"total": total, "green": green, "red": red, "yellow": yellow, "empty": empty,
+		"states": states, "cleared": total > 0 and green == total,
+	}
+
+static func scope_question_states(sid: String) -> Array:
+	var out: Array = []
+	for n in nodes_for_scope(sid):
+		out.append_array(node_question_states(sid, String(n["id"])))
+	return out
+
+static func scope_progress(sid: String) -> Dictionary:
+	return _summarize_states(scope_question_states(sid))
+
+static func region_question_states(rid: String) -> Array:
+	var out: Array = []
+	for sid in scopes_in_region(rid):
+		out.append_array(scope_question_states(String(sid)))
+	return out
+
+static func region_progress(rid: String) -> Dictionary:
+	return _summarize_states(region_question_states(rid))
+
+## 章节默认选中：优先第一个未通关的知识点，全部通关则选第 1 关。
 static func next_unlocked_index(sid: String) -> int:
 	var nodes := nodes_for_scope(sid)
 	for i in nodes.size():
-		if node_unlocked(sid, i) and not LearnData.level_cleared(node_key(sid, String(nodes[i]["id"]))):
+		if not LearnData.level_cleared(node_key(sid, String(nodes[i]["id"]))):
 			return i
-	return -1
+	return 0 if not nodes.is_empty() else -1
 
 static func all_topics() -> Array:
 	_build()

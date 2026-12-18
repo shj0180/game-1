@@ -1,5 +1,5 @@
 extends SceneTree
-## 语法保卫入口两页流程：游戏设置 → 游戏路线（总地图）；难度保存与自由守卫。
+## 语法保卫入口两页流程：游戏设置 → 游戏路线（总地图）；自由守卫。
 var failed := false
 
 func expect(cond: bool, msg: String) -> void:
@@ -13,7 +13,6 @@ func _init() -> void:
 func _run() -> void:
 	var Selection = load("res://scripts/selection.gd")
 	var RouteData = load("res://scripts/route_data.gd")
-	Selection.grammar_difficulty = "normal"
 	Selection.grammar_scopes = []
 	Selection.grammar_route_scope = ""
 	Selection.grammar_route_level = ""
@@ -25,11 +24,6 @@ func _run() -> void:
 	expect(s.page == 0, "默认在第 1 页游戏设置")
 	expect(s.page_game.visible and not s.page_route.visible, "第 1 页可见")
 	expect(s.title_label.text.find("游戏设置") >= 0, "第 1 页标题")
-
-	s._on_diff_pressed("hard")
-	expect(s.difficulty == "hard", "难度切换")
-	expect(s.diff_desc_label.text.find("题目较难") >= 0, "难度描述更新")
-	expect(Selection.grammar_difficulty == "hard", "难度立即保存")
 
 	s._on_next_pressed()
 	await process_frame
