@@ -1,6 +1,6 @@
 extends Control
 ## 异形来袭：答对题目囤积子弹，机枪手自动射击沿弯曲道路走来的妖魔鬼怪。
-## 开局选择出题类型：看英文选中文 / 看中文拼写（答对均 +1 子弹；拼写作答时妖魔减速）。
+## 开局选择出题类型：看英文选中文 / 看中文拼写 / 听单词选中文（听发音选中文，答对均 +1 子弹；拼写作答时妖魔减速）。
 ## 开局可选择难度（简单/普通/困难）与每局题量（20/30/40/50/全部）；同一局按权重抽题、允许重复但不会连续出同一题；
 ## 答错隔 3 题重练直到答对；题量模式答满指定题数通关，「全部」模式覆盖所有单词且无待重练后通关。
 ## 难度在开局选定后全程固定，不会中途提升；答错时弹出记忆窗口并暂停游戏。
@@ -30,6 +30,9 @@ const MAX_HP := 100
 const ZOMBIE_DAMAGE := 20
 const BULLETS_CHOICE := 1
 const BULLETS_SPELL := 1
+const QUESTION_MODES := ["choice", "spell", "listening"]
+## 需要键盘拼写的题型（答题期间妖魔减速）
+const TYPING_MODES := ["spell"]
 const SPAWN_INTERVAL := 3.6
 const FIRE_INTERVAL := 0.55
 const NEAR_ATTACK_DIST := 90.0
@@ -96,6 +99,7 @@ var q_phonetic: Label
 var q_area: VBoxContainer
 var q_feedback: Label
 var modal_speaker_btn: Button = null
+var q_play_btn: Button = null
 var advance_timer: Timer
 var spawn_timer := 1.2
 var fire_timer := 0.0
@@ -137,7 +141,9 @@ func _load_selected_words() -> Array:
 	return []
 
 func _build_picker() -> void:
-	qtype = Selection.question_mode if Selection.question_mode in ["choice", "spell"] else "choice"
+	qtype = String(Selection.question_mode)
+	if not qtype in QUESTION_MODES:
+		qtype = "choice"
 	var unique: Array = []
 	var seen := {}
 	for w in words:
@@ -145,6 +151,9 @@ func _build_picker() -> void:
 			continue
 		var key := _word_key(w)
 		if key == "" or seen.has(key):
+			continue
+		# 听单词选中文必须能播放发音；既无音频文件又无系统 TTS 的词不进入该题池
+		if qtype == "listening" and not AudioHelper.has_audio_support(key, w):
 			continue
 		seen[key] = true
 		unique.append(w)
@@ -361,7 +370,9 @@ func _new_question() -> void:
 		_round_complete()
 		return
 	answered = false
-	qtype = Selection.question_mode if Selection.question_mode in ["choice", "spell"] else "choice"
+	qtype = String(Selection.question_mode)
+	if not qtype in QUESTION_MODES:
+		qtype = "choice"
 	var pick: Dictionary = picker.next() if picker != null else {}
 	if pick.is_empty():
 		_round_complete()
@@ -385,16 +396,24 @@ func _new_question() -> void:
 	choice_buttons.clear()
 	answer_edit = null
 	submit_btn = null
+	q_play_btn = null
 	if qtype == "choice":
 		q_type_label.text = "看英文选中文"
 		q_prompt.text = String(pick.get("word", ""))
 		q_phonetic.text = String(pick.get("phonetic", ""))
 		_build_choices(pick)
-	else:
+	elif qtype == "spell":
 		q_type_label.text = "看中文拼写"
 		q_prompt.text = String(pick.get("meaning", ""))
 		q_phonetic.text = ""
 		_build_spell_input()
+	else:
+		# 听单词选中文：不显示英文单词与音标，只播放发音，从 4 个中文意思中选
+		q_type_label.text = "听单词选中文"
+		q_prompt.text = "听发音，选中文"
+		q_phonetic.text = ""
+		_build_listening_input(pick)
+		_play_word.call_deferred()
 
 func _clear_q_area() -> void:
 	for c in q_area.get_children():
@@ -429,6 +448,23 @@ func _build_choices(pick: Dictionary) -> void:
 		UIStyle.add_button_sfx(btn, sfx)
 		q_area.add_child(btn)
 		choice_buttons.append(btn)
+
+## 听单词选中文：大号「再听一遍」按钮 + 4 个中文意思选项（进题时自动播一遍发音）。
+func _build_listening_input(pick: Dictionary) -> void:
+	q_play_btn = Button.new()
+	q_play_btn.text = " 再听一遍"
+	q_play_btn.icon = SPEAKER_ICON
+	q_play_btn.expand_icon = true
+	q_play_btn.add_theme_constant_override("icon_max_width", 32)
+	q_play_btn.focus_mode = Control.FOCUS_NONE
+	q_play_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	q_play_btn.custom_minimum_size = Vector2(0, 74)
+	q_play_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	UIStyle.style_button(q_play_btn, UIStyle.COL_PANEL_LIGHT, Color("#2b4c3c"), Color("#132019"), UIStyle.COL_TEXT, 24, 12)
+	q_play_btn.pressed.connect(_on_play_word_pressed)
+	UIStyle.add_button_sfx(q_play_btn, sfx)
+	q_area.add_child(q_play_btn)
+	_build_choices(pick)
 
 func _build_spell_input() -> void:
 	var row := HBoxContainer.new()
@@ -524,8 +560,11 @@ func _handle_correct() -> void:
 	sfx.play("correct")
 	q_phonetic.text = String(current_word.get("phonetic", ""))
 	_play_word()
-	if qtype == "spell":
+	if qtype in TYPING_MODES:
 		q_feedback.text = "答对了！%s · 子弹 +%d" % [String(current_word.get("word", "")), gain]
+	elif qtype == "listening":
+		q_prompt.text = String(current_word.get("word", ""))
+		q_feedback.text = "答对了！子弹 +%d" % gain
 	else:
 		q_feedback.text = "答对了！子弹 +%d" % gain
 	q_feedback.add_theme_color_override("font_color", UIStyle.COL_ACCENT)
@@ -813,7 +852,7 @@ func _fire() -> void:
 	tw.tween_callback(_on_bullet_hit.bind(z, bullet, target_pos))
 
 func _monster_speed_factor() -> float:
-	return SPELL_SLOW_FACTOR if qtype == "spell" and not answered else 1.0
+	return SPELL_SLOW_FACTOR if qtype in TYPING_MODES and not answered else 1.0
 
 func _on_bullet_hit(z: Dictionary, bullet: Control, hit_pos: Vector2) -> void:
 	if is_instance_valid(bullet):

@@ -15,7 +15,7 @@ const LEVEL_GREEN_MIN_CORRECT := 6
 const LEVEL_GREEN_MIN_PCT := 90
 ## 单词掌握规则：同一玩法下连续答对 3 次算「已掌握」；答过但未达成算「未掌握」；没答过算「未接触」。
 const WORD_MASTERED_STREAK := 3
-const WORD_MODES := ["choice", "spell"]
+const WORD_MODES := ["choice", "spell", "listening"]
 const DATA_VERSION := 3
 
 static var _path := STORE_DEFAULT

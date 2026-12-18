@@ -90,6 +90,29 @@ func _run() -> void:
 	if not chip.is_empty():
 		expect(int(chip["bar"].counts.get("mastered", 0)) == 1, "chip bar shows choice mastery after switching back")
 
+	# 听单词选中文：第三种出题类型，按钮存在、进度独立
+	var has_listening_btn := false
+	for item in scene.mode_buttons:
+		if String(item["id"]) == "listening" and String((item["node"] as Button).text) == "听单词选中文":
+			has_listening_btn = true
+	expect(has_listening_btn, "listening mode button exists")
+	scene._on_mode_pressed("listening")
+	await process_frame
+	expect(scene.question_mode == "listening", "listening mode selected")
+	expect(String(scene.legend_title.text).contains("听单词选中文"), "legend title follows listening mode")
+	expect(String(scene.summary_label.text).contains("听单词选中文"), "summary follows listening mode")
+	counts = scene._progress_counts_for(core_idx, "a_d")
+	expect(int(counts.get("mastered", 0)) == 0 and int(counts.get("unseen", 0)) == 450, "listening mode independent from choice/spell")
+	for k in 3:
+		LD.record_word(w, "core", "a_d", true, "listening")
+	scene._refresh_progress()
+	counts = scene._progress_counts_for(core_idx, "a_d")
+	expect(int(counts.get("mastered", 0)) == 1, "listening mastered after 3 correct")
+	scene._on_mode_pressed("choice")
+	await process_frame
+	counts = scene._progress_counts_for(core_idx, "a_d")
+	expect(int(counts.get("mastered", 0)) == 1, "choice mastery preserved after listening test")
+
 	scene.queue_free()
 	await process_frame
 	print("Book select tests: ", "FAILED" if failed else "passed")

@@ -9,6 +9,7 @@ const LearnData := preload("res://scripts/learn_data.gd")
 const WordProgressBar := preload("res://scripts/word_progress_bar.gd")
 const MENU_BG := preload("res://data/sprites/background_menu.svg")
 const UNIT_CHIP_WIDTH := 286.0
+const MODE_LABELS := {"choice": "看英文选中文", "spell": "看中文拼写", "listening": "听单词选中文"}
 
 var sfx
 var books: Array = []
@@ -49,7 +50,7 @@ func _ready() -> void:
 	if not _unit_exists(cur_unit_id):
 		cur_unit_id = "all"
 	question_mode = String(Selection.question_mode)
-	if question_mode not in ["choice", "spell"]:
+	if question_mode not in LearnData.WORD_MODES:
 		question_mode = "choice"
 	difficulty = String(Selection.difficulty)
 	if difficulty not in ["easy", "normal", "hard"]:
@@ -159,7 +160,7 @@ func _build_ui() -> void:
 	right_box.add_child(legend_row)
 
 	legend_title = Label.new()
-	legend_title.text = "掌握进度 · 看英文选中文"
+	legend_title.text = "掌握进度 · %s" % _mode_label(question_mode)
 	legend_title.add_theme_font_size_override("font_size", 13)
 	legend_title.add_theme_color_override("font_color", UIStyle.COL_TEXT)
 	legend_row.add_child(legend_title)
@@ -207,7 +208,7 @@ func _build_ui() -> void:
 	mode_title.add_theme_color_override("font_color", UIStyle.COL_TEXT)
 	mode_row.add_child(mode_title)
 
-	for item in [["choice", "看英文选中文"], ["spell", "看中文拼写"]]:
+	for item in [["choice", "看英文选中文"], ["spell", "看中文拼写"], ["listening", "听单词选中文"]]:
 		var btn := Button.new()
 		btn.text = String(item[1])
 		btn.focus_mode = Control.FOCUS_NONE
@@ -648,7 +649,7 @@ func _update_summary() -> void:
 					unit_title += " · " + cn
 				break
 	var word_count := _count_words(book, cur_unit_id)
-	var mode_label := "看英文选中文" if question_mode == "choice" else "看中文拼写"
+	var mode_label := _mode_label(question_mode)
 	var diff_labels := {"easy": "简单", "normal": "普通", "hard": "困难"}
 	var count_label := "全部" if question_count == 0 else "%d 题" % question_count
 	summary_label.text = "当前：%s / %s（%d 词） · 题量：%s · 出题：%s · 难度：%s" % [String(book.get("title", "")), unit_title, word_count, count_label, mode_label, String(diff_labels.get(difficulty, "普通"))]
@@ -672,7 +673,7 @@ func _refresh_all() -> void:
 
 func _mode_label(mode: String = "") -> String:
 	var m := question_mode if mode == "" else mode
-	return "看英文选中文" if m == "choice" else "看中文拼写"
+	return String(MODE_LABELS.get(m, "看英文选中文"))
 
 func _update_legend() -> void:
 	if legend_title != null:

@@ -3,7 +3,7 @@ extends RefCounted
 
 static var book_id := "core"
 static var unit_id := "all"
-## 出题类型："choice"=看英文选中文 / "spell"=看中文拼写
+## 出题类型："choice"=看英文选中文 / "spell"=看中文拼写 / "listening"=听单词选中文（听发音选中文）
 static var question_mode := "choice"
 ## 难度："easy"=简单 / "normal"=普通 / "hard"=困难
 static var difficulty := "normal"

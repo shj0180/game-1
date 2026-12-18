@@ -59,6 +59,34 @@ func _run() -> void:
 	expect(int(LD.word_mode_stats("core", "abandon", "spell").get("attempts", 0)) >= 1, "spell answer recorded in spell mode")
 	await create_timer(0.6).timeout
 
+	# 听单词选中文：听发音选中文，同样 +1 子弹并按独立玩法记录
+	scene.answered = false
+	scene.qtype = "listening"
+	scene.current_word = {"word": "abandon", "meaning": "放弃；抛弃", "phonetic": "əˈbændən"}
+	scene._build_choices(scene.current_word)
+	var listening_btn: Button = null
+	for b in scene.choice_buttons:
+		if b.text == "放弃；抛弃":
+			listening_btn = b
+	expect(listening_btn != null, "listening builds 4 Chinese choices")
+	before_bullets = scene.bullets
+	before_correct = scene.correct_count
+	scene._on_choice_pressed("放弃；抛弃", listening_btn)
+	expect(scene.correct_count == before_correct + 1, "listening correct count")
+	expect(scene.bullets == before_bullets + 1, "listening gives 1 bullet")
+	expect(scene.q_prompt.text == "abandon", "listening reveals word after correct answer")
+	expect(scene.q_phonetic.text == "əˈbændən", "listening phonetic shown after correct answer")
+	expect(int(LD.word_mode_stats("core", "abandon", "listening").get("attempts", 0)) >= 1, "listening answer recorded in listening mode")
+	expect(int(LD.word_mode_stats("core", "abandon", "spell").get("attempts", 0)) >= 1, "listening recorded separately from spell")
+	await create_timer(0.6).timeout
+
+	# 听单词选中文答题时妖魔不减速（只有拼写题减速）
+	scene.qtype = "listening"
+	scene.answered = false
+	expect(scene._monster_speed_factor() == 1.0, "listening question does not slow monsters")
+	scene.answered = true
+	expect(scene._monster_speed_factor() == 1.0, "listening answered keeps normal speed")
+
 	# 拼写题答题时妖魔减速
 	scene.qtype = "spell"
 	scene.answered = false
@@ -182,6 +210,37 @@ func _run() -> void:
 	scene2.queue_free()
 	Selection.question_mode = "choice"
 	Selection.difficulty = "normal"
+
+	# 听单词选中文模式：题目区不显示单词与释义，提供「再听一遍」与 4 个中文选项，进题自动播发音
+	Selection.question_mode = "listening"
+	var scene_d = load("res://scenes/battle.tscn").instantiate()
+	root.add_child(scene_d)
+	await process_frame
+	await process_frame
+	expect(scene_d.qtype == "listening", "battle uses listening mode, got %s" % str(scene_d.qtype))
+	expect(scene_d.q_type_label.text == "听单词选中文", "listening label shown, got %s" % scene_d.q_type_label.text)
+	expect(scene_d.q_prompt.text == "听发音，选中文", "listening prompt hides the word, got %s" % scene_d.q_prompt.text)
+	var dict_word := String(scene_d.current_word.get("word", ""))
+	var dict_meaning := String(scene_d.current_word.get("meaning", ""))
+	expect(dict_word != "" and not scene_d.q_prompt.text.contains(dict_word), "listening prompt does not reveal English word")
+	expect(dict_meaning == "" or not scene_d.q_prompt.text.contains(dict_meaning), "listening prompt does not reveal meaning")
+	expect(scene_d.q_phonetic.text == "", "listening hides phonetic before answering")
+	expect(scene_d.answer_edit == null, "listening has no spelling input")
+	expect(scene_d.q_play_btn != null and String(scene_d.q_play_btn.text).contains("再听一遍"), "listening has replay button")
+	expect(scene_d.choice_buttons.size() == 4, "listening has 4 Chinese choices, got %d" % scene_d.choice_buttons.size())
+	var dict_choice_btn: Button = null
+	for b in scene_d.choice_buttons:
+		if b.text == dict_meaning:
+			dict_choice_btn = b
+	expect(dict_choice_btn != null, "listening choices include the correct meaning")
+	expect(scene_d.word_player.stream != null, "listening auto-plays word audio on question start")
+	expect(scene_d._monster_speed_factor() == 1.0, "listening mode does not slow monsters while answering")
+	scene_d.answered = false
+	scene_d._on_choice_pressed(dict_meaning, dict_choice_btn)
+	expect(scene_d.correct_count >= 1, "listening accepts correct Chinese choice")
+	expect(int(LD.word_mode_stats("core", dict_word.to_lower(), "listening").get("attempts", 0)) >= 1, "listening scene records listening mode")
+	scene_d.queue_free()
+	Selection.question_mode = "choice"
 
 	# 音标字体回退（IPA 字形）
 	var UIStyle = load("res://scripts/ui_style.gd")

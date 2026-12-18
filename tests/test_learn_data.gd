@@ -118,6 +118,16 @@ func _run() -> void:
 	LD.record_word(pw, "core", "a_d", true, "spell")
 	LD.record_word(pw, "core", "a_d", true, "spell")
 	expect(LD.word_state("core", "apple", "spell") == "mastered", "spell mastered independently")
+	# 听单词选中文：第三种玩法，进度与选择/拼写各自独立
+	expect(LD.word_state("core", "apple", "listening") == "unseen", "fresh word unseen in listening")
+	LD.record_word(pw, "core", "a_d", true, "listening")
+	expect(LD.word_state("core", "apple", "listening") == "unmastered", "1 listening correct = unmastered")
+	expect(LD.word_state("core", "apple", "choice") == "unmastered", "listening progress does not affect choice")
+	LD.record_word(pw, "core", "a_d", true, "listening")
+	LD.record_word(pw, "core", "a_d", true, "listening")
+	expect(LD.word_state("core", "apple", "listening") == "mastered", "3 listening correct = mastered")
+	pc = LD.word_progress_counts("core", [pw, pb], "listening")
+	expect(int(pc.get("mastered", -1)) == 1 and int(pc.get("unmastered", -1)) == 0 and int(pc.get("unseen", -1)) == 1, "counts listening 1/0/1")
 
 	# 持久化：重新按路径读取，数据仍在
 	LD.record_word(w, "core", "a_d", false)
