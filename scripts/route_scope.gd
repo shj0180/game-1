@@ -455,9 +455,9 @@ func _update_info() -> void:
 	else:
 		lines.append("掌握：未接触 · 还没有在这个知识点答过题")
 	if cleared:
-		lines.append("状态：已通关 · 本关全部 %d 道题均已连续答对 6 次" % int(prog.get("total", 0)))
+		lines.append("状态：已通关 · 本关全部 %d 道题均已达到答对≥6次且正确率≥90%%" % int(prog.get("total", 0)))
 	else:
-		lines.append("状态：可挑战 · 全部题目变绿才通关（做错红色，连续答对 6 次绿色，未做为空，其余黄色）")
+		lines.append("状态：可挑战 · 全部题目变绿才通关（答对≥6次且正确率≥90%变绿，未达标黄色，未做为空）")
 	info_detail.text = "\n".join(lines)
 	start_btn.disabled = false
 	start_btn.text = "再刷一次" if cleared else "开始本关"

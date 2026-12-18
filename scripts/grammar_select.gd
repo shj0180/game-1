@@ -250,7 +250,7 @@ func _set_page(p: int, animate: bool = true) -> void:
 		var total_areas := 0
 		for r in RouteData.regions():
 			total_areas += RouteData.region_node_count(String(r["id"]))
-		subtitle_label.text = "第 2 / 2 步：游戏路线 · 总地图（%d 大区域 · %d 章节 · %d 个知识点关卡 · 全部题目连续答对 6 次变绿通关）" % [RouteData.regions().size(), GrammarData.scopes().size(), total_areas]
+		subtitle_label.text = "第 2 / 2 步：游戏路线 · 总地图（%d 大区域 · %d 章节 · %d 个知识点关卡 · 全部题目答对≥6次且正确率≥90%%变绿通关）" % [RouteData.regions().size(), GrammarData.scopes().size(), total_areas]
 	_refresh()
 
 func _save_selection() -> void:

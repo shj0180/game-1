@@ -42,6 +42,8 @@ func _run() -> void:
 	scene._on_choice_pressed("放弃；抛弃", test_btn)
 	expect(scene.correct_count == before_correct + 1, "choice correct count")
 	expect(scene.bullets == before_bullets + 1, "choice gives 1 bullet")
+	expect(int(LD.word_mode_stats("core", "abandon", "choice").get("attempts", 0)) >= 1, "choice answer recorded in choice mode")
+	expect(int(LD.word_mode_stats("core", "abandon", "spell").get("attempts", 0)) == 0, "choice answer not recorded in spell mode")
 	await create_timer(0.6).timeout
 
 	# 拼写题答对（大小写不敏感，+1 子弹）
@@ -54,6 +56,7 @@ func _run() -> void:
 	expect(scene.correct_count == before_correct + 1, "spell correct count")
 	expect(scene.bullets == before_bullets + 1, "spell gives 1 bullet")
 	expect(scene.q_phonetic.text == "əˈbændən", "phonetic shown after correct answer")
+	expect(int(LD.word_mode_stats("core", "abandon", "spell").get("attempts", 0)) >= 1, "spell answer recorded in spell mode")
 	await create_timer(0.6).timeout
 
 	# 拼写题答题时妖魔减速
@@ -188,57 +191,72 @@ func _run() -> void:
 	if df != null:
 		expect(df.fallbacks.size() >= 1, "IPA fallback font configured")
 
-	# 答错题隔 3 道后重现
+	# 答错题隔 3 道后重现（统一抽题器：到期前不参与加权，到期优先重练）
 	var scene3 = load("res://scenes/battle.tscn").instantiate()
 	root.add_child(scene3)
 	await process_frame
 	await process_frame
 	scene3.qtype = "spell"
 	scene3.answered = false
-	scene3.current_word = {"word": "alpha", "meaning": "阿尔法", "phonetic": "ˈælfə"}
+	var target_word: Dictionary = scene3.current_word.duplicate(true)
+	var target_key := String(target_word.get("word", "")).strip_edges().to_lower()
 	scene3._on_spell_submitted("zzzz")
-	expect(scene3.wrong_retry.size() == 1, "wrong word scheduled for retry")
+	expect(scene3.picker.pending_count() == 1, "wrong word scheduled for retry")
 	scene3._on_wrong_confirm()
 	await create_timer(0.35).timeout
-	expect(String(scene3.current_word.get("word", "")) != "alpha", "wrong word not repeated immediately")
+	expect(scene3._word_key(scene3.current_word) != target_key, "wrong word not repeated immediately")
 	for k in 2:
 		scene3.advance_timer.stop()
 		scene3._new_question()
 		await process_frame
-		expect(String(scene3.current_word.get("word", "")) != "alpha", "wrong word skipped while pending %d" % (k + 2))
+		expect(scene3._word_key(scene3.current_word) != target_key, "wrong word skipped while pending %d" % (k + 2))
 	scene3.advance_timer.stop()
 	scene3._new_question()
 	await process_frame
-	expect(String(scene3.current_word.get("word", "")) == "alpha", "wrong word reappears after 3 other questions, got %s" % str(scene3.current_word.get("word", "")))
+	expect(scene3._word_key(scene3.current_word) == target_key, "wrong word reappears after 3 other questions, got %s" % str(scene3.current_word.get("word", "")))
+	expect(scene3.current_is_retry and scene3.q_index_label.text == "错题复习", "due retry is labeled as review")
 	scene3.queue_free()
 
-	# 每局题量选择 + 同局题目不重复 + 答完通关
+	# 每局候选池不按题量截断；答满题量通关
 	Selection.question_count = 20
 	var scene4 = load("res://scenes/battle.tscn").instantiate()
 	root.add_child(scene4)
 	await process_frame
 	await process_frame
-	expect(scene4.question_plan.size() == 20, "question plan limited to 20, got %s" % str(scene4.question_plan.size()))
-	var plan_keys := {}
-	for w in scene4.question_plan:
-		plan_keys[String(w.get("word", "")).to_lower()] = true
-	expect(plan_keys.size() == scene4.question_plan.size(), "no duplicate words in question plan")
+	expect(scene4.picker.total_count() > 20, "candidate pool not truncated by question count, got %d" % scene4.picker.total_count())
 	expect(scene4.q_index_label.text == "第 1 / 20 题", "progress label shows 1/20, got %s" % scene4.q_index_label.text)
-	scene4.question_plan = [{"word": "apple", "meaning": "苹果"}, {"word": "banana", "meaning": "香蕉"}]
-	scene4.plan_pos = 0
-	scene4.wrong_retry.clear()
-	scene4.question_index = 0
-	scene4.round_finished = false
-	scene4.answered = false
+	scene4.advance_timer.stop()
+	scene4.question_index = 19
 	scene4._new_question()
-	expect(String(scene4.current_word.get("word", "")) == "apple", "plan serves first word")
+	expect(scene4.question_index == 20, "20th question generated")
 	scene4.advance_timer.stop()
 	scene4._new_question()
-	expect(String(scene4.current_word.get("word", "")) == "banana", "plan serves next word")
-	scene4.advance_timer.stop()
-	scene4._new_question()
-	expect(scene4.round_finished, "round completes after all planned questions")
+	expect(scene4.round_finished, "round completes after reaching the target question count")
 	scene4.queue_free()
+
+	# 全部模式：覆盖全部词且无待重练后通关（同局允许重复）
+	Selection.question_count = 0
+	var scene5 = load("res://scenes/battle.tscn").instantiate()
+	root.add_child(scene5)
+	await process_frame
+	await process_frame
+	var cover_words := [{"word": "apple", "meaning": "苹果"}, {"word": "banana", "meaning": "香蕉"}]
+	scene5.picker.setup(cover_words, Callable(scene5, "_word_key"), Callable(scene5, "_word_state"), {"unseen": 1.0}, 3)
+	scene5.question_index = 0
+	scene5.advance_timer.stop()
+	scene5._new_question()
+	expect(scene5.q_index_label.text == "第 1 题 · 已覆盖 1/2", "coverage label shows covered count, got %s" % scene5.q_index_label.text)
+	var cover_first: String = scene5._word_key(scene5.current_word)
+	scene5.picker.record(cover_first, true)
+	scene5.advance_timer.stop()
+	scene5._new_question()
+	expect(scene5._word_key(scene5.current_word) != cover_first, "no immediate repeat in coverage mode")
+	var cover_second: String = scene5._word_key(scene5.current_word)
+	scene5.picker.record(cover_second, true)
+	scene5.advance_timer.stop()
+	scene5._new_question()
+	expect(scene5.round_finished, "all mode completes after covering every word")
+	scene5.queue_free()
 	Selection.question_count = 0
 
 	print("Battle tests: ", "FAILED" if failed else "passed")

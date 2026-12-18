@@ -120,53 +120,72 @@ func _run() -> void:
 	expect(not b.battle_over, "击破敌方基地不算通关")
 	expect(b.enemy_hp == b.MAX_ENEMY_HP, "击破基地后回满血量继续做题")
 	expect(not b.level_overlay.visible, "击破基地不弹通关")
-	# 单题状态：错→红，连对 1..5→黄，连续答对 6 次→绿
+	# 单题状态：不达标（含答错）统一为黄；做对≥6 且正确率≥90% 才绿；曾经变绿后掉到 90% 以下会掉回黄
 	var q0_id := String(all_q[0].get("id", ""))
 	var q1_id := String(all_q[1].get("id", ""))
 	var q2_id := String(all_q[2].get("id", ""))
 	LearnData.record_level_answer(level_key, all_q[0], false)
+	LearnData.record_level_answer(level_key, all_q[0], false)
 	LearnData.record_level_answer(level_key, all_q[1], false)
+	LearnData.record_level_answer(level_key, all_q[1], true)
 	LearnData.record_level_answer(level_key, all_q[2], true)
 	b._update_level_progress_ui()
-	expect(LearnData.level_question_state(level_key, q0_id) == "red", "答错标红")
-	expect(LearnData.level_question_state(level_key, q2_id) == "yellow", "答对 1 次为黄色")
-	expect(b.level_progress_bar.states[0] == "red", "进度条有红色格")
+	expect(LearnData.level_question_state(level_key, q0_id) == "yellow", "答错为黄色（红色已并入黄色）")
+	expect(LearnData.level_question_state(level_key, q1_id) == "yellow", "做对 1 次/共 2 次为黄色")
+	expect(LearnData.level_question_state(level_key, q2_id) == "yellow", "做对 1 次不足 6 次为黄色")
+	expect(b.level_progress_bar.states[0] == "yellow", "进度条没有红色格，答错显示黄色")
 	expect(b.level_progress_bar.states[2] == "yellow", "进度条有黄色格")
-	expect(b.level_progress == 0, "未满 6 次不计入已掌握")
-	for i in 5:
-		LearnData.record_level_answer(level_key, all_q[0], true)
-		expect(LearnData.level_question_state(level_key, q0_id) == "yellow", "连对 %d 次为黄色" % (i + 1))
-		expect(LearnData.level_question_state(level_key, q0_id) != "green", "未满 6 次不变绿")
-	LearnData.record_level_answer(level_key, all_q[0], true)
-	expect(LearnData.level_question_state(level_key, q0_id) == "green", "连续答对 6 次变绿")
+	expect(b.level_progress == 0, "未达标不计入已掌握")
+	for i in 4:
+		LearnData.record_level_answer(level_key, all_q[2], true)
+		expect(LearnData.level_question_state(level_key, q2_id) == "yellow", "做对 %d 次未满 6 次仍为黄" % (i + 2))
+	LearnData.record_level_answer(level_key, all_q[2], true)
+	expect(LearnData.level_question_state(level_key, q2_id) == "green", "6/6 变绿")
 	b._update_level_progress_ui()
-	expect(b.level_progress == 1, "变绿计入已掌握")
-	expect(b.level_progress_bar.states[0] == "green", "进度条绿色格")
-	# 抽题概率：绿题也会出现，但概率低于红/黄；空题最多（权重 5:25:25:30）
-	var counts := {"green": 0, "red": 0, "yellow": 0, "empty": 0}
+	expect(b.level_progress_bar.states[2] == "green", "进度条绿色格")
+	# 绿题再答错：6/7 = 85.7% < 90% → 掉回黄
+	LearnData.record_level_answer(level_key, all_q[2], false)
+	expect(LearnData.level_question_state(level_key, q2_id) == "yellow", "绿题答错后正确率不足 90% 掉黄")
+	# 再用 3 次答对回到 9/10 = 90% 且答对≥6 → 重新变绿
+	for i in 3:
+		LearnData.record_level_answer(level_key, all_q[2], true)
+	expect(LearnData.level_question_state(level_key, q2_id) == "green", "9/10 = 90% 且答对≥6 恢复绿")
+	# 边界：16/18 ≈ 88.9% 仍黄；18/20 = 90% 变绿
+	for i in 16:
+		LearnData.record_level_answer(level_key, all_q[0], true)
+	expect(LearnData.level_question_state(level_key, q0_id) == "yellow", "16/18 ≈ 88.9% 仍黄")
+	for i in 2:
+		LearnData.record_level_answer(level_key, all_q[0], true)
+	expect(LearnData.level_question_state(level_key, q0_id) == "green", "18/20 = 90% 且答对≥6 变绿")
+	b._update_level_progress_ui()
+	expect(b.level_progress == 2, "两道绿题计入已掌握")
+	# 抽题概率：绿题也会出现，但低于黄/空（权重 5:25:30）；黄题概率高于绿题，空题最多
+	var counts := {"green": 0, "yellow": 0, "empty": 0}
 	seed(42)
 	for i in 8000:
 		var pq: Dictionary = b._pick_level_question()
 		var pid := String(pq.get("id", ""))
-		if pid == q0_id:
+		if pid == q0_id or pid == q2_id:
 			counts["green"] += 1
 		elif pid == q1_id:
-			counts["red"] += 1
-		elif pid == q2_id:
 			counts["yellow"] += 1
 		else:
 			counts["empty"] += 1
 	expect(counts["green"] > 0, "绿题也会被抽到")
-	expect(counts["red"] > 0 and counts["yellow"] > 0 and counts["empty"] > 0, "各状态桶都可能被抽到")
-	expect(counts["empty"] > 2500, "空题占比最高（权重归一化后约 35%%；empty=%d）" % counts["empty"])
-	expect(counts["green"] < counts["red"], "绿题概率低于红题 (green=%d red=%d)" % [counts["green"], counts["red"]])
-	expect(counts["red"] > counts["green"] * 3, "红题概率明显高于绿题 (green=%d red=%d)" % [counts["green"], counts["red"]])
+	expect(counts["yellow"] > 0 and counts["empty"] > 0, "黄/空状态桶都可能被抽到")
+	expect(counts["empty"] > 2500, "空题占比最高（empty=%d）" % counts["empty"])
+	expect(counts["yellow"] > counts["green"], "黄题概率高于绿题 (green=%d yellow=%d)" % [counts["green"], counts["yellow"]])
+	expect(counts["yellow"] > counts["green"] * 3, "黄题概率明显高于绿题 (green=%d yellow=%d)" % [counts["green"], counts["yellow"]])
 	# 除最后一题外全部变绿，只差最后一题
 	var last_q: Dictionary = all_q[all_q.size() - 1]
 	var last_id := String(last_q.get("id", ""))
 	for i in all_q.size() - 1:
-		for j in 6:
+		var guard_green := 0
+		var qid_i := String(all_q[i].get("id", ""))
+		while LearnData.level_question_state(level_key, qid_i) != "green" and guard_green < 100:
+			guard_green += 1
 			LearnData.record_level_answer(level_key, all_q[i], true)
+		expect(LearnData.level_question_state(level_key, qid_i) == "green", "前置题目补到绿色: " + qid_i)
 	# 随机抽到最后一题就答对，累积到 6 次变绿才通关
 	var guard := 0
 	while not b.battle_over and guard < 8000:

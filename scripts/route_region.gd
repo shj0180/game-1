@@ -168,7 +168,7 @@ func _build_ui() -> void:
 		lb.add_theme_color_override("font_color", UIStyle.COL_TEXT)
 		legend.add_child(lb)
 	var tip := Label.new()
-	tip.text = "点击章节关卡 → 进入章节知识点地图；每关全部题目连续答对 6 次变绿才通关，所有关卡都可自由选择。"
+	tip.text = "点击章节关卡 → 进入章节知识点地图；每关全部题目答对≥6次且正确率≥90%变绿才通关，所有关卡都可自由选择。"
 	tip.position = Vector2(24, 42)
 	tip.add_theme_font_size_override("font_size", 13)
 	tip.add_theme_color_override("font_color", UIStyle.COL_MUTED)

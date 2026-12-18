@@ -5,7 +5,10 @@ const UIStyle := preload("res://scripts/ui_style.gd")
 const SfxScript := preload("res://scripts/sfx.gd")
 const WordBank := preload("res://scripts/word_bank.gd")
 const Selection := preload("res://scripts/selection.gd")
+const LearnData := preload("res://scripts/learn_data.gd")
+const WordProgressBar := preload("res://scripts/word_progress_bar.gd")
 const MENU_BG := preload("res://data/sprites/background_menu.svg")
+const UNIT_CHIP_WIDTH := 286.0
 
 var sfx
 var books: Array = []
@@ -23,8 +26,10 @@ var unit_chips: Array = []
 var units_box: VBoxContainer
 var summary_label: Label
 var units_scroll: ScrollContainer
+var legend_title: Label
 var _unit_panels: Dictionary = {}
 var _unit_chips_by_book: Dictionary = {}
+var _book_progress: Array = []
 
 func _ready() -> void:
 	theme = UIStyle.make_theme()
@@ -125,7 +130,7 @@ func _build_ui() -> void:
 	for i in books.size():
 		var card := _make_book_card(books[i], i)
 		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		card.custom_minimum_size = Vector2(0, 52)
+		card.custom_minimum_size = Vector2(0, 68)
 		book_list.add_child(card)
 		book_cards.append(card)
 
@@ -143,12 +148,45 @@ func _build_ui() -> void:
 	margin.add_theme_constant_override("margin_bottom", 12)
 	panel.add_child(margin)
 
+	var right_box := VBoxContainer.new()
+	right_box.add_theme_constant_override("separation", 6)
+	margin.add_child(right_box)
+
+	# 进度条图例（与语法关卡的进度条风格一致）
+	var legend_row := HBoxContainer.new()
+	legend_row.add_theme_constant_override("separation", 10)
+	legend_row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	right_box.add_child(legend_row)
+
+	legend_title = Label.new()
+	legend_title.text = "掌握进度 · 看英文选中文"
+	legend_title.add_theme_font_size_override("font_size", 13)
+	legend_title.add_theme_color_override("font_color", UIStyle.COL_TEXT)
+	legend_row.add_child(legend_title)
+
+	for st in WordProgressBar.STATE_ORDER:
+		var dot_col: Color = WordProgressBar.STATE_COLORS[st]
+		if st == "unseen":
+			# 未接触是暗灰，图例圆点提亮一点以便在深色面板上辨认
+			dot_col = Color("#587864")
+		var dot := Label.new()
+		dot.text = "●"
+		dot.add_theme_font_size_override("font_size", 11)
+		dot.add_theme_color_override("font_color", dot_col)
+		legend_row.add_child(dot)
+		var txt := Label.new()
+		txt.text = String(WordProgressBar.STATE_LABELS[st])
+		txt.add_theme_font_size_override("font_size", 11)
+		txt.add_theme_color_override("font_color", UIStyle.COL_MUTED)
+		txt.tooltip_text = "同一玩法下连续答对 %d 次 = 已掌握；答错会清零" % LearnData.WORD_MASTERED_STREAK
+		legend_row.add_child(txt)
+
 	units_scroll = ScrollContainer.new()
 	units_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	units_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 	units_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	units_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	margin.add_child(units_scroll)
+	right_box.add_child(units_scroll)
 
 	units_box = VBoxContainer.new()
 	units_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -280,12 +318,12 @@ func _make_book_card(book: Dictionary, idx: int) -> PanelContainer:
 	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	margin.add_theme_constant_override("margin_left", 8)
 	margin.add_theme_constant_override("margin_right", 8)
-	margin.add_theme_constant_override("margin_top", 2)
-	margin.add_theme_constant_override("margin_bottom", 2)
+	margin.add_theme_constant_override("margin_top", 3)
+	margin.add_theme_constant_override("margin_bottom", 3)
 	card.add_child(margin)
 	var vb := VBoxContainer.new()
 	vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	vb.add_theme_constant_override("separation", 0)
+	vb.add_theme_constant_override("separation", 2)
 	margin.add_child(vb)
 	var t := Label.new()
 	t.text = String(book.get("title", ""))
@@ -303,6 +341,18 @@ func _make_book_card(book: Dictionary, idx: int) -> PanelContainer:
 	s.add_theme_font_size_override("font_size", 10)
 	s.add_theme_color_override("font_color", UIStyle.COL_MUTED)
 	vb.add_child(s)
+	# 每本词书的三态掌握进度条（随当前出题类型变化）
+	var bar: WordProgressBar = WordProgressBar.new()
+	bar.custom_minimum_size = Vector2(0, 5)
+	bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	vb.add_child(bar)
+	var ratio := Label.new()
+	ratio.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ratio.clip_text = true
+	ratio.add_theme_font_size_override("font_size", 9)
+	ratio.add_theme_color_override("font_color", UIStyle.COL_MUTED)
+	vb.add_child(ratio)
+	_book_progress.append({"bar": bar, "ratio": ratio, "card": card})
 	return card
 
 func _on_book_card_input(event: InputEvent, idx: int) -> void:
@@ -340,12 +390,18 @@ func _style_book_cards() -> void:
 	for i in book_cards.size():
 		var card: PanelContainer = book_cards[i]
 		var selected := i == cur_book_index
-		card.add_theme_stylebox_override("panel", UIStyle.flat(
+		var sb := UIStyle.flat(
 			UIStyle.COL_PANEL_LIGHT if selected else UIStyle.COL_PANEL,
 			10,
 			UIStyle.COL_ACCENT if selected else UIStyle.COL_BORDER,
 			2 if selected else 1
-		))
+		)
+		# 卡片内已有 MarginContainer，清掉 flat() 自带的 16/10 内边距，避免卡片被撑高
+		sb.content_margin_left = 0
+		sb.content_margin_right = 0
+		sb.content_margin_top = 0
+		sb.content_margin_bottom = 0
+		card.add_theme_stylebox_override("panel", sb)
 
 func _count_words(book: Dictionary, unit_id: String) -> int:
 	if unit_id == "all":
@@ -386,7 +442,7 @@ func _get_units_panel(idx: int) -> VBoxContainer:
 	all_flow.add_theme_constant_override("h_separation", 10)
 	all_flow.add_theme_constant_override("v_separation", 8)
 	box.add_child(all_flow)
-	all_flow.add_child(_make_chip(chips, "all", "全部单元", int(book.get("count", 0))))
+	all_flow.add_child(_make_chip(chips, idx, "all", "全部单元", int(book.get("count", 0))))
 
 	var last_module := "__init__"
 	var flow: HFlowContainer = null
@@ -412,21 +468,68 @@ func _get_units_panel(idx: int) -> VBoxContainer:
 			label = "Unit %s · %s" % [uid.substr(1), cn]
 		elif cn != "":
 			label += " · " + cn
-		flow.add_child(_make_chip(chips, uid, label, int(u.get("words", []).size())))
+		flow.add_child(_make_chip(chips, idx, uid, label, int(u.get("words", []).size())))
 	_unit_panels[idx] = box
 	_unit_chips_by_book[idx] = chips
 	return box
 
-func _make_chip(chips: Array, id: String, label: String, count: int) -> Button:
-	var btn := Button.new()
-	btn.text = "%s (%d)" % [label, count]
-	btn.focus_mode = Control.FOCUS_NONE
-	btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	btn.custom_minimum_size = Vector2(0, 40)
-	btn.pressed.connect(_on_unit_chip_pressed.bind(id))
-	UIStyle.add_button_sfx(btn, sfx)
-	chips.append({"id": id, "node": btn})
-	return btn
+func _make_chip(chips: Array, book_idx: int, id: String, label: String, count: int) -> PanelContainer:
+	var card := PanelContainer.new()
+	card.mouse_filter = Control.MOUSE_FILTER_STOP
+	card.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	card.custom_minimum_size = Vector2(UNIT_CHIP_WIDTH, 58)
+	card.tooltip_text = "%s (%d 词)" % [label, count]
+	card.gui_input.connect(_on_chip_input.bind(id))
+	var margin := MarginContainer.new()
+	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	margin.add_theme_constant_override("margin_left", 9)
+	margin.add_theme_constant_override("margin_right", 9)
+	margin.add_theme_constant_override("margin_top", 4)
+	margin.add_theme_constant_override("margin_bottom", 4)
+	card.add_child(margin)
+	var vb := VBoxContainer.new()
+	vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vb.add_theme_constant_override("separation", 2)
+	margin.add_child(vb)
+	var top := HBoxContainer.new()
+	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	top.add_theme_constant_override("separation", 6)
+	vb.add_child(top)
+	var title := Label.new()
+	title.text = label
+	title.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title.clip_text = true
+	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	title.add_theme_font_size_override("font_size", 14)
+	title.add_theme_color_override("font_color", UIStyle.COL_TEXT)
+	top.add_child(title)
+	var cnt := Label.new()
+	cnt.text = "%d 词" % count
+	cnt.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cnt.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	cnt.add_theme_font_size_override("font_size", 10)
+	cnt.add_theme_color_override("font_color", UIStyle.COL_MUTED)
+	top.add_child(cnt)
+	var bar: WordProgressBar = WordProgressBar.new()
+	bar.custom_minimum_size = Vector2(0, 6)
+	bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	vb.add_child(bar)
+	var ratio := Label.new()
+	ratio.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ratio.clip_text = true
+	ratio.add_theme_font_size_override("font_size", 10)
+	ratio.add_theme_color_override("font_color", UIStyle.COL_MUTED)
+	vb.add_child(ratio)
+	var item := {"id": id, "book_idx": book_idx, "node": card, "bar": bar, "ratio": ratio, "title": title, "count": cnt}
+	chips.append(item)
+	_refresh_chip(item)
+	return card
+
+func _on_chip_input(event: InputEvent, id: String) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		sfx.play("click")
+		_on_unit_chip_pressed(id)
 
 ## 页面显示后逐帧把其余词书的单元面板建好并缓存；每次只建一本，避免阻塞画面。
 func _warm_units_cache() -> void:
@@ -439,12 +542,27 @@ func _warm_units_cache() -> void:
 
 func _style_chips() -> void:
 	for item in unit_chips:
-		var btn: Button = item["node"]
+		var card: PanelContainer = item["node"]
 		var selected := String(item["id"]) == cur_unit_id
-		if selected:
-			UIStyle.style_button(btn, UIStyle.COL_ACCENT, Color("#b4f27d"), Color("#7cc24c"), Color("#10231b"), 16, 9)
-		else:
-			UIStyle.style_button(btn, UIStyle.COL_PANEL_LIGHT, Color("#2b4c3c"), Color("#132019"), UIStyle.COL_TEXT, 16, 9)
+		var sb := UIStyle.flat(
+			UIStyle.COL_ACCENT if selected else UIStyle.COL_PANEL_LIGHT,
+			9,
+			UIStyle.COL_ACCENT if selected else UIStyle.COL_BORDER,
+			2 if selected else 1
+		)
+		sb.content_margin_left = 0
+		sb.content_margin_right = 0
+		sb.content_margin_top = 0
+		sb.content_margin_bottom = 0
+		card.add_theme_stylebox_override("panel", sb)
+		var fg: Color = Color("#10231b") if selected else UIStyle.COL_TEXT
+		var sub_fg: Color = Color("#10231b") if selected else UIStyle.COL_MUTED
+		var title: Label = item["title"]
+		var cnt: Label = item["count"]
+		var ratio: Label = item["ratio"]
+		title.add_theme_color_override("font_color", fg)
+		cnt.add_theme_color_override("font_color", sub_fg)
+		ratio.add_theme_color_override("font_color", sub_fg)
 
 func _on_unit_chip_pressed(id: String) -> void:
 	if id == cur_unit_id:
@@ -460,6 +578,8 @@ func _on_mode_pressed(mode: String) -> void:
 		return
 	question_mode = mode
 	_style_mode_buttons()
+	_refresh_progress()
+	_update_legend()
 	_update_summary()
 
 func _style_mode_buttons() -> void:
@@ -544,7 +664,76 @@ func _refresh_all() -> void:
 	_style_book_cards()
 	_style_mode_buttons()
 	_style_difficulty_buttons()
+	_update_legend()
+	_refresh_progress()
 	_refresh_selection()
+
+# ---------------- 掌握进度 ----------------
+
+func _mode_label(mode: String = "") -> String:
+	var m := question_mode if mode == "" else mode
+	return "看英文选中文" if m == "choice" else "看中文拼写"
+
+func _update_legend() -> void:
+	if legend_title != null:
+		legend_title.text = "掌握进度 · %s" % _mode_label()
+
+## 三态比例文字（最后一项用减法补齐，保证百分比之和为 100）。
+## compact=true 用于左栏较窄的词书卡片（不带空格与分隔点）。
+func _ratio_text(counts: Dictionary, compact: bool = false) -> String:
+	var total := int(counts.get("total", 0))
+	if total <= 0:
+		return "暂无单词"
+	var pm := int(round(100.0 * float(int(counts.get("mastered", 0))) / float(total)))
+	var pu := int(round(100.0 * float(int(counts.get("unmastered", 0))) / float(total)))
+	var pn := maxi(0, 100 - pm - pu)
+	if compact:
+		return "已掌握%d%% 未掌握%d%% 未接触%d%%" % [pm, pu, pn]
+	return "已掌握 %d%% · 未掌握 %d%% · 未接触 %d%%" % [pm, pu, pn]
+
+func _progress_counts_for(book_idx: int, unit_id: String) -> Dictionary:
+	if book_idx < 0 or book_idx >= books.size():
+		return {"total": 0, "mastered": 0, "unmastered": 0, "unseen": 0}
+	var book: Dictionary = books[book_idx]
+	var words: Array = WordBank.book_words(book, unit_id)
+	return LearnData.word_progress_counts(String(book.get("id", "")), words, question_mode)
+
+func _refresh_chip(item: Dictionary) -> void:
+	var counts := _progress_counts_for(int(item.get("book_idx", 0)), String(item.get("id", "all")))
+	var bar: WordProgressBar = item["bar"]
+	bar.configure(counts)
+	var ratio: Label = item["ratio"]
+	ratio.text = _ratio_text(counts)
+	ratio.tooltip_text = "共 %d 个 · 已掌握 %d · 未掌握 %d · 未接触 %d" % [
+		int(counts.get("total", 0)), int(counts.get("mastered", 0)),
+		int(counts.get("unmastered", 0)), int(counts.get("unseen", 0)),
+	]
+
+## 刷新全部词书卡片与已构建的单元卡片的进度条（出题类型切换时调用）。
+func _refresh_progress() -> void:
+	for i in book_cards.size():
+		if i >= _book_progress.size():
+			break
+		var item: Dictionary = _book_progress[i]
+		var counts := _progress_counts_for(i, "all")
+		var bar: WordProgressBar = item["bar"]
+		bar.configure(counts)
+		var ratio: Label = item["ratio"]
+		ratio.text = _ratio_text(counts, true)
+		ratio.tooltip_text = "共 %d 个 · 已掌握 %d · 未掌握 %d · 未接触 %d" % [
+			int(counts.get("total", 0)), int(counts.get("mastered", 0)),
+			int(counts.get("unmastered", 0)), int(counts.get("unseen", 0)),
+		]
+		var card: PanelContainer = item["card"]
+		var book: Dictionary = books[i]
+		card.tooltip_text = "%s\n%s\n共 %d 词 · 已掌握 %d · 未掌握 %d · 未接触 %d" % [
+			String(book.get("title", "")), String(book.get("subtitle", "")),
+			int(counts.get("total", 0)), int(counts.get("mastered", 0)),
+			int(counts.get("unmastered", 0)), int(counts.get("unseen", 0)),
+		]
+	for idx in _unit_chips_by_book:
+		for item in _unit_chips_by_book[idx]:
+			_refresh_chip(item)
 
 func _on_start_pressed() -> void:
 	Selection.book_id = String(books[cur_book_index].get("id", "core"))

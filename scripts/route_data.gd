@@ -331,22 +331,19 @@ static func node_question_states(sid: String, nid: String) -> Array:
 
 static func _summarize_states(states: Array) -> Dictionary:
 	var green := 0
-	var red := 0
 	var yellow := 0
 	var empty := 0
 	for st in states:
 		match String(st):
 			"green":
 				green += 1
-			"red":
-				red += 1
 			"yellow":
 				yellow += 1
 			_:
 				empty += 1
 	var total := states.size()
 	return {
-		"total": total, "green": green, "red": red, "yellow": yellow, "empty": empty,
+		"total": total, "green": green, "yellow": yellow, "empty": empty,
 		"states": states, "cleared": total > 0 and green == total,
 	}
 

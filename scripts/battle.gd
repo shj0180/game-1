@@ -1,9 +1,11 @@
 extends Control
 ## 异形来袭：答对题目囤积子弹，机枪手自动射击沿弯曲道路走来的妖魔鬼怪。
 ## 开局选择出题类型：看英文选中文 / 看中文拼写（答对均 +1 子弹；拼写作答时妖魔减速）。
-## 开局可选择难度（简单/普通/困难）与每局题量（20/30/40/50/全部）；同一局题目不重复，答完即通关。
+## 开局可选择难度（简单/普通/困难）与每局题量（20/30/40/50/全部）；同一局按权重抽题、允许重复但不会连续出同一题；
+## 答错隔 3 题重练直到答对；题量模式答满指定题数通关，「全部」模式覆盖所有单词且无待重练后通关。
 ## 难度在开局选定后全程固定，不会中途提升；答错时弹出记忆窗口并暂停游戏。
 
+const QuestionPickerScript := preload("res://scripts/question_picker.gd")
 const UIStyle := preload("res://scripts/ui_style.gd")
 const LearnData := preload("res://scripts/learn_data.gd")
 const SfxScript := preload("res://scripts/sfx.gd")
@@ -34,6 +36,8 @@ const NEAR_ATTACK_DIST := 90.0
 const SPELL_SLOW_FACTOR := 0.5
 const BULLET_TRAVEL_TIME := 0.34
 const WRONG_RETRY_GAP := 3
+## 单词抽题权重：已掌握 / 未掌握 / 未接触（按当前玩法各自的掌握状态）
+const WORD_PICK_WEIGHTS := {"mastered": 5.0, "unmastered": 25.0, "unseen": 30.0}
 const DIFFICULTY_PRESETS := {
 	"easy": {"label": "简单", "speed": 0.85, "spawn": 4.2},
 	"normal": {"label": "普通", "speed": 1.0, "spawn": 3.6},
@@ -64,10 +68,8 @@ var game_over := false
 var qtype := ""
 var current_word: Dictionary = {}
 var last_word := ""
-var wrong_retry: Array = []
+var picker = null
 var used_word_keys: Array = []
-var question_plan: Array = []
-var plan_pos := 0
 var current_is_retry := false
 var round_finished := false
 var answered := false
@@ -109,7 +111,7 @@ func _ready() -> void:
 		words = WordBank.load_all()
 	if words.is_empty():
 		words = [{"word": "abandon", "meaning": "放弃；抛弃"}]
-	_build_question_plan()
+	_build_picker()
 	var difficulty_key := String(Selection.difficulty)
 	if not DIFFICULTY_PRESETS.has(difficulty_key):
 		difficulty_key = "normal"
@@ -134,7 +136,8 @@ func _load_selected_words() -> Array:
 			return WordBank.book_words(b, Selection.unit_id)
 	return []
 
-func _build_question_plan() -> void:
+func _build_picker() -> void:
+	qtype = Selection.question_mode if Selection.question_mode in ["choice", "spell"] else "choice"
 	var unique: Array = []
 	var seen := {}
 	for w in words:
@@ -145,12 +148,12 @@ func _build_question_plan() -> void:
 			continue
 		seen[key] = true
 		unique.append(w)
-	unique.shuffle()
-	var limit := int(Selection.question_count)
-	if limit > 0 and unique.size() > limit:
-		unique.resize(limit)
-	question_plan = unique
-	plan_pos = 0
+	# 候选池始终是整个所选范围，不再按题量截断；题量只决定本局答多少题
+	picker = QuestionPickerScript.new()
+	picker.setup(unique, Callable(self, "_word_key"), Callable(self, "_word_state"), WORD_PICK_WEIGHTS, WRONG_RETRY_GAP)
+
+func _word_state(key: String) -> String:
+	return LearnData.word_state(String(Selection.book_id), key, qtype)
 
 func _build_ui() -> void:
 	var bg := ColorRect.new()
@@ -343,54 +346,42 @@ func _update_hud() -> void:
 
 # ---------------- 题目 ----------------
 
+func _should_finish_round() -> bool:
+	if game_over or round_finished:
+		return false
+	var limit := int(Selection.question_count)
+	if limit > 0:
+		return question_index >= limit
+	return picker != null and picker.coverage_complete()
+
 func _new_question() -> void:
 	if game_over or round_finished:
 		return
+	if _should_finish_round():
+		_round_complete()
+		return
 	answered = false
-	question_index += 1
-	current_is_retry = false
-	var pick: Dictionary = {}
-	# 0) 持久错题库中到期未复习的单词优先（按时间与错误次数安排）
-	var due_word: Dictionary = LearnData.take_due_word(String(Selection.book_id), String(Selection.unit_id), _used_word_keys())
-	if not due_word.is_empty():
-		pick = due_word
-		current_is_retry = true
-	# 1) 本局内到期的错题重练
-	if pick.is_empty():
-		for i in wrong_retry.size():
-			var entry: Dictionary = wrong_retry[i]
-			if int(entry.get("due_index", 0)) <= question_index:
-				pick = entry["word"]
-				wrong_retry.remove_at(i)
-				current_is_retry = true
-				break
-	# 2) 从本局题池按顺序取新词（洗牌后不重复）
-	while pick.is_empty() and plan_pos < question_plan.size():
-		var cand: Dictionary = question_plan[plan_pos]
-		plan_pos += 1
-		if not used_word_keys.has(_word_key(cand)):
-			pick = cand
-	# 3) 新词出完但还有未到期的错题，直接安排复习
-	if pick.is_empty() and not wrong_retry.is_empty():
-		pick = wrong_retry[0]["word"]
-		wrong_retry.remove_at(0)
-		current_is_retry = true
-	# 4) 题池与错题都清空 → 通关
+	qtype = Selection.question_mode if Selection.question_mode in ["choice", "spell"] else "choice"
+	var pick: Dictionary = picker.next() if picker != null else {}
 	if pick.is_empty():
 		_round_complete()
 		return
+	question_index += 1
+	current_is_retry = picker.last_was_retry()
 	last_word = String(pick.get("word", ""))
 	current_word = pick
 	var used_key := _word_key(pick)
 	if not used_word_keys.has(used_key):
 		used_word_keys.append(used_key)
-	qtype = Selection.question_mode if Selection.question_mode in ["choice", "spell"] else "choice"
 	_clear_q_area()
 	q_feedback.text = ""
+	var limit := int(Selection.question_count)
 	if current_is_retry:
 		q_index_label.text = "错题复习"
+	elif limit > 0:
+		q_index_label.text = "第 %d / %d 题" % [question_index, limit]
 	else:
-		q_index_label.text = "第 %d / %d 题" % [plan_pos, question_plan.size()]
+		q_index_label.text = "第 %d 题 · 已覆盖 %d/%d" % [question_index, picker.coverage_count(), picker.total_count()]
 	choice_buttons.clear()
 	answer_edit = null
 	submit_btn = null
@@ -524,7 +515,9 @@ func _used_word_keys() -> Array:
 	return used_word_keys
 
 func _handle_correct() -> void:
-	LearnData.record_word(current_word, String(Selection.book_id), String(current_word.get("unit", Selection.unit_id)), true)
+	LearnData.record_word(current_word, String(Selection.book_id), String(current_word.get("unit", Selection.unit_id)), true, qtype)
+	if picker != null:
+		picker.record(_word_key(current_word), true)
 	correct_count += 1
 	var gain: int = BULLETS_CHOICE if qtype == "choice" else BULLETS_SPELL
 	bullets += gain
@@ -544,19 +537,11 @@ func _handle_correct() -> void:
 func _word_key(data: Dictionary) -> String:
 	return String(data.get("word", "")).strip_edges().to_lower()
 
-func _schedule_wrong_retry() -> void:
-	var key := _word_key(current_word)
-	var due_index := question_index + 1 + WRONG_RETRY_GAP
-	for entry in wrong_retry:
-		if _word_key(entry["word"]) == key:
-			entry["due_index"] = due_index
-			return
-	wrong_retry.append({"word": current_word.duplicate(true), "due_index": due_index})
-
 func _handle_wrong() -> void:
-	LearnData.record_word(current_word, String(Selection.book_id), String(current_word.get("unit", Selection.unit_id)), false)
+	LearnData.record_word(current_word, String(Selection.book_id), String(current_word.get("unit", Selection.unit_id)), false, qtype)
+	if picker != null:
+		picker.record(_word_key(current_word), false)
 	sfx.play("wrong")
-	_schedule_wrong_retry()
 	q_phonetic.text = String(current_word.get("phonetic", ""))
 	q_feedback.text = "答错了，正确答案：%s（%s）" % [
 		String(current_word.get("word", "")),
@@ -1112,7 +1097,7 @@ func _round_complete() -> void:
 	vb.add_child(title)
 	var stats := Label.new()
 	stats.text = "共 %d 题 · 答对 %d 次\n消灭 %d 只妖魔 · 用时 %d 秒" % [
-		question_plan.size(), correct_count, kills, int(game_time)
+		question_index, correct_count, kills, int(game_time)
 	]
 	stats.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	stats.add_theme_font_size_override("font_size", 22)

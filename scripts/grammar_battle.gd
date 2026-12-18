@@ -1,6 +1,7 @@
 extends Control
 ## 语法保卫：答对语法题派出对应人族兵种，抵挡从上方涌来的怪物。
 
+const QuestionPickerScript := preload("res://scripts/question_picker.gd")
 const UIStyle := preload("res://scripts/ui_style.gd")
 const SfxScript := preload("res://scripts/sfx.gd")
 const GrammarData := preload("res://scripts/grammar_data.gd")
@@ -34,8 +35,11 @@ const ALLY_BASE_CENTER := Vector2(70, 316)
 const ENEMY_BASE_CENTER := Vector2(1130, 154)
 const ROAD_PTS := [Vector2(0, 330.0), Vector2(50, 320.4), Vector2(100, 310.9), Vector2(150, 301.8), Vector2(200, 293.0), Vector2(250, 284.5), Vector2(300, 276.2), Vector2(350, 268.3), Vector2(400, 260.6), Vector2(450, 253.3), Vector2(500, 246.2), Vector2(550, 239.3), Vector2(600, 232.6), Vector2(650, 225.8), Vector2(700, 218.7), Vector2(750, 211.6), Vector2(800, 204.3), Vector2(850, 196.8), Vector2(900, 189.3), Vector2(950, 181.6), Vector2(1000, 174.0), Vector2(1050, 166.2), Vector2(1100, 158.4), Vector2(1150, 150.6), Vector2(1200, 142.7)]
 ## 关卡抽题权重（按题目当前状态分桶；只对仍有题目的桶按相对权重随机，自动归一化）
-## 绿=连续答对≥6次，红=最近答错，黄=答对未满6次，空=未做过
-const LEVEL_PICK_WEIGHTS := {"green": 5.0, "red": 25.0, "yellow": 25.0, "empty": 30.0}
+## 绿=答对≥6次且正确率≥90%，黄=做过但未达标（含绿掉黄），空=未做过
+const LEVEL_PICK_WEIGHTS := {"green": 5.0, "yellow": 25.0, "empty": 30.0}
+## 自由守卫抽题权重（按知识点掌握度映射）：未接触 30 / 初步了解或熟悉 25 / 精通 5
+const FREE_GUARD_WEIGHTS := {"new": 30.0, "intro": 25.0, "familiar": 25.0, "mastered": 5.0}
+const WRONG_RETRY_GAP := 3
 ## 目标答题节奏：简单 12 秒 / 普通 10 秒 / 困难 8 秒一题（选择题口径）
 const ANSWER_TIME_BASE := 10.0
 const ANSWER_TIME_FILL_FACTOR := 1.25
@@ -95,6 +99,10 @@ var gameover_stats_label: Label
 var enabled_scopes: Array = []
 var selected_unit := "swordsman"
 var used_question_ids: Array = []
+var level_picker = null
+var free_picker = null
+var free_picker_unit := ""
+var free_topic_by_id: Dictionary = {}
 var question_ids_used: Array = []
 var current_q: Dictionary = {}
 var question_no := 0
@@ -126,7 +134,7 @@ var diff_gate_dmg := 1.0
 var _tex_cache: Dictionary = {}
 var _fog_layers: Array = []
 var _fx_time := 0.0
-# 关卡模式（从游戏路线 / 知识地图的章节页进入）：只考该知识点下的题目，全部题目连续答对 6 次变绿才通关
+# 关卡模式（从游戏路线 / 知识地图的章节页进入）：只考该知识点下的题目，全部题目做到答对≥6次且正确率≥90%变绿才通关
 var level_mode := false
 var level_scope := ""
 var level_node_id := ""
@@ -946,10 +954,7 @@ func _load_question() -> void:
 	var unit := GrammarData.unit_by_id(selected_unit)
 	if unit.is_empty():
 		return
-	var unit_scopes: Array = GrammarData.scopes_for_unit(selected_unit, enabled_scopes)
-	var topic_filter: Array = level_topic_filter if level_mode else []
 	var q := {}
-	var is_review := false
 	if level_mode:
 		_update_level_progress_ui()
 		var summary := RouteData.node_progress(level_scope, level_node_id)
@@ -964,12 +969,7 @@ func _load_question() -> void:
 			q_stem_label.text = "当前关卡没有可用题目，请返回选择其他关卡。"
 			return
 	else:
-		q = LearnData.take_due_grammar(unit_scopes, String(unit["qtype"]), used_question_ids, topic_filter)
-		is_review = not q.is_empty()
-		if is_review:
-			used_question_ids.append(String(q.get("id", "")))
-		else:
-			q = GrammarData.pick_question(unit_scopes, String(unit["qtype"]), "normal", used_question_ids, topic_filter)
+		q = _pick_free_question()
 	current_q = q
 	question_no += 1
 	if q.is_empty():
@@ -979,10 +979,10 @@ func _load_question() -> void:
 		return
 	if level_mode:
 		q_topic_label.text = "关卡 · %s · 第 %d 题" % [String(level_node.get("title", "")), question_no]
-		q_meta_label.text = "已掌握 %d/%d · 连对 6 次变绿 · %s派出%s" % [level_progress, level_required, String(unit["name"]), "（答错重来）" if LearnData.level_question_state(RouteData.node_key(level_scope, level_node_id), String(q.get("id", ""))) == "red" else ""]
+		q_meta_label.text = "已掌握 %d/%d · 答对≥6次且正确率≥90%%变绿 · 派出%s" % [level_progress, level_required, String(unit["name"])]
 	else:
 		q_topic_label.text = "%s · 第 %d 题" % [GrammarData.scope_title(String(q.get("scope", ""))), question_no]
-		q_meta_label.text = "%s · %s派出%s" % ["选择题" if String(unit["qtype"]) == "choice" else "填空题", ("错题复习 · " if is_review else ""), String(unit["name"])]
+		q_meta_label.text = "%s · 派出%s" % ["选择题" if String(unit["qtype"]) == "choice" else "填空题", String(unit["name"])]
 	q_stem_label.text = String(q.get("stem", ""))
 	_refresh_notes(q)
 	_update_learning_strip(q)
@@ -1103,8 +1103,13 @@ func _update_learning_strip(q: Dictionary) -> void:
 
 func _handle_answer(ok: bool) -> void:
 	LearnData.record_grammar(current_q, ok)
+	var qid := String(current_q.get("id", ""))
 	if level_mode:
 		LearnData.record_level_answer(RouteData.node_key(level_scope, level_node_id), current_q, ok)
+		if level_picker != null:
+			level_picker.record(qid, ok)
+	elif free_picker != null:
+		free_picker.record(qid, ok)
 	if ok:
 		correct_count += 1
 		_update_hud()
@@ -1134,7 +1139,7 @@ func _handle_answer(ok: bool) -> void:
 		_enemy_counterattack()
 		if level_mode:
 			_update_level_progress_ui()
-			_update_level_meta_label("（答错重来）")
+			_update_level_meta_label("")
 		_show_wrong_modal()
 
 ## 答对触发全军冲锋：只有这次冲锋能削减敌方大本营，避免剩余兵力自动推平。
@@ -1169,41 +1174,62 @@ func _on_next_question_pressed() -> void:
 	paused = false
 	_load_question()
 
-## 关卡模式抽题：按题目状态分桶加权随机。绿题也会出现，只是概率更低；只对非空桶归一化权重。
+## 关卡模式抽题：共用 QuestionPicker，按题目状态（绿/黄/空）分桶加权，
+## 同局可重复但不连续同题，答错隔 3 题重练。
 func _pick_level_question() -> Dictionary:
-	var all_q := RouteData.node_questions(level_scope, level_node_id)
-	var key := RouteData.node_key(level_scope, level_node_id)
-	var buckets := {"green": [], "red": [], "yellow": [], "empty": []}
-	for q in all_q:
-		var st := LearnData.level_question_state(key, String(q.get("id", "")))
-		if not buckets.has(st):
-			st = "empty"
-		buckets[st].append(q)
-	var total_weight := 0.0
-	for st in ["green", "red", "yellow", "empty"]:
-		if not buckets[st].is_empty():
-			total_weight += float(LEVEL_PICK_WEIGHTS.get(st, 0.0))
-	if total_weight <= 0.0:
-		return {}
-	var r := randf() * total_weight
-	var chosen := ""
-	for st in ["green", "red", "yellow", "empty"]:
-		if buckets[st].is_empty():
-			continue
-		r -= float(LEVEL_PICK_WEIGHTS.get(st, 0.0))
-		if r <= 0.0:
-			chosen = st
-			break
-	if chosen == "":
-		for st in ["green", "red", "yellow", "empty"]:
-			if not buckets[st].is_empty():
-				chosen = st
-	if chosen == "":
-		return {}
-	var arr: Array = buckets[chosen]
-	var q: Dictionary = arr[randi() % arr.size()]
-	used_question_ids.append(String(q.get("id", "")))
+	if level_picker == null:
+		var all_q := RouteData.node_questions(level_scope, level_node_id)
+		level_picker = QuestionPickerScript.new()
+		level_picker.setup(all_q, Callable(self, "_grammar_question_key"), Callable(self, "_level_question_state"), LEVEL_PICK_WEIGHTS, WRONG_RETRY_GAP)
+	var q: Dictionary = level_picker.next()
+	if not q.is_empty():
+		used_question_ids.append(String(q.get("id", "")))
 	return q
+
+func _grammar_question_key(q: Dictionary) -> String:
+	return String(q.get("id", ""))
+
+func _level_question_state(qid: String) -> String:
+	var st := LearnData.level_question_state(RouteData.node_key(level_scope, level_node_id), qid)
+	return st if LEVEL_PICK_WEIGHTS.has(st) else "empty"
+
+## 自由守卫抽题：按知识点掌握度加权（未接触 30 / 初步了解或熟悉 25 / 精通 5），
+## 答错隔 3 题重练。
+func _pick_free_question() -> Dictionary:
+	if free_picker == null or free_picker_unit != selected_unit:
+		_build_free_picker()
+	if free_picker == null:
+		return {}
+	var q: Dictionary = free_picker.next()
+	if not q.is_empty():
+		used_question_ids.append(String(q.get("id", "")))
+	return q
+
+func _build_free_picker() -> void:
+	free_picker = null
+	free_topic_by_id.clear()
+	free_picker_unit = selected_unit
+	var unit := GrammarData.unit_by_id(selected_unit)
+	if unit.is_empty():
+		return
+	var scopes: Array = GrammarData.scopes_for_unit(selected_unit, enabled_scopes)
+	var qtype := String(unit.get("qtype", "choice"))
+	# 与原先一致：优先普通难度；普通难度无题时再合并其它难度
+	var items: Array = GrammarData.pool_for(scopes, qtype, "normal", [])
+	if items.is_empty():
+		for d in ["easy", "hard"]:
+			items.append_array(GrammarData.pool_for(scopes, qtype, d, []))
+	if items.is_empty():
+		return
+	for q in items:
+		free_topic_by_id[String(q.get("id", ""))] = String(q.get("topic", ""))
+	free_picker = QuestionPickerScript.new()
+	free_picker.setup(items, Callable(self, "_grammar_question_key"), Callable(self, "_free_question_state"), FREE_GUARD_WEIGHTS, WRONG_RETRY_GAP)
+
+func _free_question_state(qid: String) -> String:
+	var mastery := LearnData.grammar_mastery(String(free_topic_by_id.get(qid, "")))
+	var lv := String(mastery.get("level", "new"))
+	return lv if FREE_GUARD_WEIGHTS.has(lv) else "new"
 
 func _update_level_progress_ui() -> void:
 	if not level_mode:
@@ -1216,12 +1242,12 @@ func _update_level_progress_ui() -> void:
 	if level_modal_bar != null:
 		level_modal_bar.configure(prog.get("states", []))
 
-## 更新关卡题目的右上角状态文字，返回是否成功更新。extra 为附加提示（如“（答错重来）”）。
-func _update_level_meta_label(extra: String) -> bool:
+## 更新关卡题目的右上角状态文字，返回是否成功更新。
+func _update_level_meta_label(extra: String = "") -> bool:
 	if not level_mode or q_meta_label == null or current_q.is_empty():
 		return false
 	var unit := GrammarData.unit_by_id(selected_unit)
-	q_meta_label.text = "已掌握 %d/%d · 连对 6 次变绿 · %s派出%s%s" % [level_progress, level_required, String(unit.get("name", "")), (" · 错题复习" if bool(current_q.get("review", false)) else ""), extra]
+	q_meta_label.text = "已掌握 %d/%d · 答对≥6次且正确率≥90%%变绿 · 派出%s" % [level_progress, level_required, String(unit.get("name", ""))]
 	return true
 
 func _spawn_wrong_elite() -> void:
@@ -1702,7 +1728,7 @@ func _damage_enemy_base(dmg: float) -> void:
 		UIStyle.flash_color(enemy_base_hp_fill, Color(1.0, 0.6, 0.5, 1.0), 0.18)
 	if enemy_hp <= 0.0 and not battle_over:
 		if level_mode:
-			# 关卡模式：击破敌方大本营不算通关，必须本关全部题目连续答对 6 次变绿。
+			# 关卡模式：击破敌方大本营不算通关，必须本关全部题目答对≥6次且正确率≥90%变绿。
 			enemy_hp = MAX_ENEMY_HP
 			_update_hud()
 			_popup_text("全部题目变绿才能通关！", Vector2(ENEMY_FRONT_X - 120.0, 200.0), Color("#ffe08a"))
@@ -1787,7 +1813,7 @@ func _on_level_cleared() -> void:
 	sfx.play("levelup", 0.0)
 	if level_overlay != null:
 		level_overlay.visible = true
-	var msg := "知识点：%s\n本关 %d 道题全部连续答对 6 次\n累计答对 %d 题 · 答错 %d 题 · 击杀 %d 只怪物" % [
+	var msg := "知识点：%s\n本关 %d 道题全部达到答对≥6次且正确率≥90%%\n累计答对 %d 题 · 答错 %d 题 · 击杀 %d 只怪物" % [
 		String(level_node.get("title", "")), level_required, correct_count, wrong_count, kills]
 	level_stats_label.text = msg
 	var nodes := RouteData.nodes_for_scope(level_scope)

@@ -9,9 +9,14 @@ const LEVEL_LABELS := {"new": "未接触", "intro": "初步了解", "familiar": 
 ## 错误次数 1..7 对应的下次复习间隔（分钟）：10 分钟 → 1 小时 → 4 小时 → 1 天 → 2 天 → 4 天 → 7 天
 const BASE_STEPS_MIN := [10, 60, 240, 1440, 2880, 5760, 10080]
 
-## 关卡通关规则：每道题需连续答对 6 次才变绿，本关全部题目变绿才算真正通关。
-const LEVEL_GREEN_STREAK := 6
-const DATA_VERSION := 2
+## 关卡通关规则：每道题做对次数≥6 且正确率≥90% 才变绿；未达标（含曾经变绿后掉下来）为黄；没做过为空。红已并入黄。
+## 本关全部题目变绿才算真正通关。
+const LEVEL_GREEN_MIN_CORRECT := 6
+const LEVEL_GREEN_MIN_PCT := 90
+## 单词掌握规则：同一玩法下连续答对 3 次算「已掌握」；答过但未达成算「未掌握」；没答过算「未接触」。
+const WORD_MASTERED_STREAK := 3
+const WORD_MODES := ["choice", "spell"]
+const DATA_VERSION := 3
 
 static var _path := STORE_DEFAULT
 static var _data: Dictionary = {}
@@ -54,11 +59,16 @@ static func _ensure() -> void:
 		d["levels"] = {}
 	if typeof(d.get("level_progress")) != TYPE_DICTIONARY:
 		d["level_progress"] = {}
-	if int(d.get("version", 1)) < DATA_VERSION:
-		# 旧规则（答满 12/20 题即通关）作废：通关状态重算，逐题进度从零开始。
-		d["levels"] = {}
-		if int(d.get("version", 1)) < 2:
+	if typeof(d.get("word_progress")) != TYPE_DICTIONARY:
+		d["word_progress"] = {}
+	var old_ver := int(d.get("version", 1))
+	if old_ver < DATA_VERSION:
+		if old_ver < 2:
+			# 旧规则（答满 12/20 题即通关）作废：通关状态重算，逐题进度从零开始。
+			d["levels"] = {}
 			d["level_progress"] = {}
+		elif old_ver < 3:
+			_migrate_level_records_v2(d)
 		d["version"] = DATA_VERSION
 		_data = d
 		_save()
@@ -69,7 +79,34 @@ static func _ensure() -> void:
 	_migrate_legacy_scopes()
 
 static func _fresh_data() -> Dictionary:
-	return {"version": DATA_VERSION, "wrong": {}, "stats": {"grammar": {}, "words": {}}, "levels": {}, "level_progress": {}}
+	return {"version": DATA_VERSION, "wrong": {}, "stats": {"grammar": {}, "words": {}}, "levels": {}, "level_progress": {}, "word_progress": {}}
+
+## v2 → v3：关卡逐题记录由 {streak, wrong} 迁移为 {attempts, correct}。
+## 旧规则只保存当前连对与最近是否做错：把 streak 视为历史答对数，最近答错记一次未答对，尽量保留原有绿题。
+static func _migrate_level_records_v2(d: Dictionary) -> void:
+	var lp = d.get("level_progress", {})
+	if typeof(lp) != TYPE_DICTIONARY:
+		d["level_progress"] = {}
+		return
+	for node_key in lp.keys():
+		var by_node = lp[node_key]
+		if typeof(by_node) != TYPE_DICTIONARY:
+			lp[node_key] = {}
+			continue
+		for qid in by_node.keys():
+			var rec = by_node[qid]
+			if typeof(rec) != TYPE_DICTIONARY:
+				by_node.erase(qid)
+				continue
+			if rec.has("attempts") or rec.has("correct"):
+				continue
+			var streak := int(rec.get("streak", 0))
+			var was_wrong := bool(rec.get("wrong", false))
+			rec["correct"] = streak
+			rec["attempts"] = streak + (1 if was_wrong else 0)
+			rec.erase("streak")
+			rec.erase("wrong")
+			by_node[qid] = rec
 
 static func _migrate_legacy_scopes() -> void:
 	var legacy := ["lexical", "tense", "sentence", "clause", "special"]
@@ -199,7 +236,7 @@ static func record_grammar(question: Dictionary, correct: bool) -> void:
 	_update_wrong("grammar:" + String(question.get("id", "")), _grammar_snapshot(question), correct)
 	_save()
 
-static func record_word(word: Dictionary, book_id: String, unit_id: String, correct: bool) -> void:
+static func record_word(word: Dictionary, book_id: String, unit_id: String, correct: bool, mode: String = "choice") -> void:
 	if word.is_empty():
 		return
 	var w := String(word.get("word", "")).strip_edges()
@@ -212,6 +249,25 @@ static func record_word(word: Dictionary, book_id: String, unit_id: String, corr
 	if uid == "":
 		uid = "all"
 	var bid := book_id if book_id != "" else "core"
+	var qmode := mode if mode in WORD_MODES else "choice"
+	# 按玩法分别记录单词掌握进度：同一玩法下连续答对 WORD_MASTERED_STREAK 次算掌握，答错清零。
+	var wp: Dictionary = _data["word_progress"]
+	if not wp.has(bid):
+		wp[bid] = {}
+	var key := w.to_lower()
+	if not wp[bid].has(key) or typeof(wp[bid][key]) != TYPE_DICTIONARY:
+		wp[bid][key] = {}
+	var by_mode: Dictionary = wp[bid][key]
+	if not by_mode.has(qmode) or typeof(by_mode[qmode]) != TYPE_DICTIONARY:
+		by_mode[qmode] = {"attempts": 0, "correct": 0, "streak": 0, "last_correct": false}
+	var mst: Dictionary = by_mode[qmode]
+	mst["attempts"] = int(mst.get("attempts", 0)) + 1
+	mst["last_correct"] = correct
+	if correct:
+		mst["correct"] = int(mst.get("correct", 0)) + 1
+		mst["streak"] = int(mst.get("streak", 0)) + 1
+	else:
+		mst["streak"] = 0
 	var ws: Dictionary = _data["stats"]["words"]
 	var label := bid + ":" + uid
 	if not ws.has(label):
@@ -229,6 +285,50 @@ static func record_word(word: Dictionary, book_id: String, unit_id: String, corr
 	}
 	_update_wrong("word:" + w.to_lower(), snapshot, correct)
 	_save()
+
+## 某词在指定玩法下的统计（attempts / correct / streak）。
+static func word_mode_stats(book_id: String, word: String, mode: String) -> Dictionary:
+	_ensure()
+	var bid := book_id if book_id != "" else "core"
+	var qmode := mode if mode in WORD_MODES else "choice"
+	var wp: Dictionary = _data["word_progress"]
+	var by_book = wp.get(bid, {})
+	if typeof(by_book) != TYPE_DICTIONARY:
+		return {}
+	var by_word = by_book.get(word.strip_edges().to_lower(), {})
+	if typeof(by_word) != TYPE_DICTIONARY:
+		return {}
+	var st = by_word.get(qmode, {})
+	if typeof(st) != TYPE_DICTIONARY:
+		return {}
+	return st
+
+## 某词在指定玩法下的掌握状态：mastered（已掌握）/ unmastered（未掌握）/ unseen（未接触）。
+static func word_state(book_id: String, word: String, mode: String) -> String:
+	var st := word_mode_stats(book_id, word, mode)
+	var attempts := int(st.get("attempts", 0))
+	if attempts <= 0:
+		return "unseen"
+	if int(st.get("streak", 0)) >= WORD_MASTERED_STREAK:
+		return "mastered"
+	return "unmastered"
+
+## 统计一组单词在指定玩法下的三态数量。
+static func word_progress_counts(book_id: String, words: Array, mode: String) -> Dictionary:
+	_ensure()
+	var out := {"total": 0, "mastered": 0, "unmastered": 0, "unseen": 0}
+	for w in words:
+		if typeof(w) != TYPE_DICTIONARY:
+			continue
+		var state := word_state(book_id, String(w.get("word", "")), mode)
+		out["total"] = int(out["total"]) + 1
+		if state == "mastered":
+			out["mastered"] = int(out["mastered"]) + 1
+		elif state == "unmastered":
+			out["unmastered"] = int(out["unmastered"]) + 1
+		else:
+			out["unseen"] = int(out["unseen"]) + 1
+	return out
 
 ## 取一道到期未复习的语法错题（匹配当前语法范围与题型）。
 static func take_due_grammar(scope_id, qtype: String, used_ids: Array, topic_filter: Array = []) -> Dictionary:
@@ -405,15 +505,15 @@ static func record_level_clear(key: String) -> void:
 	_data["levels"][key] = true
 	_save()
 
-## 关卡逐题状态：green（连续答对 6 次）/ red（最近一次做错）/ yellow（答对过但未满 6 连）/ empty（未作答）。
+## 关卡逐题状态：green（答对≥6次且正确率≥90%）/ yellow（做过但未达标，含绿掉黄）/ empty（未作答）。
 static func _state_from_record(rec: Dictionary) -> String:
-	if int(rec.get("streak", 0)) >= LEVEL_GREEN_STREAK:
+	var attempts := int(rec.get("attempts", 0))
+	if attempts <= 0:
+		return "empty"
+	var correct := int(rec.get("correct", 0))
+	if correct >= LEVEL_GREEN_MIN_CORRECT and correct * 100 >= attempts * LEVEL_GREEN_MIN_PCT:
 		return "green"
-	if bool(rec.get("wrong", false)):
-		return "red"
-	if int(rec.get("streak", 0)) > 0:
-		return "yellow"
-	return "empty"
+	return "yellow"
 
 static func level_question_state(node_key: String, qid: String) -> String:
 	_ensure()
@@ -425,17 +525,18 @@ static func level_question_state(node_key: String, qid: String) -> String:
 		return "empty"
 	return _state_from_record(rec)
 
-static func level_question_streak(node_key: String, qid: String) -> int:
+## 某道关卡题的累计作答统计：{attempts, correct}。
+static func level_question_stats(node_key: String, qid: String) -> Dictionary:
 	_ensure()
 	var by_node = _data.get("level_progress", {}).get(node_key, {})
 	if typeof(by_node) != TYPE_DICTIONARY:
-		return 0
+		return {"attempts": 0, "correct": 0}
 	var rec = by_node.get(qid, {})
 	if typeof(rec) != TYPE_DICTIONARY:
-		return 0
-	return int(rec.get("streak", 0))
+		return {"attempts": 0, "correct": 0}
+	return {"attempts": int(rec.get("attempts", 0)), "correct": int(rec.get("correct", 0))}
 
-## 记录一道关卡题目的作答，返回这道题的最新状态。
+## 记录一道关卡题目的作答（累计答对次数/总次数），返回这道题的最新状态。
 static func record_level_answer(node_key: String, question: Dictionary, correct: bool) -> String:
 	if node_key == "" or question.is_empty():
 		return "empty"
@@ -450,13 +551,12 @@ static func record_level_answer(node_key: String, question: Dictionary, correct:
 	var by_node: Dictionary = _data["level_progress"][node_key]
 	var rec = by_node.get(qid, {})
 	if typeof(rec) != TYPE_DICTIONARY:
-		rec = {"streak": 0, "wrong": false}
+		rec = {"attempts": 0, "correct": 0}
+	rec["attempts"] = int(rec.get("attempts", 0)) + 1
 	if correct:
-		rec["streak"] = int(rec.get("streak", 0)) + 1
-		rec["wrong"] = false
-	else:
-		rec["streak"] = 0
-		rec["wrong"] = true
+		rec["correct"] = int(rec.get("correct", 0)) + 1
+	elif not rec.has("correct"):
+		rec["correct"] = 0
 	by_node[qid] = rec
 	_save()
 	return _state_from_record(rec)
@@ -466,7 +566,6 @@ static func level_progress_summary(node_key: String, question_ids: Array) -> Dic
 	_ensure()
 	var states: Array = []
 	var green := 0
-	var red := 0
 	var yellow := 0
 	var empty := 0
 	for qid in question_ids:
@@ -475,8 +574,6 @@ static func level_progress_summary(node_key: String, question_ids: Array) -> Dic
 		match st:
 			"green":
 				green += 1
-			"red":
-				red += 1
 			"yellow":
 				yellow += 1
 			_:
@@ -485,7 +582,6 @@ static func level_progress_summary(node_key: String, question_ids: Array) -> Dic
 	return {
 		"total": total,
 		"green": green,
-		"red": red,
 		"yellow": yellow,
 		"empty": empty,
 		"states": states,

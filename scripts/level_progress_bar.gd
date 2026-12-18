@@ -1,17 +1,15 @@
 extends Control
 ## 关卡逐题进度条：每一道题占一格。
-## 绿色 = 该题已连续答对 6 次；黄色 = 答对过但未满 6 连；红色 = 最近一次做错；空 = 还没做过。
+## 绿色 = 做对次数≥6 且正确率≥90%；黄色 = 做过但未达标（含曾经变绿后掉下来）；空 = 还没做过。
 
-const GREEN_STREAK := 6
 const STATE_COLORS := {
 	"green": Color("#6fd65a"),
 	"yellow": Color("#f4c542"),
-	"red": Color("#e5614f"),
 	"empty": Color("#22362b"),
 }
 const BG_COLOR := Color("#101d17")
 const BORDER_COLOR := Color("#2c4a38")
-const LEGEND_TEXT := "绿=连续答对6次  黄=答对未满6次  红=做错  空=未做"
+const LEGEND_TEXT := "绿=答对≥6次且正确率≥90%  黄=未达标  空=未做"
 
 var states: Array = []
 

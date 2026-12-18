@@ -91,6 +91,34 @@ func _run() -> void:
 	LD.record_word(w, "core", "a_d", true)
 	expect(LD.wrong_count("word") == 0, "word removed after 3 correct")
 
+	# 单词掌握进度：按玩法（看英文选中文 / 看中文拼写）分别统计三态
+	LD.reset_for_tests()
+	LD.set_now_override(t0)
+	var pw := {"word": "Apple", "meaning": "苹果", "unit": "a_d"}
+	var pb := {"word": "banana", "meaning": "香蕉", "unit": "a_d"}
+	expect(LD.word_state("core", "apple", "choice") == "unseen", "fresh word unseen in choice")
+	expect(LD.word_state("core", "apple", "spell") == "unseen", "fresh word unseen in spell")
+	LD.record_word(pw, "core", "a_d", true, "choice")
+	expect(LD.word_state("core", "apple", "choice") == "unmastered", "1 correct = unmastered")
+	expect(LD.word_state("core", "apple", "spell") == "unseen", "choice progress does not affect spell")
+	var pc: Dictionary = LD.word_progress_counts("core", [pw, pb], "choice")
+	expect(int(pc.get("mastered", -1)) == 0 and int(pc.get("unmastered", -1)) == 1 and int(pc.get("unseen", -1)) == 1, "counts choice 0/1/1, got " + str(pc))
+	LD.record_word(pw, "core", "a_d", true, "choice")
+	LD.record_word(pw, "core", "a_d", true, "choice")
+	expect(LD.word_state("core", "apple", "choice") == "mastered", "3 in a row = mastered")
+	LD.record_word(pw, "core", "a_d", true, "choice")
+	LD.record_word(pw, "core", "a_d", false, "choice")
+	expect(LD.word_state("core", "apple", "choice") == "unmastered", "wrong resets streak below mastered")
+	LD.record_word(pw, "core", "a_d", false, "spell")
+	expect(LD.word_state("core", "apple", "spell") == "unmastered", "spell tracked separately")
+	pc = LD.word_progress_counts("core", [pw, pb], "spell")
+	expect(int(pc.get("mastered", -1)) == 0 and int(pc.get("unmastered", -1)) == 1 and int(pc.get("unseen", -1)) == 1, "counts spell 0/1/1")
+	LD.record_word(pw, "core", "a_d", true, "spell")
+	LD.record_word(pw, "core", "a_d", true, "spell")
+	LD.record_word(pw, "core", "a_d", true, "spell")
+	LD.record_word(pw, "core", "a_d", true, "spell")
+	expect(LD.word_state("core", "apple", "spell") == "mastered", "spell mastered independently")
+
 	# 持久化：重新按路径读取，数据仍在
 	LD.record_word(w, "core", "a_d", false)
 	LD.set_store_path(path)
@@ -103,6 +131,31 @@ func _run() -> void:
 	LD.set_store_path(path)
 	var grecs: Array = LD.wrong_records("grammar")
 	expect(grecs.size() == 1 and String(grecs[0].get("scope", "")) == "noun_article", "legacy scope migrated on load")
+	# v2 → v3 迁移：旧 {streak, wrong} 转为 {attempts, correct}，尽量保留原有绿题
+	var old_path := "user://test_learn_data_migrate.json"
+	var old_file := FileAccess.open(old_path, FileAccess.WRITE)
+	old_file.store_string(JSON.stringify({
+		"version": 2,
+		"wrong": {},
+		"stats": {"grammar": {}, "words": {}},
+		"levels": {"k": true},
+		"level_progress": {"k": {
+			"q1": {"streak": 6, "wrong": false},
+			"q2": {"streak": 2, "wrong": false},
+			"q3": {"streak": 0, "wrong": true},
+		}},
+		"word_progress": {},
+	}))
+	old_file.close()
+	LD.set_store_path(old_path)
+	expect(LD.level_question_state("k", "q1") == "green", "v2 streak≥6 保留为绿色")
+	expect(LD.level_question_state("k", "q2") == "yellow", "v2 streak<6 迁移为黄色")
+	expect(LD.level_question_state("k", "q3") == "yellow", "v2 做错题迁移为黄色（红并入黄）")
+	expect(int(LD.level_question_stats("k", "q1").get("attempts", 0)) == 6 and int(LD.level_question_stats("k", "q1").get("correct", 0)) == 6, "v2 streak6 迁移为 6/6")
+	expect(int(LD.level_question_stats("k", "q3").get("attempts", 0)) == 1 and int(LD.level_question_stats("k", "q3").get("correct", 0)) == 0, "v2 做错记录迁移为 0/1")
+	expect(LD.level_cleared("k"), "迁移不清除旧通关记录")
+	LD.set_store_path(path)
+
 	# 支持按范围数组取到期题
 	LD.set_now_override(float(LD.now()) + 86400.0)
 	var due_arr: Dictionary = LD.take_due_grammar(["noun_article", "pronoun_numeral"], "choice", [])
